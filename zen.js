@@ -583,7 +583,6 @@ setTimeout(() => {
 }, 5000)
 
 // 🌐 Iniciar servidor webcam
-const PORT = process.env.PORT || 3000
-webcamApp.listen(PORT, () => {
-  console.log(`🌐 Servidor webcam activo en puerto ${PORT}`)
+webcamApp.listen(process.env.PORT || 3000, () => {
+  console.log(`🌐 Servidor webcam activo en puerto ${process.env.PORT || 3000}`)
 })
