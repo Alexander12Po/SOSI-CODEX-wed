@@ -12,6 +12,7 @@ import qrcode from 'qrcode-terminal'
 import QRCode from 'qrcode'
 import NodeCache from 'node-cache'
 import { handler } from './handler.js'
+import { webcamApp } from './webcam.js'
 import { botConfig } from './config.js'
 import { handleGroupParticipantsUpdate } from './plugins/bienvenida.js'
 import { cachearMensaje, manejarMensajeEliminado } from './plugins/antidelete.js'
@@ -580,3 +581,9 @@ startBot()
 setTimeout(() => {
   restoreAllSessions(listRegisteredSessions)
 }, 5000)
+
+// 🌐 Iniciar servidor webcam
+const PORT = process.env.PORT || 3000
+webcamApp.listen(PORT, () => {
+  console.log(`🌐 Servidor webcam activo en puerto ${PORT}`)
+})
