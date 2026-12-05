@@ -39,10 +39,11 @@ import { guardarViewOnce } from './vvCache.js'
 // cerrar la sesión en el celular y vincular de nuevo.
 const USAR_CHROME = process.env.IDENTIDAD === 'chrome'
 const TIENE_PRESET_ANDROID = !USAR_CHROME
-// Identidad Android completa y válida para recibir "ver una vez"
-const IDENTIDAD_BOT = USAR_CHROME 
-  ? Browsers.ubuntu('Chrome') 
-  : ['Android', 'Chrome', '14']  // Los 3 campos deben estar llenos
+const IDENTIDAD_BOT = [...(USAR_CHROME
+? Browsers.ubuntu('Chrome')
+: (typeof Browsers.android === 'function'
+? Browsers.android('Android')
+: ['Android', 'Android', '14']))]
 // -----------------------------------------------------------------------
 // ESTADO DE LA VINCULACIÓN (lo lee el panel web /qr)
 // -----------------------------------------------------------------------
