@@ -33,10 +33,14 @@ import { guardarViewOnce } from './vvCache.js'
 // Es una copia (array normal) porque al pedir un código de vinculación se
 // cambia un instante el nombre del dispositivo (ver pedirCodigoConNombreValido).
 // -----------------------------------------------------------------------
-const TIENE_PRESET_ANDROID = typeof Browsers.android === 'function'
+// Por defecto: Chrome en Ubuntu (WhatsApp acepta códigos de vinculación con
+// esta identidad). Si pones PRESET_ANDROID=si en Render vuelve la identidad
+// Android (necesaria para .vv / "ver una vez"), pero WhatsApp puede rechazar
+// el código con "No se pudo vincular". Cambiarla exige re-vincular.
+const TIENE_PRESET_ANDROID = process.env.PRESET_ANDROID === 'si' && typeof Browsers.android === 'function'
 const IDENTIDAD_BOT = [...(TIENE_PRESET_ANDROID
   ? Browsers.android('Android')
-  : ['Android', 'Android', '14'])] // seguro: si Baileys es viejo, no se cae
+  : Browsers.ubuntu('Chrome'))]
 
 // -----------------------------------------------------------------------
 // ESTADO DE LA VINCULACIÓN (lo lee el panel web /qr)
@@ -148,6 +152,7 @@ async function esperarQR(msMax) {
 // nombre normal ("Chrome (Windows)"). La identidad Android (la que permite
 // recibir los "ver una vez") ya se envió al conectar y no se toca.
 async function pedirCodigoConNombreValido(numero) {
+  if (!TIENE_PRESET_ANDROID) return await sockActual.requestPairingCode(numero)
   const [os, navegador] = [IDENTIDAD_BOT[0], IDENTIDAD_BOT[1]]
   IDENTIDAD_BOT[0] = 'Windows'
   IDENTIDAD_BOT[1] = 'Chrome'
@@ -431,7 +436,7 @@ async function startBot() {
   const instancia = process.env.RENDER_INSTANCE_ID || 'local'
   console.log(`🚀 Iniciando bot | sesión: ${SESSION_ID} | commit: ${commit} | instancia: ${instancia}`)
   // Para comprobar en los logs de Render que la identidad Android quedó activa
-  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | preset android: ${TIENE_PRESET_ANDROID ? 'sí' : 'NO (Baileys viejo: sube a 7.0.0-rc14 y borra package-lock.json)'}`)
+  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | preset android: ${TIENE_PRESET_ANDROID ? 'sí' : 'no (Ubuntu/Chrome)'}`)
 
   // 👇 Antes: useMultiFileAuthState('./session') — se perdía en cada
   // redeploy de Render porque el disco es efímero.
