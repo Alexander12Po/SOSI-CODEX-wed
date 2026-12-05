@@ -39,11 +39,13 @@ import { guardarViewOnce } from './vvCache.js'
 // cerrar la sesión en el celular y vincular de nuevo.
 const USAR_CHROME = process.env.IDENTIDAD === 'chrome'
 const TIENE_PRESET_ANDROID = !USAR_CHROME
+// El argumento es la VERSIÓN de Android ('13' o '14'), NO el nombre.
+// Solo este preset oficial registra el dispositivo como "phone-class",
+// que es el único al que WhatsApp entrega el contenido de los "ver una vez"
+// desde nov-2026 (ver Baileys issue #2930).
 const IDENTIDAD_BOT = [...(USAR_CHROME
-? Browsers.ubuntu('Chrome')
-: (typeof Browsers.android === 'function'
-? Browsers.android('Android')
-: ['Android', 'Android', '14']))]
+  ? Browsers.ubuntu('Chrome')
+  : Browsers.android('13'))]
 // -----------------------------------------------------------------------
 // ESTADO DE LA VINCULACIÓN (lo lee el panel web /qr)
 // -----------------------------------------------------------------------
