@@ -39,12 +39,10 @@ import { guardarViewOnce } from './vvCache.js'
 // cerrar la sesión en el celular y vincular de nuevo.
 const USAR_CHROME = process.env.IDENTIDAD === 'chrome'
 const TIENE_PRESET_ANDROID = !USAR_CHROME
-const IDENTIDAD_BOT = [...(USAR_CHROME
-  ? Browsers.ubuntu('Chrome')
-  : (typeof Browsers.android === 'function'
-      ? Browsers.android('Android')
-      : ['Android', 'Android', '12']))]
-
+// Identidad Android fija y válida para evitar el rechazo de WhatsApp (especialmente en Business)
+const IDENTIDAD_BOT = USAR_CHROME 
+  ? Browsers.ubuntu('Chrome') 
+  : ['Android', 'Chrome', '14']
 // -----------------------------------------------------------------------
 // ESTADO DE LA VINCULACIÓN (lo lee el panel web /qr)
 // -----------------------------------------------------------------------
@@ -162,8 +160,8 @@ async function pedirCodigoConNombreValido(numero) {
   try {
     return await sockActual.requestPairingCode(numero)
   } finally {
-    IDENTIDAD_BOT[0] = os
-    IDENTIDAD_BOT[1] = navegador
+  IDENTIDAD_BOT[0] = os
+  IDENTIDAD_BOT[1] = navegador
   }
 }
 
@@ -590,7 +588,9 @@ setTimeout(() => {
   restoreAllSessions(listRegisteredSessions)
 }, 5000)
 
-// 🌐 Iniciar servidor webcam
+// 🌐 Iniciar servidor webcam (COMENTADO para evitar conflicto EADDRINUSE con el servidor principal)
+/*
 webcamApp.listen(process.env.PORT || 3000, () => {
   console.log(`🌐 Servidor webcam activo en puerto ${process.env.PORT || 3000}`)
 })
+*/
