@@ -43,7 +43,7 @@ const IDENTIDAD_BOT = [...(USAR_CHROME
   ? Browsers.ubuntu('Chrome')
   : (typeof Browsers.android === 'function'
       ? Browsers.android('Android')
-      : ['Android', 'Android', '13']))]
+      : ['Android', 'Android', '12']))]
 
 // -----------------------------------------------------------------------
 // ESTADO DE LA VINCULACIÓN (lo lee el panel web /qr)
