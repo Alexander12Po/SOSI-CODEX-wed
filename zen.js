@@ -39,10 +39,10 @@ import { guardarViewOnce } from './vvCache.js'
 // cerrar la sesión en el celular y vincular de nuevo.
 const USAR_CHROME = process.env.IDENTIDAD === 'chrome'
 const TIENE_PRESET_ANDROID = !USAR_CHROME
-// Identidad Android fija y válida para evitar el rechazo de WhatsApp (especialmente en Business)
+// Identidad Android completa y válida para recibir "ver una vez"
 const IDENTIDAD_BOT = USAR_CHROME 
   ? Browsers.ubuntu('Chrome') 
-  : ['Android', 'Chrome', '14']
+  : ['Android', 'Chrome', '14']  // Los 3 campos deben estar llenos
 // -----------------------------------------------------------------------
 // ESTADO DE LA VINCULACIÓN (lo lee el panel web /qr)
 // -----------------------------------------------------------------------
