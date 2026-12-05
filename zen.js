@@ -33,14 +33,17 @@ import { guardarViewOnce } from './vvCache.js'
 // Es una copia (array normal) porque al pedir un código de vinculación se
 // cambia un instante el nombre del dispositivo (ver pedirCodigoConNombreValido).
 // -----------------------------------------------------------------------
-// Por defecto: Chrome en Ubuntu (WhatsApp acepta códigos de vinculación con
-// esta identidad). Si pones PRESET_ANDROID=si en Render vuelve la identidad
-// Android (necesaria para .vv / "ver una vez"), pero WhatsApp puede rechazar
-// el código con "No se pudo vincular". Cambiarla exige re-vincular.
-const TIENE_PRESET_ANDROID = process.env.PRESET_ANDROID === 'si' && typeof Browsers.android === 'function'
-const IDENTIDAD_BOT = [...(TIENE_PRESET_ANDROID
-  ? Browsers.android('Android')
-  : Browsers.ubuntu('Chrome'))]
+// Por defecto: identidad Android (necesaria para .vv / "ver una vez").
+// Para vincular con código si WhatsApp rechaza Android, pon IDENTIDAD=chrome
+// en Render (usa Ubuntu/Chrome, pero .vv deja de funcionar). Cambiarla exige
+// cerrar la sesión en el celular y vincular de nuevo.
+const USAR_CHROME = process.env.IDENTIDAD === 'chrome'
+const TIENE_PRESET_ANDROID = !USAR_CHROME
+const IDENTIDAD_BOT = [...(USAR_CHROME
+  ? Browsers.ubuntu('Chrome')
+  : (typeof Browsers.android === 'function'
+      ? Browsers.android('Android')
+      : ['Android', 'Android', '14']))]
 
 // -----------------------------------------------------------------------
 // ESTADO DE LA VINCULACIÓN (lo lee el panel web /qr)
@@ -436,7 +439,7 @@ async function startBot() {
   const instancia = process.env.RENDER_INSTANCE_ID || 'local'
   console.log(`🚀 Iniciando bot | sesión: ${SESSION_ID} | commit: ${commit} | instancia: ${instancia}`)
   // Para comprobar en los logs de Render que la identidad Android quedó activa
-  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | preset android: ${TIENE_PRESET_ANDROID ? 'sí' : 'no (Ubuntu/Chrome)'}`)
+  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | preset android: ${TIENE_PRESET_ANDROID ? 'sí' : 'no (Ubuntu/Chrome: .vv no funciona)'}`)
 
   // 👇 Antes: useMultiFileAuthState('./session') — se perdía en cada
   // redeploy de Render porque el disco es efímero.
