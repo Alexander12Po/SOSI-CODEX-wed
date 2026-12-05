@@ -33,29 +33,17 @@ import { guardarViewOnce } from './vvCache.js'
 // Es una copia (array normal) porque al pedir un código de vinculación se
 // cambia un instante el nombre del dispositivo (ver pedirCodigoConNombreValido).
 // -----------------------------------------------------------------------
-// Por defecto: Chrome en Ubuntu (es la identidad con la que WhatsApp deja
-// vincular hoy, en cuenta normal y Business). Con ella .vv NO funciona.
-// Variable IDENTIDAD en Render (cambiarla exige cerrar la sesión en el celular
-// y vincular de nuevo):
-//   chrome                  -> Ubuntu/Chrome (por defecto)
-//   android                 -> preset Android de Baileys
-//   sistema,nombre,version  -> identidad a medida, ej: Android,Android,14
-const IDENT_ENV = (process.env.IDENTIDAD || 'chrome').trim()
-function resolverIdentidad() {
-  const modo = IDENT_ENV.toLowerCase()
-  if (modo === 'chrome') return Browsers.ubuntu('Chrome')
-  if (modo === 'android') {
-    return typeof Browsers.android === 'function'
+// Por defecto: identidad Android (necesaria para .vv / "ver una vez").
+// Para vincular con código si WhatsApp rechaza Android, pon IDENTIDAD=chrome
+// en Render (usa Ubuntu/Chrome, pero .vv deja de funcionar). Cambiarla exige
+// cerrar la sesión en el celular y vincular de nuevo.
+const USAR_CHROME = process.env.IDENTIDAD === 'chrome'
+const TIENE_PRESET_ANDROID = !USAR_CHROME
+const IDENTIDAD_BOT = [...(USAR_CHROME
+  ? Browsers.ubuntu('Chrome')
+  : (typeof Browsers.android === 'function'
       ? Browsers.android('Android')
-      : ['Android', 'Android', '14']
-  }
-  const partes = IDENT_ENV.split(',').map((x) => x.trim())
-  if (partes.length === 3 && partes[0] && partes[1]) return partes
-  console.log(`⚠️ IDENTIDAD inválida (${IDENT_ENV}). Uso Ubuntu/Chrome.`)
-  return Browsers.ubuntu('Chrome')
-}
-const IDENTIDAD_BOT = [...resolverIdentidad()]
-const TIENE_PRESET_ANDROID = IDENTIDAD_BOT[0] === 'Android' && IDENTIDAD_BOT[1] === 'Android'
+      : ['Android', 'Android', '14']))]
 
 // -----------------------------------------------------------------------
 // ESTADO DE LA VINCULACIÓN (lo lee el panel web /qr)
@@ -451,7 +439,7 @@ async function startBot() {
   const instancia = process.env.RENDER_INSTANCE_ID || 'local'
   console.log(`🚀 Iniciando bot | sesión: ${SESSION_ID} | commit: ${commit} | instancia: ${instancia}`)
   // Para comprobar en los logs de Render que la identidad Android quedó activa
-  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | IDENTIDAD env: ${IDENT_ENV}`)
+  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | preset android: ${TIENE_PRESET_ANDROID ? 'sí' : 'no (Ubuntu/Chrome: .vv no funciona)'}`)
 
   // 👇 Antes: useMultiFileAuthState('./session') — se perdía en cada
   // redeploy de Render porque el disco es efímero.
