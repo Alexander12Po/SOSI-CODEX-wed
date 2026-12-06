@@ -1,21 +1,22 @@
 {
-  "name": "sosi-codex-bot",
+  "name": "zenbot",
   "version": "1.0.0",
   "description": "Bot de WhatsApp SOSI CODEX",
   "main": "zen.js",
   "type": "module",
   "scripts": {
-    "start": "node zen.js"
+    "start": "node zen.js",
+    "postinstall": "node patch-smb.js"
   },
   "dependencies": {
     "@hapi/boom": "^10.0.1",
     "@whiskeysockets/baileys": "7.0.0-rc14",
+    "@napi-rs/canvas": "^0.1.52",
     "axios": "^1.6.8",
     "dotenv": "^16.6.1",
     "express": "^4.18.2",
     "form-data": "^4.0.0",
-    "jimp": "^1.6.1",
-    "@napi-rs/canvas": "^0.1.52",
+    "jimp": "^0.22.12",
     "libphonenumber-js": "^1.11.4",
     "mongodb": "^6.8.0",
     "mongoose": "^8.7.4",
