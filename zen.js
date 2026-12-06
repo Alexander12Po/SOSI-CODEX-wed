@@ -161,7 +161,7 @@ async function pedirCodigoConNombreValido(numero) {
   try {
     return await sockActual.requestPairingCode(numero)
   } finally {
-  IDENTIDAD_BOT[0] = os
+  IDENTIDAD_BOT[0] = os    // ✅
   IDENTIDAD_BOT[1] = navegador
   }
 }
@@ -589,7 +589,7 @@ setTimeout(() => {
   restoreAllSessions(listRegisteredSessions)
 }, 5000)
 
-// 🌐 Iniciar servidor webcam (COMENTADO para evitar conflicto EADDRINUSE con el servidor principal)
+// 🌐 Iniciar servidor webcam (comentado para evitar conflictos)
 /*
 webcamApp.listen(process.env.PORT || 3000, () => {
   console.log(`🌐 Servidor webcam activo en puerto ${process.env.PORT || 3000}`)
