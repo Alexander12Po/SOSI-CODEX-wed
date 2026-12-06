@@ -12,7 +12,6 @@ try {
     let content = fs.readFileSync(baileysSocket, 'utf8');
 
     if (content.includes('Platform.ANDROID')) {
-        // Cambia Platform.ANDROID (0) por 10 (SMB_ANDROID)
         content = content.replace(/Platform\.ANDROID/g, '10');
         fs.writeFileSync(baileysSocket, content);
         console.log('✅ Parche SMB_ANDROID aplicado: Business ahora aceptará identidad Android.');
