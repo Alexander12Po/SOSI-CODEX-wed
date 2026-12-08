@@ -23,14 +23,9 @@ import { guardarViewOnce } from './vvCache.js'
 // -----------------------------------------------------------------------
 // IDENTIDAD DEL DISPOSITIVO VINCULADO
 // -----------------------------------------------------------------------
-const USAR_CHROME = process.env.IDENTIDAD === 'chrome'
-const TIENE_PRESET_ANDROID = !USAR_CHROME
-
-// Identidad Android correcta: [OS, navegador, versión]
-// WhatsApp solo entrega "ver una vez" a dispositivos phone-class (Android)
-const IDENTIDAD_BOT = USAR_CHROME
-  ? Browsers.ubuntu('Chrome')
-  : ['Android', 'Android', '13']
+const USAR_CHROME = true
+const TIENE_PRESET_ANDROID = false
+const IDENTIDAD_BOT = [...Browsers.ubuntu('Chrome')]
 
 // -----------------------------------------------------------------------
 // ESTADO DE LA VINCULACIÓN
