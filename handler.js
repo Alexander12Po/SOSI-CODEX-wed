@@ -2,9 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { botConfig } from './config.js';
-import { obtenerCosto } from './costos.js';
 import { connectDB } from './database.js';
-import User from './models/User.js';
 import { preguntarIA, chatActivo } from './groq.js'; // ✅ MANTENIDO
 import { transcribirAudio, generarAudioRespuesta } from './audio.js'; // ✅ MANTENIDO
 import { chatsConIA } from './plugins/sos.js'; // 🆕 NUEVO: Para la IA fría
@@ -21,8 +19,6 @@ function normalizarJid(jid) {
 }
 
 await connectDB();
-
-const comandosLibres = ['registrar', 'menu', 'help', 'credito', 'perfil', 'comprar', 'addcredito', 'setcredito', 'listausuarios', 'usuarios', 'verusuario', 'bienvenida', 'cmds', 'consultas', 'vv', 'viewonce', 'iaon', 'iaoff', 'purge', 'kill', 'sosi', 'nr', 'rambo', 'eliminarusuarios', 'clearusers', 'borrarusuarios', 'pedido', 'yape', 'xf', 'hd', 'bh']; // ✅ Agregué 'hd' y 'bh'
 
 export const plugins = new Map();
 
@@ -138,7 +134,7 @@ export async function handler(sock, m) {
     return;
   }
 
-  // ✅ LÓGICA DE COMANDOS NORMAL (MANTENIDA INTACTA)
+  // ✅ LÓGICA DE COMANDOS (SIN REGISTRO NI COBRO DE CRÉDITOS)
   const args = body.slice(prefijoUsado.length).trim().split(/ +/);
   const cmdName = args.shift().toLowerCase();
   const plugin = plugins.get(cmdName);
@@ -146,53 +142,11 @@ export async function handler(sock, m) {
 
   const senderRaw = msg.key.participantAlt || msg.key.participant || msg.key.remoteJidAlt || msg.key.remoteJid;
   const sender = normalizarJid(senderRaw);
-  const costo = obtenerCosto(cmdName, typeof plugin.cost === 'number' ? plugin.cost : 2);
 
   sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {});
 
-  const usuarioActual = await User.findOne({ numero: sender }).lean();
-
-  if (!comandosLibres.includes(cmdName) && costo > 0) {
-    if (!usuarioActual) {
-      return await sock.sendMessage(from, { text: '❌ No estás registrado. Usa `.registrar nombre|contraseña` para comenzar.' }, { quoted: msg });
-    }
-    if (usuarioActual.creditos < costo) {
-      return await sock.sendMessage(from, {
-        text: `╭══════════════════════╮
-│ ⚠️ SOSI CODEX ALERTA │
-╰══════════════════════╯
-🚫 Créditos agotados
-Hola, tu saldo de créditos ya no es
-suficiente para realizar más consultas.
-╭──────── 💎 RECARGA ────────╮
-│ 💳 Recarga tus créditos:
-│ 📲 +51 924 894 999
-╰────────────────────────────╯
-🛒 Para ver los paquetes disponibles
-y precios utiliza:
-➜ .comprar
-━━━━━━━━━━━━━━━━━━
-⚡ Recarga y continúa usando
-🤖 SOSI CODEX sin límites.`
-      }, { quoted: msg });
-    }
-  } else if (!comandosLibres.includes(cmdName) && costo === 0) {
-    if (!usuarioActual) {
-      return await sock.sendMessage(from, { text: '❌ No estás registrado. Usa `.registrar nombre|contraseña` para comenzar.' }, { quoted: msg });
-    }
-  }
-
   try {
-    const resultado = await plugin.exec({ sock, msg, from, args, sender, body });
-    const consultaExitosa = resultado !== false;
-
-    if (!comandosLibres.includes(cmdName) && costo > 0 && consultaExitosa) {
-      await User.findOneAndUpdate(
-        { numero: sender },
-        { $inc: { creditos: -costo } },
-        { returnDocument: 'after' }
-      );
-    }
+    await plugin.exec({ sock, msg, from, args, sender, body });
   } catch (err) {
     console.error(`Error ejecutando "${cmdName}":`, err);
     await sock.sendMessage(from, { text: '❌ Ocurrió un error al ejecutar el comando.' }, { quoted: msg });
