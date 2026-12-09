@@ -435,7 +435,9 @@ async function startBot() {
         await manejarMensajeEliminado(sock, msg)
         return
       }
-      cachearMensaje(msg).catch((err) => console.error('Error cacheando mensaje:', err.message))
+            cachearMensaje(msg).catch((err) => console.error('Error cacheando mensaje:', err.message))
+      const st = msg.message?.stickerMessage
+      if (st) console.log('🎭 STICKER:', JSON.stringify(st, (k, v) => (v?.type === 'Buffer' || v instanceof Uint8Array ? '[binario]' : v), 2))
       await handler(sock, m)
     } catch (err) {
       console.error('Error en handler:', err)
