@@ -12,7 +12,7 @@ import path from 'node:path';
 import { ff } from '../lib/ffmpeg.js';
 import { registerSoundSticker } from '../lib/patchBaileys.js'; // también aplica el parche al importarse
 
-const MAX_SECONDS = Number(process.env.S2_MAX_SECONDS) || 8;
+const MAX_SECONDS = Number(process.env.S2_MAX_SECONDS) || 5;
 const MAX_VIDEO_BYTES = (Number(process.env.S2_MAX_MB) || 25) * 1e6;
 const MAX_WEBP = 1_000_000;
 const PACK = process.env.STICKER_PACK || 'Sound Sticker';
@@ -20,7 +20,6 @@ const AUTHOR = process.env.STICKER_AUTHOR || 'Zen Bot';
 
 // De más a menos calidad hasta que el WebP quepa en ~1 MB.
 const LADDER = [
-  { fps: 15, q: 65 },
   { fps: 12, q: 50 },
   { fps: 10, q: 40 },
   { fps: 8, q: 30 },
@@ -91,8 +90,9 @@ function withExif(webp) {
 
 /* ---------- conversión ---------- */
 
-async function makeWebp(input, out, t) {
+async function makeWebp(input, out, t, log) {
   for (const { fps, q } of LADDER) {
+    const t1 = Date.now();
     await ff([
       '-y', '-i', input, '-t', String(t), '-an',
       '-vf',
@@ -101,6 +101,7 @@ async function makeWebp(input, out, t) {
       '-compression_level', '2', '-loop', '0', '-f', 'webp', out,
     ]);
     const buf = await fs.readFile(out);
+    log(`webp fps=${fps} q=${q}: ${Math.round(buf.length / 1024)} KB en ${((Date.now() - t1) / 1000).toFixed(1)}s`);
     if (buf.length <= MAX_WEBP - 2048) return buf; // margen para el EXIF
   }
   throw new Error('El video es demasiado pesado para un sticker (>1 MB). Prueba con uno más corto.');
@@ -145,6 +146,9 @@ async function exec({ sock, msg, from: jid }) {
   const react = (text) => sock.sendMessage(jid, { react: { text, key: msg.key } }).catch(() => {});
 
   return enqueue(async () => {
+    const t0 = Date.now();
+    const log = (...a) => console.log('[s2]', `${((Date.now() - t0) / 1000).toFixed(1)}s`, ...a);
+    log('inicio');
     await react('⏳');
     const dir = await fs.mkdtemp(path.join(os.tmpdir(), 's2-'));
     try {
@@ -159,19 +163,23 @@ async function exec({ sock, msg, from: jid }) {
       );
       const input = path.join(dir, 'in.mp4');
       await fs.writeFile(input, video);
+      log(`video descargado: ${Math.round(video.length / 1024)} KB`);
 
       const { stderr } = await ff(['-i', input], { allowFail: true });
       const hasAudio = /Stream #\d+:\d+.*Audio:/.test(stderr);
       const t = Math.min(parseDuration(stderr) || MAX_SECONDS, MAX_SECONDS);
 
-      const webp = withExif(await makeWebp(input, path.join(dir, 'out.webp'), t));
+      log(`duración usada ${t}s, audio: ${hasAudio}`);
+      const webp = withExif(await makeWebp(input, path.join(dir, 'out.webp'), t, log));
 
       if (!hasAudio) {
         await sock.sendMessage(jid, { sticker: webp }, { quoted: msg }); // sin audio: sticker animado normal
       } else {
         const { buf, seconds } = await makeOpus(input, dir, t);
+        log(`opus listo: ${Math.round(buf.length / 1024)} KB, ${seconds}s`);
         await sendSoundSticker(sock, jid, webp, buf, seconds, msg);
       }
+      log('enviado');
       await react('✅');
       return true;
     } catch (e) {
