@@ -169,13 +169,9 @@ export async function manejarMensajeEliminado(sock, msg) {
 
     const esTextoPlano = original.tipo === 'texto'
     const tieneArchivo = original.mediaPath && fs.existsSync(original.mediaPath)
-
-    const textoAviso = `🗑️〔 *${botConfig.botName} - CODEX-VIP* 〕🗑️
+      
 ━━━━━━━━━━━━━━━━━━━━
-
 ⚠️ *Mensaje eliminado detectado*
-
-💻 *Dueño del bot +51924894999*
 👤 *Enviado por:* @${original.senderId.split('@')[0]}
 🧹 *Eliminado por:* ${esMismaPersona ? 'el mismo remitente' : '@' + eliminadoPorId.split('@')[0]}
 📦 *Tipo:* ${original.tipo}${esTextoPlano ? `\n\n💬 *Contenido:*\n${original.texto}` : ''}
