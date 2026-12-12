@@ -153,7 +153,15 @@ export async function cachearMensaje(msg) {
   }
 }
 
-export async function manejarMensajeEliminado(sock, msg) {
+// Destino de los avisos: el número indicado (con código de país) o, si no se
+// indica ninguno, el chat contigo mismo (la cuenta donde está vinculado el bot).
+function jidDestino(sock, numero) {
+  const limpio = String(numero || '').replace(/\D/g, '')
+  const base = limpio || sock.user.id.split(':')[0].split('@')[0]
+  return base + '@s.whatsapp.net'
+}
+
+export async function manejarMensajeEliminado(sock, msg, destinoNumero = '') {
   try {
     const protocolMsg = msg.message?.protocolMessage
     if (!protocolMsg?.key?.id) return
@@ -164,14 +172,24 @@ export async function manejarMensajeEliminado(sock, msg) {
 
     if (!original) return
 
+    const destino = jidDestino(sock, destinoNumero)
+
     const eliminadoPorId = msg.key.participantAlt || msg.key.participant || msg.key.remoteJid
     const esMismaPersona = eliminadoPorId?.split('@')[0].split(':')[0] === original.senderId?.split('@')[0].split(':')[0]
 
     const esTextoPlano = original.tipo === 'texto'
     const tieneArchivo = original.mediaPath && fs.existsSync(original.mediaPath)
-      
-━━━━━━━━━━━━━━━━━━━━
+
+    // El aviso ya no sale en el mismo chat, así que decimos de dónde viene
+    let origen = 'Chat privado'
+    if (chatId.endsWith('@g.us')) {
+      origen = 'Grupo'
+      try { origen = `Grupo "${(await sock.groupMetadata(chatId)).subject}"` } catch {}
+    }
+
+    const textoAviso = `━━━━━━━━━━━━━━━━━━━━
 ⚠️ *Mensaje eliminado detectado*
+📍 *Chat:* ${origen}
 👤 *Enviado por:* @${original.senderId.split('@')[0]}
 🧹 *Eliminado por:* ${esMismaPersona ? 'el mismo remitente' : '@' + eliminadoPorId.split('@')[0]}
 📦 *Tipo:* ${original.tipo}${esTextoPlano ? `\n\n💬 *Contenido:*\n${original.texto}` : ''}
@@ -181,37 +199,37 @@ export async function manejarMensajeEliminado(sock, msg) {
     const mentions = [original.senderId]
     if (!esMismaPersona) mentions.push(eliminadoPorId)
 
-    await sock.sendMessage(chatId, { text: textoAviso, mentions })
+    await sock.sendMessage(destino, { text: textoAviso, mentions })
 
     if (tieneArchivo) {
       const buffer = fs.readFileSync(original.mediaPath)
 
       if (original.tipo === 'audio') {
-        await sock.sendMessage(chatId, {
+        await sock.sendMessage(destino, {
           audio: buffer,
           mimetype: original.mimetype || 'audio/ogg; codecs=opus',
           ptt: original.ptt
         })
       } else if (original.tipo === 'imagen') {
-        await sock.sendMessage(chatId, {
+        await sock.sendMessage(destino, {
           image: buffer,
           caption: original.texto || undefined,
           mimetype: original.mimetype
         })
       } else if (original.tipo === 'video') {
-        await sock.sendMessage(chatId, {
+        await sock.sendMessage(destino, {
           video: buffer,
           caption: original.texto || undefined,
           mimetype: original.mimetype
         })
       } else if (original.tipo === 'documento') {
-        await sock.sendMessage(chatId, {
+        await sock.sendMessage(destino, {
           document: buffer,
           fileName: original.fileName || 'archivo',
           mimetype: original.mimetype
         })
       } else if (original.tipo === 'sticker') {
-        await sock.sendMessage(chatId, { sticker: buffer })
+        await sock.sendMessage(destino, { sticker: buffer })
       }
     }
 
