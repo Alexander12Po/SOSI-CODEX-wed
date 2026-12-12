@@ -27,8 +27,18 @@ const lista = (titulo, filas, seccion = 'Comandos') => ({
 })
 
 async function enviarBotones(sock, jid, { texto, pie = '', botones }, quoted) {
-  const { generateWAMessageFromContent, proto } = await import('@whiskeysockets/baileys')
+  const { generateWAMessageFromContent, normalizeMessageContent, proto } = await import('@whiskeysockets/baileys')
   const IM = proto.Message.InteractiveMessage
+
+  // Deja solo el mensaje citado "plano" que Baileys sabe procesar; si viene
+  // undefined o con un tipo raro, se descarta para no romper generateWAMessageFromContent.
+  function citaSegura(q) {
+    if (!q?.message || !q?.key) return undefined
+    const m = normalizeMessageContent(q.message)
+    const tipo = m ? Object.keys(m)[0] : null
+    const simples = ['conversation', 'extendedTextMessage', 'imageMessage', 'videoMessage', 'audioMessage', 'documentMessage']
+    return tipo && simples.includes(tipo) ? { ...q, message: m } : undefined
+  }
 
   const msg = generateWAMessageFromContent(jid, {
     viewOnceMessage: {
@@ -41,7 +51,7 @@ async function enviarBotones(sock, jid, { texto, pie = '', botones }, quoted) {
         })
       }
     }
-  }, { quoted, userJid: sock.user.id })
+  }, { quoted: citaSegura(quoted), userJid: sock.user.id })
 
   // Nodos extra que WhatsApp exige para mostrar los botones
   const nodos = [{

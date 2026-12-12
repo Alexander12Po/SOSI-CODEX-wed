@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url'
 import { botConfig } from '../config.js'
 import { costoPorComando } from '../costos.js'
 import User from '../models/User.js'
+import { enviarBotones, rapido, lista } from '../botones.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -188,6 +189,32 @@ ${bloquesCategorias}╭───────────────────
       } else {
         await sock.sendMessage(from, { text: caption }, { quoted: msg })
       }
+    }
+
+    // --- Botones interactivos ---
+    // Van en un mensaje aparte: si WhatsApp no los muestra, el menu de arriba sigue completo.
+    try {
+      const p = botConfig.prefix
+      const secciones = []
+      for (const cat of ordenCategorias) {
+        const filas = (categorias[cat] || []).slice(0, 10).map(pl => ({
+          title: `${p}${pl.command[0]}`,
+          description: String(pl.description || '').slice(0, 72),
+          id: `${p}${pl.command[0]}`
+        }))
+        if (filas.length) secciones.push({ title: `${emojiCategoria[cat] || '📂'} ${cat}`.slice(0, 24), rows: filas })
+      }
+      await enviarBotones(sock, from, {
+        texto: `Hola *${nombre}*, elige una opcion:`,
+        pie: botConfig.botName,
+        botones: [
+          rapido('🔎 Consultas', `${p}cmds`),
+          rapido('👤 Mi perfil', `${p}perfil`),
+          lista('📖 Ver comandos', secciones)
+        ]
+      }, msg)
+    } catch (err) {
+      console.error('No se pudieron enviar los botones del menu:', err.message)
     }
   }
 }

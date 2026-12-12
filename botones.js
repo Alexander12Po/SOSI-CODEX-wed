@@ -27,6 +27,17 @@ export const lista = (titulo, secciones) => ({
   buttonParamsJson: JSON.stringify({ title: titulo, sections: secciones })
 })
 
+// Deja solo el mensaje citado "plano" que Baileys sabe procesar.
+// Si viene undefined o con un tipo raro (buttonsMessage, viewOnce...), se descarta
+// para no romper generateWAMessageFromContent (que lanza TypeError con msgType undefined).
+function citaSegura(quoted) {
+  if (!quoted?.message || !quoted?.key) return undefined
+  const m = normalizeMessageContent(quoted.message)
+  const tipo = m ? Object.keys(m)[0] : null
+  const simples = ['conversation', 'extendedTextMessage', 'imageMessage', 'videoMessage', 'audioMessage', 'documentMessage']
+  return tipo && simples.includes(tipo) ? { ...quoted, message: m } : undefined
+}
+
 export async function enviarBotones(sock, jid, { texto, pie = '', botones }, quoted) {
   const IM = proto.Message.InteractiveMessage
 
@@ -41,7 +52,7 @@ export async function enviarBotones(sock, jid, { texto, pie = '', botones }, quo
         })
       }
     }
-  }, { quoted, userJid: sock.user.id })
+  }, { quoted: citaSegura(quoted), userJid: sock.user.id })
 
   // Nodos extra que WhatsApp exige para mostrar los botones
   const nodos = [{
