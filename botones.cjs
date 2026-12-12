@@ -79,4 +79,64 @@ function leerBoton(message) {
   } catch { return null }
 }
 
-module.exports = { enviarBotones, leerBoton, rapido, enlace, copiar, lista }
+// Envía foto + botones interactivos en UN SOLO mensaje (interactiveMessage con header image)
+async function enviarImagenBotones(sock, jid, { imagen, caption = '', pie = '', botones }, quoted) {
+  const fs = require('fs')
+  const path = require('path')
+  const { generateWAMessageFromContent, normalizeMessageContent, proto } = await import('@whiskeysockets/baileys')
+  const IM = proto.Message.InteractiveMessage
+
+  let imgBuffer = null
+  if (imagen) {
+    try {
+      if (/^https?:\/\//i.test(imagen)) {
+        const res = await fetch(imagen)
+        if (res.ok) imgBuffer = Buffer.from(await res.arrayBuffer())
+      } else {
+        const p = path.isAbsolute(imagen) ? imagen : path.join(__dirname, imagen)
+        if (fs.existsSync(p)) imgBuffer = fs.readFileSync(p)
+      }
+    } catch { imgBuffer = null }
+  }
+
+  function citaSegura(q) {
+    if (!q?.message || !q?.key) return undefined
+    const m = normalizeMessageContent(q.message)
+    const tipo = m ? Object.keys(m)[0] : null
+    const simples = ['conversation', 'extendedTextMessage', 'imageMessage', 'videoMessage', 'audioMessage', 'documentMessage']
+    return tipo && simples.includes(tipo) ? { ...q, message: m } : undefined
+  }
+
+  const interactive = IM.create({
+    header: imgBuffer ? IM.Header.create({
+      hasMediaAttachment: true,
+      imageMessage: await sock.prepareMessageMedia(imgBuffer, 'imageMessage')
+    }) : undefined,
+    body: caption ? IM.Body.create({ text: caption }) : undefined,
+    footer: IM.Footer.create({ text: pie || 'SOSI CODEX' }),
+    contextInfo: { externalAdReply: { title: 'SOSI CODEX', body: 'Consultas Peru', mediaType: 1, renderLargerThumbnail: true } },
+    nativeFlowMessage: IM.NativeFlowMessage.create({ buttons: botones })
+  })
+
+  const msg = generateWAMessageFromContent(jid, {
+    viewOnceMessage: {
+      message: {
+        messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2 },
+        interactiveMessage: interactive
+      }
+    }
+  }, { quoted: citaSegura(quoted), userJid: sock.user.id })
+
+  const nodos = [{
+    tag: 'biz', attrs: {},
+    content: [{
+      tag: 'interactive', attrs: { type: 'native_flow', v: '1' },
+      content: [{ tag: 'native_flow', attrs: { v: '9', name: 'mixed' } }]
+    }]
+  }]
+  if (!jid.endsWith('@g.us')) nodos.push({ tag: 'bot', attrs: { biz_bot: '1' } })
+
+  await sock.relayMessage(jid, msg.message, { messageId: msg.key.id, additionalNodes: nodos })
+}
+
+module.exports = { enviarBotones, enviarImagenBotones, leerBoton, rapido, enlace, copiar, lista }

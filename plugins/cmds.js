@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { botConfig } from '../config.js'
+import { enviarImagenBotones, lista } from '../botones.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -230,33 +231,67 @@ const categorias = {
   extras: menuExtras
 }
 
+const categoriasBotones = [
+  ['reniec',      '\u{1FAAA} RENIEC'],
+  ['arbol',       '\u{1F333} \u00c1RBOL GENEAL.'],
+  ['facial',      '\u{1F4F8} RECONOC. FACIAL'],
+  ['direcciones', '\u{1F3E0} DIRECCIONES'],
+  ['vehiculos',   '\u{1F697} VEH\u00cdCULOS'],
+  ['telefonos',   '\u{1F4F1} TEL\u00c9FONOS'],
+  ['sueldos',     '\u{1F4BC} SUELDOS'],
+  ['legal',       '\u2696\uFE0F LEGAL'],
+  ['extras',      '\u2728 EXTRAS']
+]
+
 export default {
   command: ['cmds', 'consultas'],
-  description: 'Muestra las consultas disponibles por categoría (DNI, SOAT, placa, árbol genealógico y más)',
+  description: 'Muestra las consultas disponibles por categor\u00eda (DNI, SOAT, placa, \u00e1rbol geneal\u00f3gico y m\u00e1s)',
   exec: async ({ sock, from, msg, args }) => {
-
+    const p = botConfig.prefix
     const sub = getSub(msg, args)
-    const texto = categorias[sub] ? categorias[sub]() : menuPrincipal()
 
-    const esURL = /^https?:\/\//i.test(botConfig.cmdsImage)
-
-    if (esURL) {
-      await sock.sendMessage(
-        from,
-        { image: { url: botConfig.cmdsImage }, caption: texto },
-        { quoted: msg }
-      )
-    } else {
-      const imagePath = path.join(__dirname, '..', botConfig.cmdsImage)
-      if (fs.existsSync(imagePath)) {
-        await sock.sendMessage(
-          from,
-          { image: fs.readFileSync(imagePath), caption: texto },
-          { quoted: msg }
-        )
-      } else {
-        await sock.sendMessage(from, { text: texto }, { quoted: msg })
+    // Sub-categor\u00eda: foto + botones (volver al centro + ir a otra categor\u00eda)
+    if (categorias[sub]) {
+      const texto = categorias[sub]()
+      const filasOtras = categoriasBotones
+        .filter(([id]) => id !== sub)
+        .map(([id, titulo]) => ({ title: titulo.slice(0, 24), description: `Ver ${id}`, id: `${p}cmds ${id}` }))
+      try {
+        await enviarImagenBotones(sock, from, {
+          imagen: botConfig.cmdsImage,
+          caption: texto,
+          pie: `${botConfig.botName} \xb7 Consultas`,
+          botones: [
+            { name: 'quick_reply', buttonParamsJson: JSON.stringify({ display_text: '\u{1F519} Volver', id: `${p}cmds` }) },
+            lista('\u{1F4C2} Otras categor\u00edas', [{ title: 'CONSULTAS PER\u00da', rows: filasOtras }])
+          ]
+        }, msg)
+        return
+      } catch (err) {
+        console.error(' cmds categoria sin botones:', err.message)
+        return sock.sendMessage(from, { image: { url: botConfig.cmdsImage }, caption: texto }, { quoted: msg })
       }
+    }
+
+    // Centro de consultas: UN solo mensaje con foto arriba y categorias abajo
+    const secciones = [
+      { title: '\u{1F50E} CONSULTAS PER\u00da', rows: categoriasBotones.map(([id, titulo]) => ({ title: titulo.slice(0, 24), description: `Abrir ${id}`, id: `${p}cmds ${id}` })) },
+      { title: '\u{1F3E0} INICIO', rows: [
+        { title: '\u{1F4D6} Menu principal', description: 'Volver al menu', id: `${p}menu` },
+        { title: '\u{1F464} Mi perfil', description: 'Perfil y creditos', id: `${p}perfil` },
+        { title: '\u{1F6D2} Comprar creditos', description: 'Paquetes y recargas', id: `${p}comprar` }
+      ] }
+    ]
+    try {
+      await enviarImagenBotones(sock, from, {
+        imagen: botConfig.cmdsImage,
+        caption: `\u{1FAAA} *CENTRO DE CONSULTAS*\n\u{1F1F5}\u{1F1EA} Elige una categor\u00eda en el men\u00fa desplegable.`,
+        pie: `${botConfig.botName} VIP`,
+        botones: [lista('\u{1F4CB} CATEGOR\u00cdAS', secciones)]
+      }, msg)
+    } catch (err) {
+      console.error(' cmds sin botones:', err.message)
+      await sock.sendMessage(from, { image: { url: botConfig.cmdsImage }, caption: menuPrincipal() }, { quoted: msg })
     }
   }
 }
