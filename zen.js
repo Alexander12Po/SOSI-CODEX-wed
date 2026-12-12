@@ -19,6 +19,7 @@ import { cachearMensaje, manejarMensajeEliminado } from './plugins/antidelete.js
 import { useMongoAuthState, listRegisteredSessions, clearMongoAuthState } from './mongoAuthState.js'
 import { restoreAllSessions } from './sessionManager.js'
 import { guardarViewOnce } from './vvCache.js'
+import { leerBoton } from './botones.js'
 
 // -----------------------------------------------------------------------
 // IDENTIDAD DEL DISPOSITIVO VINCULADO
@@ -559,6 +560,9 @@ async function startBot() {
 
     const msg = m.messages[0]
     if (!msg?.message) return
+    // Si tocó un botón, lo convertimos en texto (ej. ".cmds") para que el handler lo trate como comando
+    const idBoton = leerBoton(msg.message)
+    if (idBoton) msg.message = { conversation: idBoton }
 
     try {
       if (msg.message.protocolMessage?.type === 0 /* REVOKE */) {
