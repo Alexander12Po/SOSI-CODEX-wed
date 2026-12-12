@@ -57,9 +57,16 @@ async function enviarBotones(sock, jid, { texto, pie = '', botones }, quoted) {
 }
 
 // Lee el botón que tocó el usuario y devuelve su id (o null)
+// Cubre quick_reply ({id}), single_select ({single_select_reply:{id}}) y cta_url ({url_button_reply:{id}})
 function leerBoton(message) {
-  const json = message?.interactiveResponseMessage?.nativeFlowResponseMessage?.paramsJson
-  try { return json ? JSON.parse(json).id : null } catch { return null }
+  const r = message?.viewOnceMessage?.message?.interactiveResponseMessage ||
+           message?.interactiveResponseMessage
+  const json = r?.nativeFlowResponseMessage?.paramsJson || r?.paramsJson
+  if (!json) return null
+  try {
+    const p = JSON.parse(json)
+    return p.id || p.single_select_reply?.id || p.url_button_reply?.id || null
+  } catch { return null }
 }
 
 module.exports = { enviarBotones, leerBoton, rapido, enlace, copiar, lista }

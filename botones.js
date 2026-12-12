@@ -57,8 +57,17 @@ export async function enviarBotones(sock, jid, { texto, pie = '', botones }, quo
 }
 
 // Lee el botón que tocó el usuario y devuelve su id (o null)
+// Cubre los formatos reales de paramsJson según el tipo de botón:
+//   quick_reply    -> { id }
+//   single_select  -> { single_select_reply: { id } }
+//   cta_url        -> { url_button_reply: { id } }
 export function leerBoton(message) {
   const m = normalizeMessageContent(message)
-  const json = m?.interactiveResponseMessage?.nativeFlowResponseMessage?.paramsJson
-  try { return json ? JSON.parse(json).id : null } catch { return null }
+  const r = m?.interactiveResponseMessage
+  const json = r?.nativeFlowResponseMessage?.paramsJson || r?.paramsJson
+  if (!json) return null
+  try {
+    const p = JSON.parse(json)
+    return p.id || p.single_select_reply?.id || p.url_button_reply?.id || null
+  } catch { return null }
 }
