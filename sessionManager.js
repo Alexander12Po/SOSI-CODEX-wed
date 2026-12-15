@@ -49,13 +49,14 @@ import { useMongoAuthState } from './mongoAuthState.js'
 //    choque de conexiones: se reintenta y NO se borra nada.
 // 5) FIX CÓDIGO DE VINCULACIÓN MUERTO: requestPairingCode() de Baileys
 //    escribe creds.me PROVISIONAL (jid con name '~') y emite creds.update
-//    (lib/Socket/socket.js, caso link_code_companion_reg). Ese me NO
+//    (verificado en lib/Socket/socket.js de Baileys 7.0.0-rc14). Ese me NO
 //    significa que el número esté vinculado: solo que se pidió un código.
 //    Si contaba como señal de "vinculada", un cierre entre pedir el código
 //    y escribirlo saltaba a la rama de sesión vinculada, y un 401 posterior
 //    borraba la sesión con el código aún sin usar. La señal REAL de vínculo
-//    es creds.account (configureSuccessfulPairing, validate-connection.js)
-//    o creds.registered (se pone true solo al confirmar el pair).
+//    es creds.account (la escribe configureSuccessfulPairing al recibir
+//    pair-success, ver validate-connection.js) o creds.registered (se pone
+//    true solo al confirmar el pair, ver messages-recv.js).
 // -----------------------------------------------------------------------
 
 const sessions = new Map() // sessionId -> entrada (ver nuevaEntrada)
@@ -308,10 +309,10 @@ async function conectar(entry) {
       const creds = state.creds
       // FIX: creds.me NO cuenta como vínculo real. requestPairingCode()
       // escribe un me provisional (name '~') ANTES de que el usuario escriba
-      // el código; si contaba, un cierre intermedio + 401 borraba la sesión
-      // con el código aún vivo. Señales REALES: creds.account la escribe
-      // configureSuccessfulPairing (tras pair-success) y creds.registered
-      // se pone true al confirmar el pair (messages-recv.js).
+      // el código; si contaba, un cierre intermedio dejaba "vinculada" en
+      // true y un 401 posterior borraba la sesión con el código aún vivo.
+      // Señales REALES: creds.account la escribe configureSuccessfulPairing
+      // (tras pair-success) y creds.registered se pone true al confirmar.
       const vinculada = entry.abrioAlgunaVez || !!(creds?.registered || creds?.account)
 
       // 401: normalmente es que el usuario cerró la sesión desde su
@@ -494,7 +495,7 @@ export async function revincularSubBot(sessionId) {
 // Código de vinculación de 8 caracteres para ESTE bot (el número es su id).
 // Un solo arranque limpio: borra credenciales viejas y abre el socket que
 // espera el código. No crea sockets intermedios.
-export async function pedirCodigoSubBot(sessionId, { forzar = false } = {}) {
+export async function pedirCodigoSubBot(sessionId, { forzar = false, onOpen } = {}) {
   const id = String(sessionId)
   const numero = id.replace(/\D/g, '')
   const entry = obtenerEntrada(id)
@@ -510,6 +511,11 @@ export async function pedirCodigoSubBot(sessionId, { forzar = false } = {}) {
 
   entry.ocupado = true
   try {
+    // El que llama puede querer aviso en el chat cuando la sesión abra de
+    // verdad; se registra en la entrada ANTES del arranque limpio para que
+    // sobreviva al reinicio y no se pierda el aviso de "conectado".
+    if (onOpen) entry.cb.onOpen = onOpen
+
     // Un solo arranque: borramos credenciales viejas y arrancamos un socket
     // nuevo que ya queda esperando el código. Antes bot.js llamaba primero a
     // getOrCreateSession() y después aquí casi siempre corría reiniciarLimpio(),
