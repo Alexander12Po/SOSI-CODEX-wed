@@ -24,25 +24,37 @@ export default {
 
     await sock.sendMessage(from, { text: '⏳ Generando tu código QR, espera un momento...' }, { quoted: msg })
 
-    let qrEnviado = false // evita enviar más de un QR
+    // FIX QR EXPIRADO: el QR de WhatsApp se renueva cada ~20-60 segundos.
+    // Antes solo se enviaba el primero y los siguientes se ignoraban, así
+    // que casi siempre escaneabas uno ya vencido y la vinculación fallaba.
+    // Ahora cada QR nuevo se envía y el anterior se borra del chat.
+    let ultimoMensajeQR = null
+
+    const enviarQR = async (dataUrl) => {
+      const base64Data = dataUrl.replace(/^data:image\/png;base64,/, '')
+      const buffer = Buffer.from(base64Data, 'base64')
+      if (ultimoMensajeQR) {
+        await sock.sendMessage(from, { delete: ultimoMensajeQR }).catch(() => {})
+        ultimoMensajeQR = null
+      }
+      const enviado = await sock.sendMessage(from, {
+        image: buffer,
+        caption: '📲 Escanea este código con WhatsApp > Dispositivos vinculados.\n\n🔄 Si el QR vence, se renueva solo: espera la nueva imagen y escanea la última.'
+      }, { quoted: msg })
+      ultimoMensajeQR = enviado?.key || null
+    }
 
     await getOrCreateSession(sessionId, {
-      onQR: async (dataUrl) => {
-        if (qrEnviado) return
-        qrEnviado = true
-
-        const base64Data = dataUrl.replace(/^data:image\/png;base64,/, '')
-        const buffer = Buffer.from(base64Data, 'base64')
-        await sock.sendMessage(from, {
-          image: buffer,
-          caption: '📲 Escanea este código con WhatsApp > Dispositivos vinculados. Expira en unos 20 segundos, si no alcanzas a escanear usa `.conectar` de nuevo.'
-        }, { quoted: msg })
-      },
+      onQR: (dataUrl) => { enviarQR(dataUrl).catch((err) => console.error('Error enviando QR:', err.message)) },
       onOpen: async () => {
         // Solo se registra como sesión "persistente" una vez que
         // realmente se conectó — así restoreAllSessions nunca vuelve a
         // intentar revivir intentos fallidos o QRs no escaneados.
         await registerSession(sessionId)
+        if (ultimoMensajeQR) {
+          await sock.sendMessage(from, { delete: ultimoMensajeQR }).catch(() => {})
+          ultimoMensajeQR = null
+        }
         await sock.sendMessage(from, { text: '✅ ¡Tu sesión quedó conectada correctamente! Ya puedes usar el bot desde tu propio número.' })
       }
     })

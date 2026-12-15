@@ -36,12 +36,17 @@ import { useMongoAuthState } from './mongoAuthState.js'
 // 2) Una caída transitoria (428, 408, 503...) NUNCA borra las credenciales:
 //    solo reintenta con espera creciente. Solo se borra la sesión en
 //    logout (401) o si nunca llegó a vincularse.
+// 3) FIX QR EXPIRADO (408 "QR refs attempts ended"): cuando nadie escanea
+//    el QR a tiempo, WhatsApp cierra la conexión. Antes la sesión moría y
+//    había que usar .conectar de nuevo. Ahora arranca sola un ciclo nuevo
+//    de QR (hasta MAX_CICLOS_QR veces) mientras haya alguien esperando.
 // -----------------------------------------------------------------------
 
 const sessions = new Map() // sessionId -> entrada (ver nuevaEntrada)
 
 const ESPERA_MAX_MS = 60000
 const MAX_REEMPLAZOS = 8            // 440 seguidos antes de rendirse
+const MAX_CICLOS_QR = 5             // ciclos de QR seguidos sin que nadie escanee antes de rendirse
 const CODIGO_VIGENCIA_MS = 120000
 const QR_FRESCO_MS = 60000          // un código pedido con el QR más viejo que esto no alcanzaría a usarse
 const COOLDOWN_CODIGO_MS = 15000
@@ -69,6 +74,7 @@ function nuevaEntrada(id) {
     ultimoPedidoCodigo: 0,
     intentos: 0,
     reemplazos: 0,
+    ciclosQR: 0,
     abrioAlgunaVez: false,
     timer: null,
     pendiente: null,       // cola de saveCreds en curso
@@ -129,6 +135,7 @@ export async function getOrCreateSession(sessionId, callbacks = {}) {
   if (entry.estado === 'caido') {
     entry.intentos = 0
     entry.reemplazos = 0
+    entry.ciclosQR = 0
   }
   if (!entry.conectando) {
     entry.conectando = conectar(entry).finally(() => { entry.conectando = null })
@@ -258,6 +265,7 @@ async function conectar(entry) {
         entry.abrioAlgunaVez = true
         entry.intentos = 0
         entry.reemplazos = 0
+        entry.ciclosQR = 0
         console.log(`✅ [Sesión ${id}] conectada correctamente`)
         const onOpen = entry.cb.onOpen
         entry.cb.onOpen = null // se avisa una sola vez, no en cada reconexión
@@ -288,9 +296,28 @@ async function conectar(entry) {
       if (statusCode === DisconnectReason.restartRequired) {
         return programarReconexion(entry, 500, 'Terminando de vincular…')
       }
-      // Nunca llegó a vincularse (QR expirado o conexión cortada antes de escanear).
+
+      // FIX QR EXPIRADO: se acabaron los QR del ciclo (408 "QR refs attempts
+      // ended") y nadie vinculó. Antes la sesión moría aquí. Ahora, si el QR
+      // sigue vigente para el usuario (le avisamos por el chat), arrancamos un
+      // ciclo nuevo con QR fresco, hasta MAX_CICLOS_QR veces seguidas.
+      if (!vinculada && /QR refs attempts ended/i.test(motivo)) {
+        entry.ciclosQR++
+        if (entry.ciclosQR <= MAX_CICLOS_QR) {
+          console.log(`🔄 [Sesión ${id}] QR expirado (ciclo ${entry.ciclosQR}/${MAX_CICLOS_QR}). Generando un QR nuevo...`)
+          // Las credenciales de un ciclo de QR agotado están vacías: se
+          // limpian para que el próximo ciclo arranque de cero sin 401.
+          try { await borrarSesionMongo(id, { desregistrar: false }) } catch (err) {
+            console.error(`Error limpiando sesión ${id} de Mongo:`, err.message)
+          }
+          return programarReconexion(entry, 1000, 'El QR expiró. Generando uno nuevo…')
+        }
+        return terminar(entry, 'Nadie escaneó el QR después de varios intentos. Usa .conectar para generar otro.', { borrar: true })
+      }
+
+      // Nunca llegó a vincularse (conexión cortada antes de escanear).
       if (!vinculada) {
-        return terminar(entry, 'No se llegó a vincular (QR expirado). Vuelve a vincular.', { borrar: true })
+        return terminar(entry, 'No se llegó a vincular. Vuelve a usar .conectar.', { borrar: true })
       }
       // 440: otra conexión con las mismas credenciales (deploy en curso, doble socket...).
       if (statusCode === DisconnectReason.connectionReplaced) {
@@ -345,6 +372,7 @@ async function reiniciarLimpio(entry) {
   entry.abrioAlgunaVez = false
   entry.intentos = 0
   entry.reemplazos = 0
+  entry.ciclosQR = 0
   entry.codigo = null
   entry.qr = null
   entry.detalle = ''
