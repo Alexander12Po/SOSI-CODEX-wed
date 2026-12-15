@@ -20,34 +20,16 @@ export default {
   command: ['bot'],
   description: 'Conecta tu número como bot: elige QR o código de vinculación',
   exec: async ({ sock, from, msg, sender, args }) => {
-    const sessionId = sender.split('@')[0]
     const modo = (args[0] || '').toLowerCase()
-    const activeIds = getActiveSessionIds()
-
-    if (activeIds.includes(sessionId)) {
-      return sock.sendMessage(from, { text: '✅ Ya tienes una sesión conectada como bot.' }, { quoted: msg })
-    }
-    if (activeIds.length >= MAX_SESSIONS) {
-      return sock.sendMessage(from, {
-        text: `⚠️ Ya se alcanzó el límite de ${MAX_SESSIONS} bots conectados al mismo tiempo. Pídele a alguien que se desconecte primero.`
-      }, { quoted: msg })
-    }
-
-    const onOpen = async () => {
-      // Solo se registra como sesión persistente cuando la conexión es real,
-      // igual que en .conectar (evita revivir QRs no escaneados al reiniciar).
-      await registerSession(sessionId)
-      await sock.sendMessage(from, { text: '✅ ¡Tu bot quedó conectado correctamente! Ya puedes usarlo desde tu propio número.' })
-    }
 
     const menuBot = async (aviso = '') => {
       const conImagen = await enviarImagenConBotones(sock, from, {
         titulo: '🤖 CONECTAR TU BOT',
-        cuerpo: `${aviso ? `⚠️ ${aviso}\n\n` : ''}Vincula tu número como bot con una de estas opciones:\n\n📷 *Con QR* — escanea el código desde WhatsApp.\n🔢 *Con código* — recibe un código de 8 dígitos para escribirlo en tu teléfono.`,
+        cuerpo: `${aviso ? `⚠️ ${aviso}\n\n` : ''}Vincula tu número como bot con una de estas opciones:\n\n📷 *Con QR* — escanea el código desde WhatsApp.\n🔢 *Con código* — escribe *.bot codigo* seguido de tu número de WhatsApp (ej: *.bot codigo 51987654321*) y te daremos un código de 8 dígitos.`,
         pie: 'SOSI CODEX • Vinculación de bots',
         botones: [
           rapido('📷 Conectar con QR', '.bot qr'),
-          rapido('🔢 Conectar con código', '.bot codigo'),
+          copiar('📋 Copiar ejemplo', '.bot codigo 51987654321'),
           enlace('📖 Guía de WhatsApp', 'https://faq.whatsapp.com/660794416569512')
         ],
         imagenBuffer: bannerBot()
@@ -59,7 +41,7 @@ export default {
           pie: 'SOSI CODEX • Vinculación de bots',
           botones: [
             rapido('📷 Conectar con QR', '.bot qr'),
-            rapido('🔢 Conectar con código', '.bot codigo')
+            copiar('📋 Copiar ejemplo', '.bot codigo 51987654321')
           ]
         }, msg)
       }
@@ -67,6 +49,36 @@ export default {
 
     if (!modo || !['qr', 'codigo', 'código'].includes(modo)) {
       return menuBot(modo ? 'Opción no reconocida.' : '')
+    }
+
+    // El número a vincular: para el código se escribe junto al comando
+    // (.bot codigo 51987654321); si no viene, se asume el número de quien
+    // escribió el comando.
+    let numero = (args[1] || '').replace(/\D/g, '')
+    if (!numero) numero = sender.split('@')[0]
+    if (numero.length < 8 || numero.length > 15) {
+      return sock.sendMessage(from, {
+        text: '❌ *Número inválido.* Escríbelo con código de país y sin espacios, por ejemplo: *.bot codigo 51987654321*'
+      }, { quoted: msg })
+    }
+
+    const sessionId = numero
+    const activeIds = getActiveSessionIds()
+
+    if (activeIds.includes(sessionId)) {
+      return sock.sendMessage(from, { text: `✅ El número *${numero}* ya tiene una sesión conectada como bot.` }, { quoted: msg })
+    }
+    if (activeIds.length >= MAX_SESSIONS) {
+      return sock.sendMessage(from, {
+        text: `⚠️ Ya se alcanzó el límite de ${MAX_SESSIONS} bots conectados al mismo tiempo. Pídele a alguien que se desconecte primero.`
+      }, { quoted: msg })
+    }
+
+    const onOpen = async () => {
+      // Solo se registra como sesión persistente cuando la conexión es real,
+      // igual que en .conectar (evita revivir QRs no escaneados al reiniciar).
+      await registerSession(sessionId)
+      await sock.sendMessage(from, { text: `✅ ¡El bot de *${numero}* quedó conectado correctamente! Ya puedes usarlo desde ese número.` })
     }
 
     if (modo === 'qr') {
@@ -89,7 +101,7 @@ export default {
     }
 
     // Modo código de vinculación (8 caracteres)
-    await sock.sendMessage(from, { text: '⏳ Generando tu código de vinculación, espera unos segundos...' }, { quoted: msg })
+    await sock.sendMessage(from, { text: `⏳ Generando el código de vinculación para *${numero}*, espera unos segundos...` }, { quoted: msg })
 
     await getOrCreateSession(sessionId, { onOpen })
     const r = await pedirCodigoSubBot(sessionId, { forzar: true })
@@ -100,11 +112,11 @@ export default {
     }
 
     await enviarBotones(sock, from, {
-      texto: `🔢 *Tu código de vinculación*\n\n*${r.codigo}*\n\nEscríbelo en: *WhatsApp > Dispositivos vinculados > Vincular un dispositivo > Vincular con el número de teléfono*. Dura unos 2 minutos.`,
+      texto: `🔢 *Código de vinculación para ${numero}*\n\n*${r.codigo}*\n\nEn ese teléfono abre: *WhatsApp > Dispositivos vinculados > Vincular un dispositivo > Vincular con el número de teléfono* y escribe el código. Dura unos 2 minutos.`,
       pie: 'SOSI CODEX • Vinculación de bots',
       botones: [
         copiar('📋 Copiar código', r.codigo.replace(/-/g, '')),
-        rapido('📷 Prefiero usar QR', '.bot qr')
+        rapido('📷 Prefiero usar QR', `.bot qr ${numero}`)
       ]
     }, msg)
   }
