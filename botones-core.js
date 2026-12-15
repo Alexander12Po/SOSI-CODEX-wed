@@ -2,10 +2,10 @@
 // Núcleo del sistema de botones interactivos de SOSI CODEX (compartido por .js y .cjs)
 // Baileys oficial (@whiskeysockets/baileys 7.x, sin fork).
 //
-// Realidad de la API: WhatsApp NO permite combinar imagen + botones nativos en un
-// mismo payload. Lo que sí permite es un mensaje interactivo (native flow) cuyo
-// "hero image" aparece arriba y los botones justo debajo, en UN SOLO MENSAJE.
-// Ese es el formato que implementa enviarImagenConBotones().
+// FOTO + BOTONES EN UN SOLO MENSAJE: la foto se sube con prepareWAMessageMedia y se usa como
+// cabecera (header) de un mensaje interactivo (native flow); los botones quedan justo debajo.
+// (Antes se llamaba a waUploadToServer con un objeto inventado: la subida fallaba siempre y el
+//  menú caía al reintento "solo botones", por eso la foto nunca aparecía.)
 
 // Botón de respuesta rápida: al tocarlo, el bot recibe el id como si fuera un comando
 export const rapido = (texto, id) => ({
@@ -32,16 +32,7 @@ export const lista = (titulo, secciones) => ({
   buttonParamsJson: JSON.stringify({ title: titulo, sections: secciones })
 })
 
-// Imagen "hero" del mensaje interactivo (arriba de los botones)
-const imagenHero = (assetId) => ({
-  type: 'hero',
-  file: { asset_url: assetId },
-  id: 'hero_sosi'
-})
-
 // Deja solo el mensaje citado "plano" que Baileys sabe procesar.
-// Si viene undefined o con un tipo raro (buttonsMessage, viewOnce...), se descarta
-// para no romper generateWAMessageFromContent (que lanza TypeError con msgType undefined).
 function citaSegura(quoted, normalizeMessageContent) {
   if (!quoted?.message || !quoted?.key) return undefined
   const m = normalizeMessageContent(quoted.message)
@@ -68,62 +59,65 @@ async function baseBaileys() {
   return {
     B,
     generateWAMessageFromContent: B.generateWAMessageFromContent,
+    prepareWAMessageMedia: B.prepareWAMessageMedia,
     proto: B.proto,
     normalizeMessageContent: B.normalizeMessageContent
   }
 }
 
-// --- Sube una imagen local y devuelve su mediaKey/assetId (para usarla como hero) ---
-async function subirImagen(sock, buffer, msgOptions = {}) {
-  const upload = sock.waUploadToServer
-  if (typeof upload !== 'function') throw new Error('waUploadToServer no disponible')
-  const res = await upload({
-    product: 'linked_device',
-    media: buffer,
-    messageType: 'image',
-    ...msgOptions
-  })
-  if (!res?.mediaKey) throw new Error('La subida de imagen no devolvió mediaKey')
-  return res.mediaKey
+// --- Tarjetas enviadas por este proceso: id del mensaje -> número del bot que lo envió ---
+// Sirve para que, si hay varios bots/sub-bots en el mismo grupo, SOLO responda el dueño del botón.
+const numero = (jid) => String(jid || '').split('@')[0].split(':')[0]
+const tarjetas = new Map()
+function registrarTarjeta(sock, id) {
+  if (!id) return
+  tarjetas.set(id, numero(sock?.user?.id))
+  if (tarjetas.size > 500) tarjetas.delete(tarjetas.keys().next().value)
+}
+
+// Sube la imagen y devuelve { imageMessage } listo para usar como cabecera
+async function prepararImagen(sock, { imagenBuffer, imagenUrl }, prepareWAMessageMedia) {
+  let buffer = imagenBuffer
+  if (!buffer && imagenUrl) {
+    const axios = (await import('axios')).default
+    const r = await axios.get(imagenUrl, { responseType: 'arraybuffer', timeout: 20000 })
+    buffer = Buffer.from(r.data)
+  }
+  if (!buffer) return null
+  const media = await prepareWAMessageMedia({ image: buffer }, { upload: sock.waUploadToServer })
+  if (!media?.imageMessage) throw new Error('prepareWAMessageMedia no devolvió imageMessage')
+  return media
 }
 
 // --- Mensaje interactivo con IMAGEN ARRIBA + BOTONES DEBAJO (un solo mensaje) ---
-// opts: { titulo, cuerpo, pie, botones, quoted, imagenBuffer?, imagenUrl? }
-// Estrategia robusta:
-//   1) Si hay imagen (buffer o URL), se sube como media de WhatsApp y se envía
-//      el mensaje interactivo con hero image => foto + botones juntos.
-//   2) Si la subida o el envío fallan, reintenta SIN imagen (solo botones),
-//      para que los botones NUNCA dejen de funcionar.
+// opts: { titulo, cuerpo, pie, botones, imagenBuffer?, imagenUrl? }
+// Si la imagen falla (archivo ausente, subida rota) reintenta SIN imagen: los botones nunca se quedan mudos.
 // Devuelve true si se envió con imagen.
 export async function enviarImagenConBotones(sock, jid, opts) {
-  const { titulo = '', cuerpo = '', pie = '', botones = [], quoted, imagenBuffer, imagenUrl } = opts
+  const { titulo = '', cuerpo = '', pie = '', botones = [], imagenBuffer, imagenUrl } = opts
   if (!botones.length) throw new Error('enviarImagenConBotones requiere al menos un botón')
 
-  const { generateWAMessageFromContent, proto } = await baseBaileys()
+  const { generateWAMessageFromContent, prepareWAMessageMedia, proto } = await baseBaileys()
   const IM = proto.Message.InteractiveMessage
 
-  let assetId = null
-  try {
-    if (imagenBuffer) {
-      assetId = await subirImagen(sock, imagenBuffer)
-    } else if (imagenUrl) {
-      const axios = (await import('axios')).default
-      const r = await axios.get(imagenUrl, { responseType: 'arraybuffer', timeout: 20000 })
-      assetId = await subirImagen(sock, Buffer.from(r.data))
+  let media = null
+  if (!imagenBuffer && !imagenUrl) {
+    console.warn('[botones] no hay imagen (revisa la carpeta media/): el mensaje saldrá solo con botones')
+  } else {
+    try {
+      media = await prepararImagen(sock, { imagenBuffer, imagenUrl }, prepareWAMessageMedia)
+    } catch (err) {
+      console.error('No se pudo preparar la imagen, se enviará sin imagen:', err.message)
     }
-  } catch (err) {
-    console.error('No se pudo preparar la imagen del menú, reintentando sin imagen:', err.message)
-    assetId = null
   }
 
-  const construir = () => {
+  const construir = (m) => {
     const interactive = IM.create({
-      header: IM.Header.create({
-        title: titulo || undefined,
-        hasMediaAttachment: !!assetId,
-        ...(assetId ? { imageMessage: imagenHero(assetId) } : {})
-      }),
-      body: IM.Body.create({ text: cuerpo || '.' }),
+      header: IM.Header.create(m
+        ? { hasMediaAttachment: true, ...m }
+        : { title: titulo || undefined, hasMediaAttachment: false }),
+      // con foto, el título va en la primera línea del cuerpo (la cabecera ya es la foto)
+      body: IM.Body.create({ text: (m && titulo ? `*${titulo}*\n` : '') + (cuerpo || '.') }),
       footer: IM.Footer.create({ text: pie || '' }),
       nativeFlowMessage: IM.NativeFlowMessage.create({ buttons: botones })
     })
@@ -134,31 +128,25 @@ export async function enviarImagenConBotones(sock, jid, opts) {
           interactiveMessage: interactive
         }
       }
-    }, { userJid: sock.user?.id, messageId: undefined })
+    }, { userJid: sock.user?.id })
   }
 
-  const enviar = async (conImagen) => {
-    const msg = construir()
-    if (conImagen) msg.message.viewOnceMessage.message.interactiveMessage.header.imageMessage.mediaCount = 1
+  const enviar = async (m) => {
+    const msg = construir(m)
     await sock.relayMessage(jid, msg.message, {
       messageId: msg.key.id,
       additionalNodes: nodosNativeFlow(jid)
     })
+    registrarTarjeta(sock, msg.key.id)
   }
 
   try {
-    await enviar(!!assetId)
-    return !!assetId
+    await enviar(media)
+    return !!media
   } catch (err) {
+    if (!media) throw err
     console.error('Falló el mensaje con imagen, reintentando solo botones:', err.message)
-    // Reintento SIN imagen para garantizar que los botones respondan siempre
-    const msgSin = construir()
-    delete msgSin.message.viewOnceMessage.message.interactiveMessage.header.imageMessage
-    msgSin.message.viewOnceMessage.message.interactiveMessage.header.hasMediaAttachment = false
-    await sock.relayMessage(jid, msgSin.message, {
-      messageId: msgSin.key.id,
-      additionalNodes: nodosNativeFlow(jid)
-    })
+    await enviar(null)
     return false
   }
 }
@@ -185,23 +173,47 @@ export async function enviarBotones(sock, jid, { texto, pie = '', botones }, quo
     messageId: msg.key.id,
     additionalNodes: nodosNativeFlow(jid)
   })
+  registrarTarjeta(sock, msg.key.id)
+}
+
+const normalizar = (message, normalizeMessageContent) => {
+  if (!normalizeMessageContent) return message
+  try { return normalizeMessageContent(message) } catch { return message }
 }
 
 // Lee el botón que tocó el usuario y devuelve su id (o null)
 // Cubre los formatos reales de paramsJson según el tipo de botón:
 //   quick_reply    -> { id }
-//   single_select  -> { single_select_reply: { id } }
+//   single_select  -> { id } o { single_select_reply: { id | selectedRowId } }
 //   cta_url        -> { url_button_reply: { id } }
+// y los formatos antiguos (listResponse / buttonsResponse / templateButtonReply).
 export function leerBoton(message, normalizeMessageContent) {
-  let m = message
-  if (normalizeMessageContent) {
-    try { m = normalizeMessageContent(message) } catch { /* se usa el crudo */ }
-  }
+  const m = normalizar(message, normalizeMessageContent)
   const r = m?.interactiveResponseMessage
   const json = r?.nativeFlowResponseMessage?.paramsJson || r?.paramsJson
-  if (!json) return null
-  try {
-    const p = JSON.parse(json)
-    return p.id || p.single_select_reply?.id || p.url_button_reply?.id || null
-  } catch { return null }
+  if (json) {
+    try {
+      const p = JSON.parse(json)
+      const id = p.id || p.single_select_reply?.id || p.single_select_reply?.selectedRowId ||
+        p.single_select_reply?.selected_row_id || p.url_button_reply?.id || null
+      if (id) return String(id)
+    } catch { /* paramsJson inválido */ }
+  }
+  return m?.listResponseMessage?.singleSelectReply?.selectedRowId ||
+    m?.buttonsResponseMessage?.selectedButtonId ||
+    m?.templateButtonReplyMessage?.selectedId || null
+}
+
+// ¿La pulsación es de una tarjeta de ESTE bot? (evita que 2 bots del mismo grupo respondan a la vez)
+// Solo descarta cuando hay evidencia clara de que el botón es de otro; ante la duda, acepta.
+export function esBotonMio(message, sock, normalizeMessageContent) {
+  const m = normalizar(message, normalizeMessageContent)
+  const ctx = m?.interactiveResponseMessage?.contextInfo || m?.listResponseMessage?.contextInfo ||
+    m?.buttonsResponseMessage?.contextInfo || m?.templateButtonReplyMessage?.contextInfo
+  if (!ctx?.stanzaId) return true
+  if (tarjetas.has(ctx.stanzaId)) return tarjetas.get(ctx.stanzaId) === numero(sock?.user?.id)
+  const p = ctx.participant
+  if (!p) return true
+  if (String(p).endsWith('@lid') && !sock?.user?.lid) return true // no se puede comparar → se acepta
+  return [sock?.user?.id, sock?.user?.lid].filter(Boolean).map(numero).includes(numero(p))
 }

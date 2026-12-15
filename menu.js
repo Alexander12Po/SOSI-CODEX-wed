@@ -2,8 +2,9 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { botConfig } from '../config.js'
+import { costoPorComando } from '../costos.js'
 import User from '../models/User.js'
-import { enviarImagenConBotones, rapido, lista } from '../botones.js'
+import { enviarBotones, rapido, lista } from '../botones.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -14,7 +15,7 @@ function limpiarNombre(nombre) {
   return primeraPalabra.length > 0 ? primeraPalabra : 'Usuario'
 }
 
-// --- Mapa manual de categorías por comando (solo para la lista "Ver comandos") ---
+// --- Mapa manual de categorías por comando ---
 const categoriaPorComando = {
   addcredito: 'ADMIN',
   setcredito: 'ADMIN',
@@ -34,7 +35,8 @@ const categoriaPorComando = {
   cmds: 'ACCESO_RAPIDO',
   sosi: 'A_MAS_COMANDOS',
 
-  // Los comandos de consultas se agrupan en la lista desplegable del botón 📖
+  // Los comandos de consultas ya no se listan uno por uno en el .menu:
+  // ahora se agrupan y se ven todos juntos con el comando .cmds
   ag: 'CONSULTAS',
   denuncias: 'CONSULTAS',
   dir: 'CONSULTAS',
@@ -52,29 +54,50 @@ const categoriaPorComando = {
   vv: 'CONSULTAS'
 }
 
-const ordenCategorias = ['ACCESO_RAPIDO', 'CONSULTAS', 'ADMIN', 'USUARIO', 'GENERAL', 'OTROS']
+// 'CONSULTAS' ya no está en esta lista: por eso esa categoría no se
+// imprime en el .menu, aunque los comandos sigan clasificados arriba
+// (por si en el futuro se quiere usar esa clasificación en otro lado, como en .cmds).
+const ordenCategorias = ['ACCESO_RAPIDO', 'ADMIN', 'USUARIO', 'GENERAL', 'OTROS']
 
 const emojiCategoria = {
   ACCESO_RAPIDO: '🔎',
   ADMIN: '👑',
   USUARIO: '👤',
   GENERAL: '🌐',
-  CONSULTAS: '🪪',
+  CONSULTAS: '🔎',
   OTROS: '📦'
 }
 
-// Banner del sistema (media/menu.png o la que indique botConfig.menuImage)
-function leerBannerMenu(imagenRelativa) {
-  try {
-    if (/^https?:\/\//i.test(imagenRelativa)) return null // se maneja por URL dentro del core
-    const p = path.resolve(__dirname, '..', imagenRelativa)
-    return fs.existsSync(p) ? fs.readFileSync(p) : null
-  } catch { return null }
+// Emoji sugerido por comando (si no está aquí, usa uno genérico)
+const emojiComando = {
+  addcredito: '💳',
+  listausuarios: '👥',
+  registrar: '📝',
+  credito: '💎',
+  comprar: '🛒',
+  menu: '📖',
+  info: '🤖',
+  ping: '🏓',
+  cmds: '🔎',
+  sosi: '🚧',
+  dni: '🪪',
+  nm: '👤',
+  telp: '📱',
+  placa: '🚗',
+  dir: '🏠',
+  ag: '🌳',
+  sueldo: '💼',
+  soat: '🛡️',
+  fiscalia: '⚖️',
+  denuncias: '🚨',
+  rfm: '📂',
+  vv: '👁️',
+  dnielectronico: '💳'
 }
 
 export default {
   command: ['menu', 'help'],
-  description: 'Muestra el menú principal con botones interactivos',
+  description: 'Muestra el menú de comandos',
   exec: async ({ sock, from, msg, sender }) => {
     // --- Verificar registro antes de mostrar el menú ---
     const usuario = await User.findOne({ numero: sender })
@@ -95,65 +118,103 @@ export default {
     const { getUniquePlugins } = await import('../handler.js')
     const nombre = limpiarNombre(usuario.nombre || msg.pushName)
     const commandList = getUniquePlugins()
-    const esAdmin = botConfig.admins.some(a => String(a).split('@')[0] === sender.split('@')[0])
 
-    // --- Lista completa de comandos agrupada SOLO dentro del botón desplegable 📖 ---
+    // --- Agrupar comandos por categoría ---
     const categorias = {}
-    for (const pl of commandList) {
-      const cmdPrincipal = pl.command[0]
+    for (const p of commandList) {
+      const cmdPrincipal = p.command[0]
       const cat = categoriaPorComando[cmdPrincipal] || 'OTROS'
       if (!categorias[cat]) categorias[cat] = []
-      categorias[cat].push(pl)
+      categorias[cat].push(p)
     }
 
-    const secciones = []
-    const idsUsados = new Set()
+    let bloquesCategorias = ''
     for (const cat of ordenCategorias) {
-      const filas = (categorias[cat] || [])
-        .map(pl => ({ id: `${botConfig.prefix}${pl.command[0]}`, pl }))
-        .filter(({ id }) => !idsUsados.has(id)) // sin ids duplicados (callback_data único)
-        .slice(0, 25)
-        .map(({ id, pl }) => ({
-          title: id,
+      const plugins = categorias[cat]
+      if (!plugins || plugins.length === 0) continue
+
+      const emoji = emojiCategoria[cat] || '📂'
+      const tituloLinea = `╭──── ${emoji} ${cat} ────╮`
+      const cierreLinea = '╰' + '─'.repeat(tituloLinea.length - 2) + '╯'
+
+      const items = plugins
+        .map(p => {
+          const cmdPrincipal = p.command[0]
+          const emojiCmd = emojiComando[cmdPrincipal] || '✧'
+          const costo = costoPorComando.hasOwnProperty(cmdPrincipal) ? costoPorComando[cmdPrincipal] : null
+          let etiquetaCosto = ''
+          if (costo === 0) etiquetaCosto = ' 🆓'
+          else if (costo !== null) etiquetaCosto = ` 💰${costo}`
+
+          return `│ ${emojiCmd} .${cmdPrincipal}${etiquetaCosto}\n│ ➜ ${p.description}\n│`
+        })
+        .join('\n')
+
+      bloquesCategorias += `${tituloLinea}\n${items}\n${cierreLinea}\n\n`
+    }
+    // ----------------------------------------------------------
+
+    const caption = `╔════════════════════╗
+║ 🤖 ${botConfig.botName}
+║ 🇵🇪 CONSULTAS PERÚ
+╚════════════════════╝
+
+╭──── 👤 PERFIL ────╮
+│ Hola: *${nombre}*
+│ 💎 Créditos: ${usuario.creditos}
+│ 🟢 Estado: ONLINE
+╰───────────────────╯
+
+${bloquesCategorias}╭───────────────────╮
+│ 🔰 ${botConfig.botName} VIP
+│ ⚡ Sistema activo
+╰───────────────────╯`
+
+    const esURL = /^https?:\/\//i.test(botConfig.menuImage)
+
+    if (esURL) {
+      await sock.sendMessage(
+        from,
+        { image: { url: botConfig.menuImage }, caption },
+        { quoted: msg }
+      )
+    } else {
+      const imagePath = path.join(__dirname, '..', botConfig.menuImage)
+      if (fs.existsSync(imagePath)) {
+        await sock.sendMessage(
+          from,
+          { image: fs.readFileSync(imagePath), caption },
+          { quoted: msg }
+        )
+      } else {
+        await sock.sendMessage(from, { text: caption }, { quoted: msg })
+      }
+    }
+
+    // --- Botones interactivos ---
+    // Van en un mensaje aparte: si WhatsApp no los muestra, el menú de arriba sigue completo.
+    try {
+      const p = botConfig.prefix
+      const secciones = []
+      for (const cat of ordenCategorias) {
+        const filas = (categorias[cat] || []).slice(0, 10).map(pl => ({
+          title: `${p}${pl.command[0]}`,
           description: String(pl.description || '').slice(0, 72),
-          id
+          id: `${p}${pl.command[0]}`
         }))
-      for (const f of filas) idsUsados.add(f.id)
-      if (filas.length) secciones.push({ title: `${emojiCategoria[cat] || '📂'} ${cat}`.slice(0, 24), rows: filas })
+        if (filas.length) secciones.push({ title: `${emojiCategoria[cat] || '📂'} ${cat}`.slice(0, 24), rows: filas })
+      }
+      await enviarBotones(sock, from, {
+        texto: `Hola *${nombre}*, elige una opción:`,
+        pie: botConfig.botName,
+        botones: [
+          rapido('🔎 Consultas', `${p}cmds`),
+          rapido('👤 Mi perfil', `${p}perfil`),
+          lista('📖 Ver comandos', secciones)
+        ]
+      }, msg)
+    } catch (err) {
+      console.error('No se pudieron enviar los botones del menú:', err.message)
     }
-
-    // --- Botones: todos con ids únicos que apuntan a comandos reales ---
-    const botonesRapidos = [
-      rapido('🔎 Consultas', `${botConfig.prefix}cmds`),
-      rapido('👤 Mi perfil', `${botConfig.prefix}credito`),
-      rapido('💎 Comprar créditos', `${botConfig.prefix}comprar`),
-      rapido('📝 Registrarse', `${botConfig.prefix}registrar`)
-    ]
-    // Si un comando ya tiene botón rápido, se quita de la lista desplegable
-    // para que no existan callback_data repetidos en el mismo mensaje.
-    for (const b of botonesRapidos) {
-      idsUsados.add(JSON.parse(b.buttonParamsJson).id)
-    }
-    for (const s of secciones) {
-      s.rows = s.rows.filter(r => !idsUsados.has(r.id))
-    }
-    const seccionesFiltradas = secciones.filter(s => s.rows.length)
-
-    const botones = [...botonesRapidos]
-    if (seccionesFiltradas.length) botones.push(lista('📖 Ver comandos', seccionesFiltradas))
-    if (esAdmin) botones.push(rapido('👑 Panel admin', `${botConfig.prefix}listausuarios`))
-
-    // --- UN SOLO MENSAJE: fotografía arriba + botones debajo ---
-    // Sin texto largo: identidad mínima en el propio mensaje interactivo.
-    const imagenUrl = /^https?:\/\//i.test(botConfig.menuImage) ? botConfig.menuImage : null
-    await enviarImagenConBotones(sock, from, {
-      titulo: `🤖 ${botConfig.botName} 🇵🇪`,
-      cuerpo: `👤 ${nombre} • 💎 ${usuario.creditos}\n🟢 ONLINE — Elige una opción 👇`,
-      pie: 'CONSULTAS PERÚ • Verde Premium',
-      botones,
-      quoted: msg,
-      imagenBuffer: imagenUrl ? null : leerBannerMenu(botConfig.menuImage),
-      imagenUrl
-    })
   }
 }

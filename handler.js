@@ -7,6 +7,7 @@ import { preguntarIA, chatActivo } from './groq.js'; // ✅ MANTENIDO
 import { transcribirAudio, generarAudioRespuesta } from './audio.js'; // ✅ MANTENIDO
 import { chatsConIA } from './plugins/sos.js'; // 🆕 NUEVO: Para la IA fría
 import axios from 'axios'; // 🆕 NUEVO: Para la API de Xrahat
+import { leerBoton, esBotonMio } from './botones.js'; // 🆕 BOTONES: leer pulsaciones
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -55,9 +56,24 @@ export function getUniquePlugins() {
 
 await loadPlugins();
 
+// 🆕 ANTI-DUPLICADOS: el mismo mensaje/pulsación no se procesa dos veces (reconexión, listener repetido).
+// La clave incluye el número del bot, así los sub-bots no se bloquean entre sí.
+const vistos = new Map();
+function yaProcesado(sock, msg) {
+  const id = msg.key?.id;
+  if (!id) return false;
+  const k = `${sock.user?.id || ''}|${msg.key.remoteJid}|${id}`;
+  const ahora = Date.now();
+  if (vistos.has(k)) return true;
+  vistos.set(k, ahora);
+  if (vistos.size > 1000) for (const [kk, t] of vistos) { if (ahora - t > 120000) vistos.delete(kk); else break; }
+  return false;
+}
+
 export async function handler(sock, m) {
   const msg = m.messages[0];
   if (!msg?.message) return;
+  if (yaProcesado(sock, msg)) return; // 🆕
   const from = msg.key.remoteJid;
   const type = Object.keys(msg.message)[0];
 
@@ -83,12 +99,20 @@ export async function handler(sock, m) {
     return;
   }
 
-  const body =
+  let body =
     type === 'conversation' ? msg.message.conversation :
     type === 'extendedTextMessage' ? msg.message.extendedTextMessage.text :
     type === 'imageMessage' ? (msg.message.imageMessage.caption || '') :
     type === 'videoMessage' ? (msg.message.videoMessage.caption || '') :
     '';
+
+  // 🆕 BOTONES: una pulsación (botón rápido o fila de lista) llega como interactiveResponseMessage, no como
+  // texto. Se convierte en el comando que representa, así corre por el mismo flujo de siempre.
+  const idBoton = leerBoton(msg.message);
+  if (idBoton) {
+    if (!esBotonMio(msg.message, sock)) return; // botón de otro bot del mismo grupo
+    body = idBoton;
+  }
 
   if (!body) return;
 
