@@ -47,16 +47,19 @@ import { useMongoAuthState } from './mongoAuthState.js'
 //    recién vinculada y el usuario tenía que vincular una y otra vez
 //    ("se queda trabado al vincular"). Ahora ese caso se trata como un
 //    choque de conexiones: se reintenta y NO se borra nada.
-// 5) FIX CÓDIGO DE VINCULACIÓN MUERTO: requestPairingCode() de Baileys
-//    escribe creds.me PROVISIONAL (jid con name '~') y emite creds.update
-//    (verificado en lib/Socket/socket.js de Baileys 7.0.0-rc14). Ese me NO
-//    significa que el número esté vinculado: solo que se pidió un código.
-//    Si contaba como señal de "vinculada", un cierre entre pedir el código
-//    y escribirlo saltaba a la rama de sesión vinculada, y un 401 posterior
-//    borraba la sesión con el código aún sin usar. La señal REAL de vínculo
-//    es creds.account (la escribe configureSuccessfulPairing al recibir
-//    pair-success, ver validate-connection.js) o creds.registered (se pone
-//    true solo al confirmar el pair, ver messages-recv.js).
+// 5) FIX CÓDIGO DE VINCULACIÓN MUERTO:
+//    a) requestPairingCode() de Baileys escribe creds.me PROVISIONAL (jid
+//       con name '~') y emite creds.update. Ese me NO significa que el
+//       número esté vinculado: solo que se pidió un código. La señal REAL
+//       de vínculo es creds.account (configureSuccessfulPairing) o
+//       creds.registered (true solo al confirmar el pair).
+//    b) Baileys envía el nombre del dispositivo como "browser[1]
+//       (browser[0])" (companion_platform_display). Con la identidad de
+//       estas sesiones eso es "Chrome (SOSI CODEX)", nombre que WhatsApp
+//       rechaza para códigos de vinculación: la librería devuelve el
+//       código, pero al escribirlo en el teléfono NO vincula. Igual que en
+//       zen.js (pedirCodigoConNombreValido), solo para ese paso se usa
+//       "Chrome (Windows)".
 // -----------------------------------------------------------------------
 
 const sessions = new Map() // sessionId -> entrada (ver nuevaEntrada)
@@ -526,8 +529,29 @@ export async function pedirCodigoSubBot(sessionId, { forzar = false, onOpen } = 
     if (!listo || entry.estado !== 'qr' || !entry.sock) {
       return { status: 503, error: 'No se pudo conectar con WhatsApp para generar el código. Intenta otra vez o usa el QR.' }
     }
-    console.log(`🔑 [Sesión ${id}] Pidiendo código de vinculación para ${numero}...`)
-    const codigo = await entry.sock.requestPairingCode(numero)
+    // Arreglo heredado de zen.js (pedirCodigoConNombreValido): Baileys envía
+    // el nombre del dispositivo como "browser[1] (browser[0])". Con la
+    // identidad de la sesión eso sale "Chrome (SOSI CODEX)", un nombre que
+    // WhatsApp rechaza para códigos: la librería devuelve el código pero al
+    // escribirlo en el teléfono NO vincula. Solo para este paso usamos
+    // "Chrome (Windows)"; la identidad del socket no se toca.
+    const sock = entry.sock
+    const osOriginal = sock.browser?.[0]
+    const navOriginal = sock.browser?.[1]
+    if (osOriginal && navOriginal) {
+      sock.browser[0] = 'Windows'
+      sock.browser[1] = 'Chrome'
+    }
+    let codigo
+    try {
+      console.log(`🔑 [Sesión ${id}] Pidiendo código de vinculación para ${numero}...`)
+      codigo = await sock.requestPairingCode(numero)
+    } finally {
+      if (osOriginal && navOriginal) {
+        sock.browser[0] = osOriginal
+        sock.browser[1] = navOriginal
+      }
+    }
     const legible = codigo.match(/.{1,4}/g)?.join('-') || codigo
     entry.codigo = legible
     entry.codigoAt = Date.now()
