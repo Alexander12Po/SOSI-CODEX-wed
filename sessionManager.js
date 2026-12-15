@@ -47,6 +47,15 @@ import { useMongoAuthState } from './mongoAuthState.js'
 //    recién vinculada y el usuario tenía que vincular una y otra vez
 //    ("se queda trabado al vincular"). Ahora ese caso se trata como un
 //    choque de conexiones: se reintenta y NO se borra nada.
+// 5) FIX CÓDIGO DE VINCULACIÓN MUERTO: requestPairingCode() de Baileys
+//    escribe creds.me PROVISIONAL (jid con name '~') y emite creds.update
+//    (lib/Socket/socket.js, caso link_code_companion_reg). Ese me NO
+//    significa que el número esté vinculado: solo que se pidió un código.
+//    Si contaba como señal de "vinculada", un cierre entre pedir el código
+//    y escribirlo saltaba a la rama de sesión vinculada, y un 401 posterior
+//    borraba la sesión con el código aún sin usar. La señal REAL de vínculo
+//    es creds.account (configureSuccessfulPairing, validate-connection.js)
+//    o creds.registered (se pone true solo al confirmar el pair).
 // -----------------------------------------------------------------------
 
 const sessions = new Map() // sessionId -> entrada (ver nuevaEntrada)
@@ -297,7 +306,13 @@ async function conectar(entry) {
       console.log(`❌ [Sesión ${id}] Conexión cerrada. Código: ${statusCode} | ${motivo}`)
 
       const creds = state.creds
-      const vinculada = entry.abrioAlgunaVez || !!(creds?.registered || creds?.me)
+      // FIX: creds.me NO cuenta como vínculo real. requestPairingCode()
+      // escribe un me provisional (name '~') ANTES de que el usuario escriba
+      // el código; si contaba, un cierre intermedio + 401 borraba la sesión
+      // con el código aún vivo. Señales REALES: creds.account la escribe
+      // configureSuccessfulPairing (tras pair-success) y creds.registered
+      // se pone true al confirmar el pair (messages-recv.js).
+      const vinculada = entry.abrioAlgunaVez || !!(creds?.registered || creds?.account)
 
       // 401: normalmente es que el usuario cerró la sesión desde su
       // teléfono (credenciales inservibles). PERO un 401 cuyo motivo es
@@ -323,6 +338,7 @@ async function conectar(entry) {
       // Se espera 2 s antes de reconectar para darle tiempo a la conexión
       // vieja a morir del todo (reconectar muy rápido provoca el 401 conflict).
       if (statusCode === DisconnectReason.restartRequired) {
+        console.log(`🔁 [Sesión ${id}] 515 tras vincular: esperando 2 s para reconectar...`)
         return programarReconexion(entry, 2000, 'Terminando de vincular…')
       }
 
@@ -343,9 +359,11 @@ async function conectar(entry) {
         return terminar(entry, 'Nadie escaneó el QR después de varios intentos. Usa .conectar para generar otro.', { borrar: true })
       }
 
-      // Nunca llegó a vincularse (conexión cortada antes de escanear).
+      // Nunca llegó a vincularse (conexión cortada antes de escanear O antes
+      // de escribir el código de vinculación). Se limpia para que el siguiente
+      // intento arranque de cero.
       if (!vinculada) {
-        return terminar(entry, 'No se llegó a vincular. Vuelve a usar .conectar.', { borrar: true })
+        return terminar(entry, 'No se llegó a vincular. Vuelve a usar .conectar o .bot codigo.', { borrar: true })
       }
       // 440: otra conexión con las mismas credenciales (deploy en curso, doble socket...).
       if (statusCode === DisconnectReason.connectionReplaced) {
@@ -357,8 +375,8 @@ async function conectar(entry) {
       }
       // Cualquier otra caída (red, 408, 428, 503...): reintentar con espera creciente.
       entry.intentos++
-      const espera = Math.min(2000 * 2 ** (entry.intentos - 1), ESPERA_MAX_MS)
-      programarReconexion(entry, espera, `Reintento ${entry.intentos} en ${Math.round(espera / 1000)} s (código ${statusCode})`)
+      const esperaCaida = Math.min(2000 * 2 ** (entry.intentos - 1), ESPERA_MAX_MS)
+      programarReconexion(entry, esperaCaida, `Reintento ${entry.intentos} en ${Math.round(esperaCaida / 1000)} s (código ${statusCode})`)
     })
 
     sock.ev.on('messages.upsert', async (m) => {
@@ -474,11 +492,12 @@ export async function revincularSubBot(sessionId) {
 }
 
 // Código de vinculación de 8 caracteres para ESTE bot (el número es su id).
+// Un solo arranque limpio: borra credenciales viejas y abre el socket que
+// espera el código. No crea sockets intermedios.
 export async function pedirCodigoSubBot(sessionId, { forzar = false } = {}) {
   const id = String(sessionId)
   const numero = id.replace(/\D/g, '')
-  const entry = sessions.get(id)
-  if (!entry) return { status: 404, error: 'Ese bot no existe en el panel.' }
+  const entry = obtenerEntrada(id)
   if (numero.length < 8 || numero.length > 15) {
     return { status: 400, error: 'El identificador de este bot no es un número de teléfono válido.' }
   }
@@ -486,19 +505,22 @@ export async function pedirCodigoSubBot(sessionId, { forzar = false } = {}) {
     return { status: 409, error: 'Este bot no está caído. Confirma que quieres volver a vincularlo.' }
   }
   if (entry.ocupado) return { status: 429, error: 'Ya se está generando un código. Espera unos segundos.' }
-  const espera = COOLDOWN_CODIGO_MS - (Date.now() - entry.ultimoPedidoCodigo)
-  if (espera > 0) return { status: 429, error: 'Espera ' + Math.ceil(espera / 1000) + ' s antes de pedir otro código.' }
+  const esperaRestante = COOLDOWN_CODIGO_MS - (Date.now() - entry.ultimoPedidoCodigo)
+  if (esperaRestante > 0) return { status: 429, error: 'Espera ' + Math.ceil(esperaRestante / 1000) + ' s antes de pedir otro código.' }
 
   entry.ocupado = true
   try {
-    // Con el QR muy avanzado el código no alcanzaría a usarse: reinicio limpio.
-    const fresco = entry.sock && entry.estado === 'qr' && Date.now() - entry.inicioCiclo < QR_FRESCO_MS
-    if (!fresco) await reiniciarLimpio(entry)
+    // Un solo arranque: borramos credenciales viejas y arrancamos un socket
+    // nuevo que ya queda esperando el código. Antes bot.js llamaba primero a
+    // getOrCreateSession() y después aquí casi siempre corría reiniciarLimpio(),
+    // es decir dos sockets y dos borrados de auth en ~1 s para el mismo número.
+    await reiniciarLimpio(entry)
 
     const listo = await esperarHasta(() => entry.estado === 'qr' || entry.estado === 'conectado' || entry.estado === 'caido', 30000)
     if (!listo || entry.estado !== 'qr' || !entry.sock) {
       return { status: 503, error: 'No se pudo conectar con WhatsApp para generar el código. Intenta otra vez o usa el QR.' }
     }
+    console.log(`🔑 [Sesión ${id}] Pidiendo código de vinculación para ${numero}...`)
     const codigo = await entry.sock.requestPairingCode(numero)
     const legible = codigo.match(/.{1,4}/g)?.join('-') || codigo
     entry.codigo = legible
