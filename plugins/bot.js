@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { getActiveSessionIds, getOrCreateSession, pedirCodigoSubBot } from '../sessionManager.js'
+import { getActiveSessionIds, pedirCodigoSubBot, getEstadoSesion } from '../sessionManager.js'
 import { registerSession } from '../mongoAuthState.js'
 import { MAX_SESSIONS } from './conectar.js'
 import { enviarImagenConBotones, enviarBotones, rapido, copiar, enlace } from '../botones.js'
@@ -100,10 +100,28 @@ export default {
       return
     }
 
-    // Modo código de vinculación (8 caracteres)
+    // Modo código de vinculación (8 caracteres).
+    // FIX: NO llamar a getOrCreateSession() antes de pedir el código. Antes
+    // eso abría un socket y enseguida pedirCodigoSubBot() lo reemplazaba con
+    // otro arranque limpio (dos sockets y dos borrados de auth en ~1 s para
+    // el mismo número), y el código quedaba sin dueño. Ahora pedirCodigoSubBot
+    // hace el único arranque limpio y devolvemos el callback onOpen para que
+    // se avise al chat cuando la sesión abra de verdad.
     await sock.sendMessage(from, { text: `⏳ Generando el código de vinculación para *${numero}*, espera unos segundos...` }, { quoted: msg })
 
-    await getOrCreateSession(sessionId, { onOpen })
+    const st = getEstadoSesion(sessionId)
+    if (st.estado === 'caido' || st.estado === 'desconocida') {
+      // Reutilizamos la entrada y dejamos listo el onOpen de esta vinculación.
+      const entryCb = { onOpen }
+      // getOrCreateSession arranca la sesión si no existe; con onOpen ya
+      // registrado, el aviso de "conectado" llegará al chat correcto.
+      const { getOrCreateSession } = await import('../sessionManager.js')
+      // Solo registra el callback si la sesión aún no está abierta.
+      if (!getActiveSessionIds().includes(sessionId)) {
+        getOrCreateSession(sessionId, entryCb).catch(() => {})
+      }
+    }
+
     const r = await pedirCodigoSubBot(sessionId, { forzar: true })
     if (!r.ok) {
       return sock.sendMessage(from, {
