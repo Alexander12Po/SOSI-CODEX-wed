@@ -1,7 +1,7 @@
 import { getOrCreateSession, getActiveSessionIds } from '../sessionManager.js'
 import { registerSession } from '../mongoAuthState.js'
 
-const MAX_SESSIONS = 3
+export const MAX_SESSIONS = 3
 
 export default {
   command: ['conectar', 'vincular'],

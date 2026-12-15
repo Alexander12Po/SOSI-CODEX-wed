@@ -1,7 +1,20 @@
+import fs from 'fs'
+import path from 'path'
+import { fileURLToPath } from 'url'
 import { getActiveSessionIds, getOrCreateSession, pedirCodigoSubBot } from '../sessionManager.js'
 import { registerSession } from '../mongoAuthState.js'
 import { MAX_SESSIONS } from './conectar.js'
-import { enviarBotones, rapido, copiar } from '../botones.js'
+import { enviarImagenConBotones, enviarBotones, rapido, copiar, enlace } from '../botones.js'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
+function bannerBot() {
+  try {
+    const p = path.resolve(__dirname, '..', 'media', 'menu.png')
+    return fs.existsSync(p) ? fs.readFileSync(p) : null
+  } catch { return null }
+}
 
 export default {
   command: ['bot'],
@@ -27,20 +40,33 @@ export default {
       await sock.sendMessage(from, { text: '✅ ¡Tu bot quedó conectado correctamente! Ya puedes usarlo desde tu propio número.' })
     }
 
-    const mostrarOpciones = async (aviso = '') => {
-      await enviarBotones(sock, from, {
-        texto: `${aviso ? aviso + '\n\n' : ''}🤖 *Conectar tu bot*
-\nElige cómo quieres vincular tu número:`,
-        pie: 'SOSI CODEX • Conexión de bots',
+    const menuBot = async (aviso = '') => {
+      const conImagen = await enviarImagenConBotones(sock, from, {
+        titulo: '🤖 CONECTAR TU BOT',
+        cuerpo: `${aviso ? `⚠️ ${aviso}\n\n` : ''}Vincula tu número como bot con una de estas opciones:\n\n📷 *Con QR* — escanea el código desde WhatsApp.\n🔢 *Con código* — recibe un código de 8 dígitos para escribirlo en tu teléfono.`,
+        pie: 'SOSI CODEX • Vinculación de bots',
         botones: [
           rapido('📷 Conectar con QR', '.bot qr'),
-          rapido('🔢 Conectar con código', '.bot codigo')
-        ]
-      }, msg)
+          rapido('🔢 Conectar con código', '.bot codigo'),
+          enlace('📖 Guía de WhatsApp', 'https://faq.whatsapp.com/660794416569512')
+        ],
+        imagenBuffer: bannerBot()
+      }).catch(() => false)
+
+      if (!conImagen) {
+        await enviarBotones(sock, from, {
+          texto: '🤖 *Conectar tu bot*\n\nElige cómo quieres vincular tu número:',
+          pie: 'SOSI CODEX • Vinculación de bots',
+          botones: [
+            rapido('📷 Conectar con QR', '.bot qr'),
+            rapido('🔢 Conectar con código', '.bot codigo')
+          ]
+        }, msg)
+      }
     }
 
     if (!modo || !['qr', 'codigo', 'código'].includes(modo)) {
-      return mostrarOpciones(modo ? '⚠️ Opción no reconocida.' : '')
+      return menuBot(modo ? 'Opción no reconocida.' : '')
     }
 
     if (modo === 'qr') {
@@ -54,7 +80,7 @@ export default {
           const buffer = Buffer.from(dataUrl.replace(/^data:image\/png;base64,/, ''), 'base64')
           await sock.sendMessage(from, {
             image: buffer,
-            caption: '📲 Escanea este código con WhatsApp > Dispositivos vinculados. Expira en unos 20 segundos; si no alcanzas, usa *.bot* de nuevo o pide el código.'
+            caption: '📲 Escanea este código con *WhatsApp > Dispositivos vinculados*. Expira en unos 20 segundos; si no alcanzas, usa *.bot* de nuevo o pide el código.'
           }, { quoted: msg })
         },
         onOpen
@@ -74,11 +100,12 @@ export default {
     }
 
     await enviarBotones(sock, from, {
-      texto: `🔢 Tu código de vinculación es:
-\n*${r.codigo}*
-\nEscríbelo en: WhatsApp > Dispositivos vinculados > Vincular un dispositivo > *Vincular con el número de teléfono*. Dura unos 2 minutos.`,
-      pie: 'SOSI CODEX • Conexión de bots',
-      botones: [copiar('📋 Copiar código', r.codigo.replace(/-/g, ''))]
+      texto: `🔢 *Tu código de vinculación*\n\n*${r.codigo}*\n\nEscríbelo en: *WhatsApp > Dispositivos vinculados > Vincular un dispositivo > Vincular con el número de teléfono*. Dura unos 2 minutos.`,
+      pie: 'SOSI CODEX • Vinculación de bots',
+      botones: [
+        copiar('📋 Copiar código', r.codigo.replace(/-/g, '')),
+        rapido('📷 Prefiero usar QR', '.bot qr')
+      ]
     }, msg)
   }
 }
