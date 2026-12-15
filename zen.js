@@ -370,12 +370,17 @@ const PAGINA_VINCULAR = `<!DOCTYPE html>
 //   /qr-data       -> estado y QR actual (lo usa el panel)
 //   /codigo (POST) -> genera el código de vinculación para un número
 //   /reset-session -> borra la sesión y fuerza un QR nuevo
+//   /capture/:id, /upload -> cámara web (delegadas a webcamApp)
 // -----------------------------------------------------------------------
 const PORT = process.env.PORT || 3000
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost')
     const ruta = url.pathname
+
+    if (ruta.startsWith('/capture/') || ruta === '/upload') {
+      return webcamApp(req, res)
+    }
 
     if (['/qr', '/qr-data', '/codigo', '/reset-session'].includes(ruta) && !autorizado(url)) {
       return responderJSON(res, 401, { ok: false, error: 'Falta la clave. Abre el enlace con ?key=TU_CLAVE' })
@@ -547,7 +552,7 @@ async function startBot() {
     // Guarda los "ver una sola vez" de TODOS los mensajes del lote
     // (notify y append), antes de cualquier filtro. Es para el comando .vv
     for (const x of m.messages || []) {
-      // Si WhatsApp no entrega el contenido de un "ver una vez", el mensaje
+      // Si WhatsApp no entrega el contenido de un "ver una sola vez", el mensaje
       // llega SIN x.message. Este aviso te dice que el problema es de WhatsApp
       // (identidad del dispositivo) y no del código de vvCache.js.
       if (!x.message && (x.key?.isViewOnce || x.messageStubParameters?.[0] === 'Message absent from node')) {
@@ -593,8 +598,3 @@ startBot()
 setTimeout(() => {
   restoreAllSessions(listRegisteredSessions)
 }, 5000)
-
-// 🌐 Iniciar servidor webcam
-webcamApp.listen(process.env.PORT || 3000, () => {
-  console.log(`🌐 Servidor webcam activo en puerto ${process.env.PORT || 3000}`)
-})
