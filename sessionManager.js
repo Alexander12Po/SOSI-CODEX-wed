@@ -29,7 +29,7 @@ import { useMongoAuthState } from './mongoAuthState.js'
 //   caido        -> se detuvo (logout, bloqueo, QR expirado...). Hay que
 //                   pulsar "Volver a vincular" en el panel.
 //
-// IMPORTANTE (causa del bug de "dejan de responder a los ~1 min"):
+// IMPORTANTE:
 // 1) Los eventos de un socket viejo ya no pueden tocar a su reemplazo:
 //    cada socket tiene un número de generación (gen) y sus listeners se
 //    ignoran si la generación ya cambió.
@@ -40,12 +40,19 @@ import { useMongoAuthState } from './mongoAuthState.js'
 //    el QR a tiempo, WhatsApp cierra la conexión. Antes la sesión moría y
 //    había que usar .conectar de nuevo. Ahora arranca sola un ciclo nuevo
 //    de QR (hasta MAX_CICLOS_QR veces) mientras haya alguien esperando.
+// 4) FIX 401 DISFRAZADO: justo después de vincular (tras el 515), WhatsApp
+//    a veces cierra la sesión vieja con un 401 cuyo motivo es "conflict".
+//    Eso NO es un logout real: es un choque entre la conexión vieja y la
+//    nueva. Borrar las credenciales en ese momento destruía la sesión
+//    recién vinculada y el usuario tenía que vincular una y otra vez
+//    ("se queda trabado al vincular"). Ahora ese caso se trata como un
+//    choque de conexiones: se reintenta y NO se borra nada.
 // -----------------------------------------------------------------------
 
 const sessions = new Map() // sessionId -> entrada (ver nuevaEntrada)
 
 const ESPERA_MAX_MS = 60000
-const MAX_REEMPLAZOS = 8            // 440 seguidos antes de rendirse
+const MAX_REEMPLAZOS = 8            // 440/401-conflict seguidos antes de rendirse
 const MAX_CICLOS_QR = 5             // ciclos de QR seguidos sin que nadie escanee antes de rendirse
 const CODIGO_VIGENCIA_MS = 120000
 const QR_FRESCO_MS = 60000          // un código pedido con el QR más viejo que esto no alcanzaría a usarse
@@ -112,6 +119,14 @@ export function getActiveSessionIds() {
 
 export function getSession(sessionId) {
   return sessions.get(String(sessionId))?.sock || undefined
+}
+
+// Estado de una sesión para dar retroalimentación en el chat (lo usa
+// conectar.js para no dejar al usuario esperando un QR que nunca llega).
+export function getEstadoSesion(sessionId) {
+  const e = sessions.get(String(sessionId))
+  if (!e) return { estado: 'desconocida', detalle: '', qr: false }
+  return { estado: e.estado, detalle: e.detalle, qr: e.estado === 'qr' && !!e.qr }
 }
 
 export async function getOrCreateSession(sessionId, callbacks = {}) {
@@ -284,8 +299,20 @@ async function conectar(entry) {
       const creds = state.creds
       const vinculada = entry.abrioAlgunaVez || !!(creds?.registered || creds?.me)
 
-      // 401: el usuario cerró la sesión desde su teléfono. Credenciales inservibles.
+      // 401: normalmente es que el usuario cerró la sesión desde su
+      // teléfono (credenciales inservibles). PERO un 401 cuyo motivo es
+      // "conflict" es un choque de conexiones disfrazado (típico justo
+      // después de vincular, cuando la conexión vieja aún se está cerrando).
+      // Borrar ahí destruiría una sesión recién vinculada: se trata como 440.
       if (statusCode === DisconnectReason.loggedOut) {
+        if (vinculada && /conflict/i.test(motivo)) {
+          entry.reemplazos++
+          if (entry.reemplazos > MAX_REEMPLAZOS) {
+            return terminar(entry, 'Conflicto de conexiones persistente (401/440). Vuelve a vincular.', { borrar: false })
+          }
+          console.log(`⚠️ [Sesión ${id}] 401 "conflict" tras vincular: choque de conexiones #${entry.reemplazos}. La sesión NO se borra.`)
+          return programarReconexion(entry, Math.min(5000 * entry.reemplazos, ESPERA_MAX_MS), 'Terminando de vincular (choque de conexiones)…')
+        }
         return terminar(entry, 'Cerró sesión desde WhatsApp. Hay que volver a vincular.', { borrar: true })
       }
       // 403: WhatsApp rechazó la sesión. Reintentar no sirve; no borramos nada.
@@ -293,14 +320,15 @@ async function conectar(entry) {
         return terminar(entry, 'WhatsApp rechazó la sesión (403).', { borrar: false })
       }
       // 515: cierre normal justo después de escanear/escribir el código.
+      // Se espera 2 s antes de reconectar para darle tiempo a la conexión
+      // vieja a morir del todo (reconectar muy rápido provoca el 401 conflict).
       if (statusCode === DisconnectReason.restartRequired) {
-        return programarReconexion(entry, 500, 'Terminando de vincular…')
+        return programarReconexion(entry, 2000, 'Terminando de vincular…')
       }
 
       // FIX QR EXPIRADO: se acabaron los QR del ciclo (408 "QR refs attempts
-      // ended") y nadie vinculó. Antes la sesión moría aquí. Ahora, si el QR
-      // sigue vigente para el usuario (le avisamos por el chat), arrancamos un
-      // ciclo nuevo con QR fresco, hasta MAX_CICLOS_QR veces seguidas.
+      // ended") y nadie vinculó. Antes la sesión moría aquí. Ahora arrancamos
+      // un ciclo nuevo con QR fresco, hasta MAX_CICLOS_QR veces seguidas.
       if (!vinculada && /QR refs attempts ended/i.test(motivo)) {
         entry.ciclosQR++
         if (entry.ciclosQR <= MAX_CICLOS_QR) {
