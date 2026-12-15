@@ -17,7 +17,7 @@ function limpiarNombre(nombre) {
 
 function leerBannerMenu(imagenRelativa) {
   try {
-    if (/^https?:\/\//i.test(imagenRelativa)) return null
+    if (/^https?:\/\/i.test(imagenRelativa)) return null
     const p = path.resolve(__dirname, '..', imagenRelativa)
     return fs.existsSync(p) ? fs.readFileSync(p) : null
   } catch { return null }
@@ -51,8 +51,6 @@ export default {
 
     const botones = [
       rapido('🔎 Explorar comandos', `${botConfig.prefix}cmds`),
-      rapido('💎 Mi saldo', `${botConfig.prefix}credito`),
-      rapido('🛒 Comprar créditos', `${botConfig.prefix}comprar`),
       rapido('ℹ️ Información', `${botConfig.prefix}info`),
       rapido('⚡ Estado', `${botConfig.prefix}ping`)
     ]
@@ -61,10 +59,10 @@ export default {
       botones.push(lista('📚 Todos los comandos', partirEnSecciones(categorias, 'CATEGORÍAS')))
     }
 
-    const imagenUrl = /^https?:\/\//i.test(botConfig.menuImage) ? botConfig.menuImage : null
+    const imagenUrl = /^https?:\/\/i.test(botConfig.menuImage) ? botConfig.menuImage : null
     await enviarImagenConBotones(sock, from, {
       titulo: `🤖 ${botConfig.botName}`,
-      cuerpo: `Hola, *${nombre}*\n\n🟢 Servicio disponible\n📚 ${total} comandos organizados\n💎 Créditos: ${usuario.creditos}\n\nElige una opción para comenzar.`,
+      cuerpo: `Hola, *${nombre}*\n\n🟢 Servicio disponible\n📚 ${total} comandos organizados\n\nElige una opción para comenzar.`,
       pie: 'SOSI CODEX • Centro de comandos',
       botones,
       quoted: msg,

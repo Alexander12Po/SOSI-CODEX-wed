@@ -1,7 +1,7 @@
 export const CATEGORIAS = {
   usuario: {
     titulo: '👤 MI CUENTA',
-    comandos: ['registrar', 'register', 'credito', 'perfil', 'perfilwa', 'pr', 'comprar']
+    comandos: ['perfil', 'perfilwa', 'pr']
   },
   sistema: {
     titulo: '⚙️ SISTEMA',
