@@ -1,7 +1,9 @@
-import { getOrCreateSession, getActiveSessionIds } from '../sessionManager.js'
+import { getOrCreateSession, getActiveSessionIds, getEstadoSesion } from '../sessionManager.js'
 import { registerSession } from '../mongoAuthState.js'
 
 const MAX_SESSIONS = 3
+
+const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 export default {
   command: ['conectar', 'vincular'],
@@ -58,5 +60,31 @@ export default {
         await sock.sendMessage(from, { text: '✅ ¡Tu sesión quedó conectada correctamente! Ya puedes usar el bot desde tu propio número.' })
       }
     })
+
+    // FIX "SE QUEDA TRABADO": si la sesión quedó en un estado inconsistente,
+    // WhatsApp a veces nunca llega a enviar un QR y el usuario se queda
+    // esperando para siempre. Ahora esperamos hasta 30 s y, si no salió ni
+    // un QR ni la conexión, avisamos en el chat qué hacer.
+    const salio = await esperarSalidaQR(sessionId, 30000)
+    if (!salio) {
+      const estado = getEstadoSesion(sessionId)
+      if (estado.estado !== 'conectado') {
+        await sock.sendMessage(from, {
+          text: '⚠️ No pude generar el QR en este momento' + (estado.detalle ? ` (${estado.detalle})` : '') + '.\nEscribe .conectar de nuevo en unos segundos.'
+        }, { quoted: msg })
+      }
+    }
   }
+}
+
+// Devuelve true si la sesión llegó a mostrar un QR o a conectarse.
+async function esperarSalidaQR(sessionId, msMax) {
+  const fin = Date.now() + msMax
+  while (Date.now() < fin) {
+    const e = getEstadoSesion(sessionId)
+    if (e.estado === 'conectado' || e.qr) return true
+    if (e.estado === 'caido') return false
+    await esperar(500)
+  }
+  return false
 }
