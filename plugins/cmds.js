@@ -10,9 +10,13 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const TAMANO_PAGINA = 8
 
+function esUrl(valor) {
+  return typeof valor === 'string' && valor.startsWith('http')
+}
+
 function leerBannerCmds(imagenRelativa) {
   try {
-    if (/^https?:\/\/i.test(imagenRelativa)) return null
+    if (esUrl(imagenRelativa)) return null
     const p = path.resolve(__dirname, '..', imagenRelativa)
     return fs.existsSync(p) ? fs.readFileSync(p) : null
   } catch { return null }
@@ -59,7 +63,7 @@ export default {
       ]
       botones.push(lista('📂 Seleccionar categoría', partirEnSecciones(categorias, 'CATEGORÍAS')))
       const total = categorias.reduce((sum, item) => sum + grupos[item.id.slice((p + 'cmds ').length)].length, 0)
-      const imagenUrl = /^https?:\/\/i.test(botConfig.cmdsImage) ? botConfig.cmdsImage : null
+      const imagenUrl = esUrl(botConfig.cmdsImage) ? botConfig.cmdsImage : null
       return enviarImagenConBotones(sock, from, {
         titulo: `🔎 ${botConfig.botName}`,
         cuerpo: `Centro de comandos\n\n📚 ${total} comandos disponibles\nSelecciona una categoría para ver sus botones.`,
@@ -85,7 +89,7 @@ export default {
     botones.push(rapido('🏠 Menú', `${p}menu`))
     botones.push(lista(`📖 ${etiquetaCategoria(categoria)} ${pagina}/${totalPaginas}`, partirEnSecciones(filas(visibles, p), 'COMANDOS')))
 
-    const imagenUrl = /^https?:\/\/i.test(botConfig.cmdsImage) ? botConfig.cmdsImage : null
+    const imagenUrl = esUrl(botConfig.cmdsImage) ? botConfig.cmdsImage : null
     return enviarImagenConBotones(sock, from, {
       titulo: etiquetaCategoria(categoria),
       cuerpo: `Página ${pagina} de ${totalPaginas}\n\nToca un comando para ejecutarlo.\nMostrando ${inicio + 1}-${Math.min(inicio + TAMANO_PAGINA, comandos.length)} de ${comandos.length}.`,

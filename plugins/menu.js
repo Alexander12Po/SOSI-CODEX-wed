@@ -15,9 +15,13 @@ function limpiarNombre(nombre) {
   return primeraPalabra.length > 0 ? primeraPalabra : 'Usuario'
 }
 
+function esUrl(valor) {
+  return typeof valor === 'string' && valor.startsWith('http')
+}
+
 function leerBannerMenu(imagenRelativa) {
   try {
-    if (/^https?:\/\/i.test(imagenRelativa)) return null
+    if (esUrl(imagenRelativa)) return null
     const p = path.resolve(__dirname, '..', imagenRelativa)
     return fs.existsSync(p) ? fs.readFileSync(p) : null
   } catch { return null }
@@ -59,7 +63,7 @@ export default {
       botones.push(lista('📚 Todos los comandos', partirEnSecciones(categorias, 'CATEGORÍAS')))
     }
 
-    const imagenUrl = /^https?:\/\/i.test(botConfig.menuImage) ? botConfig.menuImage : null
+    const imagenUrl = esUrl(botConfig.menuImage) ? botConfig.menuImage : null
     await enviarImagenConBotones(sock, from, {
       titulo: `🤖 ${botConfig.botName}`,
       cuerpo: `Hola, *${nombre}*\n\n🟢 Servicio disponible\n📚 ${total} comandos organizados\n\nElige una opción para comenzar.`,
