@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { getActiveSessionIds, pedirCodigoSubBot } from '../sessionManager.js'
+import { getActiveSessionIds, getOrCreateSession, pedirCodigoSubBot } from '../sessionManager.js'
 import { registerSession } from '../mongoAuthState.js'
 import { MAX_SESSIONS } from './conectar.js'
 import { enviarImagenConBotones, enviarBotones, rapido, copiar, enlace } from '../botones.js'
@@ -84,6 +84,8 @@ export default {
     if (modo === 'qr') {
       await sock.sendMessage(from, { text: '⏳ Generando tu código QR, espera un momento...' }, { quoted: msg })
 
+      // Importante: el QR sí pasa por getOrCreateSession, porque necesita
+      // engancharse al evento onQR del socket que se va a crear.
       let qrEnviado = false
       await getOrCreateSession(sessionId, {
         onQR: async (dataUrl) => {
@@ -100,12 +102,10 @@ export default {
       return
     }
 
-    // Modo código de vinculación (8 caracteres).
-    // FIX: NO llamar a getOrCreateSession() antes de pedir el código. Antes
-    // eso abría un socket y enseguida pedirCodigoSubBot() lo reemplazaba con
-    // otro arranque limpio (dos sockets y dos borrados de auth en ~1 s para
-    // el mismo número), y el código quedaba sin dueño. Ahora
-    // pedirCodigoSubBot hace el ÚNICO arranque limpio y registra onOpen.
+    // Modo código de vinculación (8 caracteres). pedirCodigoSubBot hace el
+    // arranque completo él mismo (un solo socket, una sola limpieza de
+    // auth); NO se llama antes a getOrCreateSession para evitar dos
+    // sockets y dos borrados para el mismo número en menos de un segundo.
     await sock.sendMessage(from, { text: `⏳ Generando el código de vinculación para *${numero}*, espera unos segundos...` }, { quoted: msg })
 
     const r = await pedirCodigoSubBot(sessionId, { forzar: true, onOpen })
