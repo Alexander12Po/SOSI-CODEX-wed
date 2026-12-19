@@ -1,9 +1,9 @@
-import { vvCache } from '../vvCache.js'
+import { buscarViewOnce } from '../vvCache.js'
 import { enviarImagenConBotones, enviarBotones, rapido } from '../botones.js'
 
 export default {
   command: ['vv', 'viewonce'],
-  description: 'Descarga fotos, videos y audios enviados para ver una sola vez',
+  description: 'Descarga fotos, videos y audios enviados para ver una sola vez (duran 24 h guardados)',
   exec: async ({ sock, from, msg, args }) => {
     const contextInfo = msg.message?.extendedTextMessage?.contextInfo
     const quotedId = (args[0] || contextInfo?.stanzaId || '').trim()
@@ -16,13 +16,12 @@ export default {
       )
     }
 
-    const cached = vvCache.get(quotedId)
-    console.log('🔍 .vv buscando id:', quotedId, '| en cache:', [...vvCache.keys()])
+    const cached = await buscarViewOnce(quotedId)
 
     if (!cached) {
       return sock.sendMessage(
         from,
-        { text: '❌ *No tengo guardado ese archivo.* Solo puedo recuperar los que llegaron después de activar esta función y hace menos de 30 min.' },
+        { text: '❌ *No tengo guardado ese archivo.* Solo puedo recuperar los que llegaron después de activar esta función y tienen menos de 24 horas.' },
         { quoted: msg }
       )
     }
