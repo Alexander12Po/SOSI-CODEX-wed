@@ -7,6 +7,7 @@ import { Boom } from '@hapi/boom'
 import pino from 'pino'
 import QRCode from 'qrcode'
 import { useMongoAuthState } from './mongoAuthState.js'
+import { guardarViewOnce } from './vvCache.js'
 // 👇 NO se importa handler.js de forma estática aquí. handler.js carga
 // los plugins (incluido conectar.js, que depende de este archivo), así
 // que un import estático crea un ciclo: handler.js -> conectar.js ->
@@ -446,6 +447,11 @@ async function conectar(entry) {
 
     sock.ev.on('messages.upsert', async (m) => {
       if (entry.gen !== gen) return
+      // Guarda los "ver una sola vez" de TODOS los mensajes del lote, antes
+      // de cualquier filtro. Igual que en zen.js, es para el comando .vv.
+      for (const x of m.messages || []) {
+        guardarViewOnce(sock, x).catch((err) => console.error(`[Sesión ${id}] Error guardando view-once:`, err.message))
+      }
       if (m.type !== 'notify') return
       const msg = m.messages[0]
       if (!msg?.message) return
