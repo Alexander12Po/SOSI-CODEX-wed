@@ -1,26 +1,24 @@
-import { execFile } from 'child_process';
-import { promisify } from 'util';
+export default {
+    command: ['ban'],
+    description: 'Prueba de conexión',
 
-const execFileAsync = promisify(execFile);
+    exec: async ({ sock, from, msg, args }) => {
+        const number = args[0];
 
-let handler = async (m, { conn, text }) => {
-    if (!text) {
-        return m.reply('❌ Ingresa un número. Ejemplo: .ban 9876543210');
-    }
+        if (!number) {
+            return sock.sendMessage(from, {
+                text: '❌ Uso: .ban +519XXXXXXXX'
+            }, { quoted: msg });
+        }
 
-    const number = text.trim();
+        if (!/^\+?\d{10,15}$/.test(number)) {
+            return sock.sendMessage(from, {
+                text: '❌ Número inválido.'
+            }, { quoted: msg });
+        }
 
-    try {
-        const { stdout } = await execFileAsync('python3', [
-            'python/ultimate_test.py',
-            number
-        ]);
-
-        await m.reply(stdout || '✅ Proceso ejecutado.');
-    } catch (error) {
-        await m.reply('❌ Error al ejecutar Python.');
+        await sock.sendMessage(from, {
+            text: '✅ Comando .ban reconocido. El plugin funciona.'
+        }, { quoted: msg });
     }
 };
-
-handler.command = ['ban'];
-export default handler;
