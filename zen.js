@@ -4,7 +4,9 @@ import {
   makeWASocket,
   Browsers,
   fetchLatestWaWebVersion,
-  DisconnectReason
+  DisconnectReason,
+  downloadContentFromMessage,
+  normalizeMessageContent
 } from '@whiskeysockets/baileys'
 import { Boom } from '@hapi/boom'
 import pino from 'pino'
@@ -20,6 +22,11 @@ import { useMongoAuthState, listRegisteredSessions, clearMongoAuthState } from '
 import { restoreAllSessions } from './sessionManager.js'
 import { guardarViewOnce } from './vvCache.js'
 import { leerBoton } from './botones.js'
+import { iniciarProgramador } from './practicaScheduler.js'
+import { convertirPDF, CARPETA_PAGINAS } from './plugins/practica.js'
+import Practica from './models/Practica.js'
+import fs from 'fs'
+import path from 'path'
 
 // -----------------------------------------------------------------------
 // IDENTIDAD DEL DISPOSITIVO VINCULADO
@@ -565,13 +572,18 @@ async function startBot() {
 
     const msg = m.messages[0]
     if (!msg?.message) return
+    // Chats personales: WhatsApp envuelve mensajes (efímeros, ver-una-vez, etc.) en un
+    // sobre interior. Sin desenvolver, el texto/comandos llegan "vacíos" y por eso
+    // funcionaban en grupos pero no en privado.
+    const desnudo = normalizeMessageContent(msg.message)
+    if (desnudo && desnudo !== msg.message) msg.message = desnudo
     // Si tocó un botón, lo convertimos en texto (ej. ".cmds") para que el handler lo trate como comando
     const idBoton = leerBoton(msg.message)
     if (idBoton) msg.message = { conversation: idBoton }
 
     try {
       if (msg.message.protocolMessage?.type === 0 /* REVOKE */) {
-        await manejarMensajeEliminado(sock, msg)
+        await manejarMensajeEliminado(sock, msg, botConfig.ownerNumber)
         return
       }
 
@@ -590,10 +602,67 @@ async function startBot() {
       console.error('Error en evento de bienvenida:', err)
     }
   })
+
+  // Práctica psicométrica: receptor de PDF + programador diario (una sola vez por proceso,
+  // aunque startBot se llame en cada reconexión).
+  if (!programadorIniciado) {
+    programadorIniciado = true
+    initPractica(sock)
+  }
+}
+let programadorIniciado = false
+
+// -----------------------------------------------------------------------
+// PRÁCTICA PSICOMÉTRICA: recepción del PDF y arranque del programador.
+// -----------------------------------------------------------------------
+const practicaConSocket = (sock) => ({
+  async recibirPDF(msg, from) {
+    const doc = msg.message.documentMessage
+    if (!/\.pdf$/i.test(doc.fileName || '')) return false
+
+    fs.mkdirSync(CARPETA_PAGINAS, { recursive: true })
+    const destino = path.join(CARPETA_PAGINAS, 'material.pdf')
+    const buffer = await downloadContentFromMessage(doc, 'document')
+    let chunks = []
+    for await (const c of buffer) chunks.push(c)
+    fs.writeFileSync(destino, Buffer.concat(chunks))
+
+    await sock.sendMessage(from, { text: '📥 PDF recibido. Convirtiendo a imágenes... (esto toma un minuto, son muchas páginas)' })
+
+    const { nuevas, total } = await convertirPDF(destino)
+    const p = await Practica.findOne({ clave: 'global' })
+    if (p) {
+      p.totalPaginas = total
+      await p.save()
+    }
+
+    await sock.sendMessage(from, {
+      text: `✅ Listo: *${total}* páginas convertidas (${nuevas} nuevas).\n\nEscribe *${botConfig.prefix}practica* para empezar. Antes revisa la clave de respuestas con *${botConfig.prefix}practica clave*.`
+    })
+    return true
+  }
+})
+
+async function initPractica(sock) {
+  const api = practicaConSocket(sock)
+  sock.ev.on('messages.upsert', async (m) => {
+    try {
+      const msg = m.messages?.[0]
+      const doc = msg?.message?.documentMessage
+      if (!doc) return
+      const from = msg.key.remoteJid
+      // Solo el dueño del bot o un admin puede subir el material (en cualquier chat)
+      const num = String(msg.key.participantAlt || msg.key.participant || from).split('@')[0].split(':')[0]
+      const esDelAdmin = botConfig.admins.some((a) => String(a).split('@')[0] === num)
+      if (!esDelAdmin && num !== botConfig.ownerNumber) return
+      await api.recibirPDF(msg, from)
+    } catch (err) {
+      console.error('[practica] error recibiendo PDF:', err.message)
+    }
+  })
+  iniciarProgramador(sock)
 }
 
-// Espera un poco a que el bot principal se estabilice antes de
-// intentar restaurar las sesiones de sub-usuarios, para evitar conflictos.
 startBot()
 setTimeout(() => {
   restoreAllSessions(listRegisteredSessions)
