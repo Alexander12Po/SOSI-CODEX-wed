@@ -166,9 +166,20 @@ export async function manejarMensajeEliminado(sock, msg, destinoNumero = '') {
     const protocolMsg = msg.message?.protocolMessage
     if (!protocolMsg?.key?.id) return
 
-    const chatId = msg.key.remoteJid
-    const key = `${chatId}_${protocolMsg.key.id}`
-    const original = cache.get(key)
+    // El id del chat donde se borró el mensaje viene en protocolMsg.key.remoteJid
+    // (en chats personales puede diferir del remitente del aviso).
+    const chatId = protocolMsg.key.remoteJid || msg.key.remoteJid
+    // En chats personales el borrado llega a veces desde el propio número del bot
+    // o desde el contacto: probamos ambas claves para no perder el mensaje cacheado.
+    const posiblesClaves = [
+      `${chatId}_${protocolMsg.key.id}`,
+      `${msg.key.remoteJid}_${protocolMsg.key.id}`
+    ]
+    let original = null
+    let key = null
+    for (const k of posiblesClaves) {
+      if (cache.has(k)) { original = cache.get(k); key = k; break }
+    }
 
     if (!original) return
 
