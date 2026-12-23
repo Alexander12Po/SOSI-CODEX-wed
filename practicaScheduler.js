@@ -1,85 +1,51 @@
-import Practica from '../models/Practica.js';
-import { paginasDisponibles, jidDueno, fechaLima, iniciarReto, cargarIndice, sincronizarIndice } from '../plugins/practica.js';
+import mongoose from 'mongoose';
+import { botConfig } from './config.js';
 
-function horaLima() {
-    return parseInt(new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', hour: 'numeric', hour12: false }).format(new Date()), 10);
-}
+// Programador del RETO DIARIO (datos en Mongo, base SOSI-CODEX, colecciones practica_*).
+// IMPORTANTE: este archivo está en la RAÍZ del proyecto, así que sus imports
+// son './...' (NO '../...': esa ruta era la causa del ERR_MODULE_NOT_FOUND en Render).
 
-const RECORDATORIOS_MAX = 3; // máximo de recordatorios por día
-const INTERVALO_RECORDATORIO_MS = 2 * 60 * 60 * 1000; // cada 2 horas
+const HORA_ENVIO = parseInt(process.env.PRACTICA_HORA || '8', 10); // hora Lima
+const MAX_RECORDATORIOS = 3;      // máximo de recordatorios por día
+const INTERVALO_MS = 2 * 60 * 60 * 1000; // cada 2 horas
 
-// Envía el reto del día (usa la misma lógica de .practica reto). Si quedó una
-// sesión de ayer sin terminar, se castiga como día perdido antes de empezar.
-export async function enviarSesionDiaria(sock, forzar = false) {
-    const p = await Practica.findOne({ clave: 'global' });
-    if (!p || !p.numero) return;
-    if (!paginasDisponibles().length || !(p.tests || []).length) return;
+const dia = (atras = 0) => new Date(Date.now() - atras * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Lima' });
+const horaLima = () => parseInt(new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', hour: 'numeric', hour12: false }).format(new Date()), 10);
 
-    const hoy = fechaLima();
-    if (!forzar && p.ultimoEnvio === hoy) return; // ya se envió hoy
+const col = (n) => mongoose.connection.getClient().db('SOSI-CODEX').collection('practica_' + n);
 
-    // Sesión de ayer sin terminar: castigo y racha a cero
-    if (p.sesionActiva?.length) {
-        const extra = 2 + Math.floor(Math.random() * 4); // 2..5
-        p.extrasPendientes += extra;
-        p.racha = 0;
-        p.sesionActiva = [];
-        p.sesionTipo = '';
-    }
-    p.ultimoEnvio = hoy; // se marca aquí para no reenviar cada minuto
-    await p.save();
+// Avisa al dueño si todavía no cumple el reto de hoy. Los castigos (+2 a 5
+// extra), la racha y las preguntas las calcula plugins/reto.js al usar .reto.
+export async function revisarReto(sock) {
+    const numero = botConfig.ownerNumber;
+    if (!numero || mongoose.connection.readyState !== 1) return;
 
-    const extras = p.extrasPendientes;
-    await sock.sendMessage(jidDueno(p), {
-        text: `📚 *Reto del día*${extras ? ` (incluye ${extras} extra por castigo ⚠️)` : ''}\n🔥 Racha: ${p.racha} día(s)\n\n¡Vamos! Te mando la primera:`
+    const u = await col('usuarios').findOne({ _id: numero });
+    if (u?.dia === dia()) return; // ya cumplió hoy
+
+    // El contador de recordatorios se reinicia cada día
+    const hoy = dia();
+    const hechosHoy = u?.recordatorioDia === hoy ? (u.recordatorios || 0) : 0;
+    if (hechosHoy >= MAX_RECORDATORIOS) return;
+    if (u?.ultimoRecordatorio && Date.now() - u.ultimoRecordatorio.getTime() < INTERVALO_MS) return;
+
+    const extra = (u?.falto || (u?.cola?.length)) ? '\n⚠️ Hoy tienes preguntas extra por castigo.' : '';
+    await sock.sendMessage(`${numero}@s.whatsapp.net`, {
+        text: `⏰ *Reto pendiente:* escribe *.reto* para las preguntas de hoy.${extra}\n🔥 Racha: ${u?.racha || 0} día(s)`
     });
-
-    // iniciarReto arma la sesión y manda la primera pregunta
-    const p2 = await Practica.findOne({ clave: 'global' });
-    await iniciarReto(sock, p2, jidDueno(p2));
+    await col('usuarios').updateOne(
+        { _id: numero },
+        { $set: { recordatorios: hechosHoy + 1, recordatorioDia: hoy, ultimoRecordatorio: new Date() } },
+        { upsert: true }
+    );
 }
 
-// Recordatorio si la sesión está pendiente. Devuelve true si envió algo.
-export async function revisarRecordatorio(sock) {
-    const p = await Practica.findOne({ clave: 'global' });
-    if (!p || !p.numero || !p.sesionActiva?.length) return false;
-    if (p.recordatoriosHoy >= RECORDATORIOS_MAX) return false;
-
-    // Se manda cuando pasan 2 horas desde el último recordatorio (o desde el envío)
-    if (p.ultimoRecordatorioAt && Date.now() - p.ultimoRecordatorioAt.getTime() < INTERVALO_RECORDATORIO_MS) {
-        return false;
-    }
-
-    const respondidas = p.sesionActiva.filter(it => it.respondida).length;
-    await sock.sendMessage(jidDueno(p), {
-        text: `⏰ *Recordatorio:* tienes ${p.sesionActiva.length - respondidas} pregunta(s) pendiente(s) de hoy. Toca los botones para responder. ¡Racha: ${p.racha}!`
-    });
-    p.recordatoriosHoy += 1;
-    p.ultimoRecordatorioAt = new Date();
-    await p.save();
-    return true;
-}
-
-// Chequeo por minuto: envía a la hora fijada y recuerda cada 2 horas.
-// También vigila si aparece indice.json nuevo (así no hay que reiniciar el bot).
+// Chequeo por minuto: a partir de HORA_ENVIO (hora Perú) avisa y recuerda cada 2 h.
 export function iniciarProgramador(sock) {
-    setInterval(async () => {
-        try {
-            const p = await Practica.findOne({ clave: 'global' }).catch(() => null);
-            if (!p) return;
-
-            // Si indice.json cambió (nueva cantidad de tests), recarga los tests
-            const indice = cargarIndice();
-            if (indice && p.tests?.length !== indice.length) {
-                await sincronizarIndice(p);
-            }
-
-            if (!p.numero) return;
-            const h = horaLima();
-            if (h >= p.horaEnvio) await enviarSesionDiaria(sock);
-            await revisarRecordatorio(sock);
-        } catch (err) {
-            console.error('[practica] error del programador:', err.message);
-        }
+    setInterval(() => {
+        (async () => {
+            if (horaLima() < HORA_ENVIO) return;
+            await revisarReto(sock);
+        })().catch((e) => console.error('[reto] programador:', e.message));
     }, 60 * 1000);
 }
