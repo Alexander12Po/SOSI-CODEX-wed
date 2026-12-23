@@ -34,16 +34,20 @@ async function preguntar(sock, from, clave, hoja) {
 }
 
 export default {
-  command: 'reto',
+  command: ['reto'],
   description: 'Teoría, test y reto diario',
   exec: async ({ sock, msg, from, args, sender }) => {
     const id = String(sender).split('@')[0].split(':')[0];
-    const [sub, a, b] = args.map(x => String(x).toLowerCase());
+    const [sub, a, b] = (args || []).map(x => String(x).toLowerCase());
     const say = text => sock.sendMessage(from, { text }, { quoted: msg });
     const usuarios = col('usuarios');
 
     await usuarios.updateOne({ _id: id }, { $setOnInsert: { leidos: [], bien: [], cola: [], racha: 0 } }, { upsert: true });
     let u = await usuarios.findOne({ _id: id });
+    // Usuarios antiguos pueden no tener estas listas
+    u.leidos = u.leidos || [];
+    u.bien = u.bien || [];
+    u.cola = u.cola || [];
 
     // .reto 1 -> teoría
     if (TESTS[sub]) {
@@ -81,6 +85,7 @@ export default {
       await usuarios.updateOne({ _id: id }, ok ? { $addToSet: { bien: a } } : { $set: { falto: true } });
       await say(ok ? '✅ ¡Correcto!' : `❌ Era la *${q.clave}*.`);
       u = await usuarios.findOne({ _id: id });
+      u.cola = u.cola || [];
       if (u.cola.length) return preguntar(sock, from, u.cola[0]);
       if (u.ultimo !== dia()) {
         u.racha = u.ultimo === dia(1) ? u.racha + 1 : 1;
