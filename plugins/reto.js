@@ -26,6 +26,29 @@ const TESTS = {
   21: { teoria: [345, 353], test: [354, 357] }
 };
 
+// La letra 1 es la pregunta 1. Del 5 en adelante están SIN REVISAR
+const CLAVES = {
+  2: 'DCACDDADEBCEADBCBCDEEDEADDCEBDECACE',
+  3: 'CDEACDAEEDECCCDADDACBDDDECDBBABCDBCE',
+  4: 'CBEDADECAABDEADAED',
+  5: 'CBBCCBDDCECBBDBACBEADBCDDDDDDBDBABBEDADCDCCCC',
+  6: 'DEBBDACEEBBDACDCBDCAEDBAEBDBDCDAAEDCDBEC',
+  7: 'CBBADAAAAEDAECBCCBADDDBCBBBACEEBCB',
+  8: 'CABCBCCCCEEBEDDCDCDCD',
+  9: 'BACCDEADBCDEDAEADBBBCDEA',
+  10: 'CDDCACBEBDEDCDDADEA',
+  11: 'DACECDBCEABEDD',
+  12: 'BDEACDBDDCACABAECBCCDA',
+  13: 'CBADECDDBCAEBEDCBCBABEDCDAEE',
+  14: 'ABCBABBACBCBCBACBAC',
+  15: 'CACEDACDEABAADBBDE',
+  16: 'BDABCCDBBBCECACCCCCDBBBDBCBA',
+  17: 'AEDCBDCCDACEADAEDBCEEDADED',
+  18: 'CBBCDACCCAAABCBDCBEED',
+  20: 'CDCBEEDECDEECCBDDBEDBBDEACDBACCCDCBDC',
+  21: 'CCACCBBABDBBDBCAADCBDCD'
+};
+
 const col = n => mongoose.connection.getClient().db('SOSI-CODEX').collection('practica_' + n);
 const dia = (atras = 0) => new Date(Date.now() - atras * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Lima' });
 const azar = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -45,6 +68,15 @@ async function foto(n) {
     }
   }
   throw new Error(`Falta la página ${n} en Mongo (colección practica_paginas).`);
+}
+
+// Guarda en Mongo las claves de CLAVES
+async function cargar(t) {
+  if (!CLAVES[t]) return;
+  await col('preguntas').deleteMany({ test: t, n: { $gt: CLAVES[t].length } });
+  await col('preguntas').bulkWrite([...CLAVES[t]].map((clave, i) => ({
+    updateOne: { filter: { test: t, n: i + 1 }, update: { $set: { clave, ok: true } }, upsert: true }
+  })));
 }
 
 async function teoria(sock, from, t) {
@@ -110,6 +142,7 @@ export default {
       const docs = await col('paginas').find({}, { projection: { _id: 1 } }).toArray();
       const tienen = new Set(docs.map(d => String(d._id).replace(/^0+(?=\d)/, '')));
       const lineas = [];
+      for (const t of Object.keys(CLAVES)) await cargar(Number(t));
       for (const [t, x] of Object.entries(TESTS)) {
         const faltan = [...rango(x.teoria), ...rango(x.test)].filter(n => !tienen.has(String(n)));
         const qs = await col('preguntas').countDocuments({ test: Number(t), ok: true });
@@ -131,6 +164,7 @@ export default {
       if (u.leidos.includes(Number(a))) {
         return u.cola.length ? preguntar(sock, from, u.cola[0]) : say('Ese test ya lo hiciste. Usa *.reto sig*');
       }
+      await cargar(Number(a));
       const qs = await col('preguntas').find({ test: Number(a), ok: true }).sort({ n: 1 }).toArray();
       const cola = qs.map(q => `${q.test}-${q.n}`);
       if (!cola.length) return say('❌ No hay preguntas cargadas para ese test en Mongo (colección practica_preguntas).');
@@ -149,7 +183,8 @@ export default {
       if (!q?.clave) return say('❌ No encontré la clave de esa pregunta en Mongo.');
       const ok = b === q.clave.toLowerCase();
       await usuarios.updateOne({ _id: id }, ok ? { $addToSet: { bien: a } } : { $set: { falto: true } });
-      await say(ok ? '✅ ¡Correcto!' : `❌ Era la *${q.clave}*.`);
+      const aviso = t > 4 ? '\n⚠️ Clave sin revisar: compárala con el libro.' : '';
+      await say((ok ? '✅ ¡Correcto!' : `❌ Era la *${q.clave}*.`) + aviso);
       u = await usuarios.findOne({ _id: id });
       u.cola = u.cola || [];
       if (u.cola.length) return preguntar(sock, from, u.cola[0]);
