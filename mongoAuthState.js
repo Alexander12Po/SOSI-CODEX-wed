@@ -8,10 +8,10 @@ import { MongoClient } from 'mongodb'
 // archivos locales y te obligaría a escanear el QR / pedir el código de
 // nuevo. Guardando todo en Mongo, la sesión sobrevive a los reinicios.
 //
-// ACTUALIZACIÓN: ahora soporta múltiples sesiones simultáneas (multi-
-// tenant). Cada sesión se identifica con un `sessionId` (por defecto
-// 'main', que es la sesión del bot principal). Las claves en Mongo se
-// prefijan con ese sessionId para que no se pisen entre sí.
+// RENDIMIENTO: las lecturas y escrituras de claves se hacen EN LOTE
+// (una sola consulta con $in y un solo bulkWrite). Antes cada clave era
+// una consulta propia: en un grupo grande un mensaje genera decenas de
+// claves y eso sumaba segundos por mensaje.
 // -----------------------------------------------------------------------
 
 let client
@@ -72,29 +72,49 @@ export async function useMongoAuthState(sessionId = 'main') {
     state: {
       creds,
       keys: {
+        // Lectura en lote: una sola consulta para todas las claves pedidas
         get: async (type, ids) => {
+          if (!ids.length) return {}
+          const t0 = Date.now()
+          const col = await getAuthCollection()
+          const scoped = ids.map((id) => scopedId(sessionId, `${type}-${id}`))
+          const docs = await col.find({ _id: { $in: scoped } }).toArray()
+          const valores = new Map(docs.map((d) => [d._id, d.value]))
           const data = {}
-          await Promise.all(
-            ids.map(async (id) => {
-              let value = await readData(sessionId, `${type}-${id}`)
-              if (type === 'app-state-sync-key' && value) {
-                value = proto.Message.AppStateSyncKeyData.fromObject(value)
-              }
-              data[id] = value
-            })
-          )
+          for (const id of ids) {
+            const raw = valores.get(scopedId(sessionId, `${type}-${id}`))
+            if (!raw) { data[id] = null; continue }
+            let value = JSON.parse(raw, BufferJSON.reviver)
+            if (type === 'app-state-sync-key' && value) {
+              value = proto.Message.AppStateSyncKeyData.fromObject(value)
+            }
+            data[id] = value
+          }
+          if (ids.length > 5) console.log(`[auth] ${type}: ${ids.length} claves leídas en ${Date.now() - t0} ms`)
           return data
         },
+        // Escritura en lote: un solo bulkWrite para todas las claves nuevas
         set: async (data) => {
-          const tasks = []
+          const col = await getAuthCollection()
+          const ops = []
           for (const category in data) {
             for (const id in data[category]) {
               const value = data[category][id]
               const key = `${category}-${id}`
-              tasks.push(value ? writeData(sessionId, key, value) : removeData(sessionId, key))
+              if (value) {
+                ops.push({
+                  updateOne: {
+                    filter: { _id: scopedId(sessionId, key) },
+                    update: { $set: { value: JSON.stringify(value, BufferJSON.replacer) } },
+                    upsert: true
+                  }
+                })
+              } else {
+                ops.push({ deleteOne: { filter: { _id: scopedId(sessionId, key) } } })
+              }
             }
           }
-          await Promise.all(tasks)
+          if (ops.length) await col.bulkWrite(ops, { ordered: false })
         }
       }
     },

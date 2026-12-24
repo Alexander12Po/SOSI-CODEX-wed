@@ -12,7 +12,7 @@ import { leerBoton, esBotonMio } from './botones.js'; // 🆕 BOTONES: leer puls
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const pluginsPath = path.join(__dirname, 'plugins');
-const prefijosAceptados = [...new Set([botConfig.prefix, '/'])];
+const prefijosAceptados = [...new Set([botConfig.prefix, '/')];
 
 function normalizarJid(jid) {
   const numero = jid.split('@')[0].split(':')[0];
@@ -71,6 +71,7 @@ function yaProcesado(sock, msg) {
 }
 
 export async function handler(sock, m) {
+  const tMsg = Date.now(); // ⏱️ para medir la demora total
   const msg = m.messages[0];
   if (!msg?.message) return;
   if (yaProcesado(sock, msg)) return; // 🆕
@@ -169,10 +170,16 @@ export async function handler(sock, m) {
 
   sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {});
 
+  const t0 = Date.now();
   try {
     await plugin.exec({ sock, msg, from, args, sender, body });
   } catch (err) {
     console.error(`Error ejecutando "${cmdName}":`, err);
     await sock.sendMessage(from, { text: '❌ Ocurrió un error al ejecutar el comando.' }, { quoted: msg });
+  } finally {
+    // ⏱️ Log de rendimiento: avisa si un comando tarda demasiado en responder
+    const ms = Date.now() - t0;
+    const esperaCola = t0 - tMsg;
+    if (ms > 1500) console.log(`⏱️ "${cmdName}" tardó ${ms} ms en ejecutarse (otros ${esperaCola} ms desde que llegó el mensaje)`);
   }
 }

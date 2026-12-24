@@ -55,19 +55,27 @@ const azar = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const rango = ([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const siguiente = leidos => Object.keys(TESTS).map(Number).find(t => !leidos.includes(t));
 
+// Lee TODAS las páginas pedidas en UNA sola consulta a Mongo (antes eran
+// hasta 3 búsquedas por página, una por una: ahí se iba el tiempo).
 // La página puede estar guardada con _id numérico, como texto o con ceros
-// a la izquierda ("5", "005"). Se prueban las variantes antes de fallar.
-async function foto(n) {
+// a la izquierda ("5", "005").
+async function fotos(nums) {
+  const t0 = Date.now();
   const c = col('paginas');
-  const variantes = [n, String(n), String(n).padStart(3, '0')];
-  for (const id of variantes) {
-    const doc = await c.findOne({ _id: id });
-    if (doc?.img) {
-      const img = doc.img;
-      return Buffer.isBuffer(img) ? img : img.buffer;
-    }
+  const variantes = nums.flatMap(n => [n, String(n), String(n).padStart(3, '0')]);
+  const docs = await c.find({ _id: { $in: variantes } }).toArray();
+  const mapa = new Map();
+  for (const d of docs) {
+    const img = d.img;
+    if (!img) continue;
+    mapa.set(String(d._id).replace(/^0+(?=\d)/, ''), Buffer.isBuffer(img) ? img : img.buffer);
   }
-  throw new Error(`Falta la página ${n} en Mongo (colección practica_paginas).`);
+  console.log(`[reto] Mongo: ${nums.length} páginas leídas en ${Date.now() - t0} ms`);
+  return nums.map(n => {
+    const buf = mapa.get(String(n));
+    if (!buf) throw new Error(`Falta la página ${n} en Mongo (colección practica_paginas).`);
+    return buf;
+  });
 }
 
 // Guarda en Mongo las claves de CLAVES
@@ -80,17 +88,23 @@ async function cargar(t) {
 }
 
 async function teoria(sock, from, t) {
+  const t0 = Date.now();
   try {
     const hojas = rango(TESTS[t].teoria);
     const ultima = hojas.pop();
-    for (const n of hojas) await sock.sendMessage(from, { image: await foto(n) });
-    return await enviarImagenConBotones(sock, from, {
+    const bufs = await fotos(hojas.concat(ultima));
+    // Las fotos se envían EN PARALELO (antes una por una: en un grupo de
+    // 320 miembros cada envío serial sumaba varios segundos).
+    await Promise.all(bufs.slice(0, -1).map(buf => sock.sendMessage(from, { image: buf })));
+    const mensaje = await enviarImagenConBotones(sock, from, {
       titulo: `📘 Teoría del test ${t}`,
       cuerpo: 'Lee todas las hojas.',
       pie: 'SOSI CODEX',
       botones: [rapido('✅ Ya terminé de leer', `.reto leido ${t}`)],
-      imagenBuffer: await foto(ultima)
+      imagenBuffer: bufs[bufs.length - 1]
     });
+    console.log(`[reto] teoría del test ${t} enviada en ${Date.now() - t0} ms`);
+    return mensaje;
   } catch (e) {
     return sock.sendMessage(from, { text: `⚠️ ${e.message} Usa *.reto check* para ver qué falta.` });
   }
@@ -104,7 +118,7 @@ async function preguntar(sock, from, clave, hoja) {
   const i = Number.isInteger(hoja) ? hoja % hojas.length : Math.floor((n - 1) * hojas.length / total);
   let imagen;
   try {
-    imagen = await foto(hojas[i]);
+    imagen = (await fotos([hojas[i]]))[0];
   } catch (e) {
     return sock.sendMessage(from, { text: `⚠️ ${e.message} Usa *.reto check* para ver qué falta.` });
   }
