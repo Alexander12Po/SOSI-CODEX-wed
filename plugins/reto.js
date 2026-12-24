@@ -103,7 +103,7 @@ async function fotos(nums) {
 
 async function cargar(t) {
   if (!CLAVES[t]) return;
-  await col('preguntas').deleteMany({ test: t, n: { $gt: CLAVES[t].length });
+  await col('preguntas').deleteMany({ test: t, n: { $gt: CLAVES[t].length } });
   await col('preguntas').bulkWrite([...CLAVES[t]].map((clave, i) => ({
     updateOne: {
       filter: { test: t, n: i + 1 },
