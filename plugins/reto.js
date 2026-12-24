@@ -184,7 +184,13 @@ export default {
       const ok = b === q.clave.toLowerCase();
       await usuarios.updateOne({ _id: id }, ok ? { $addToSet: { bien: a } } : { $set: { falto: true } });
       const aviso = t > 4 ? '\n⚠️ Clave sin revisar: compárala con el libro.' : '';
-      await say((ok ? '✅ ¡Correcto!' : `❌ Era la *${q.clave}*.`) + aviso);
+      const resultado = (ok ? '✅ ¡Correcto!' : `❌ Era la *${q.clave}*.`) + aviso;
+      if (String(from).endsWith('@g.us')) {
+        // En grupo solo se reacciona: no se envía mensaje ni se revela la clave
+        await sock.sendMessage(from, { react: { text: ok ? '✅' : '❌', key: msg.key } });
+      } else {
+        await say(resultado);
+      }
       u = await usuarios.findOne({ _id: id });
       u.cola = u.cola || [];
       if (u.cola.length) return preguntar(sock, from, u.cola[0]);
