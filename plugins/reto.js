@@ -175,23 +175,21 @@ export default {
 
     if (sub === 'hoja') return u.cola.length ? preguntar(sock, from, u.cola[0], Number(a)) : null;
 
-    if (sub === 'r') {
-      // Solo vale el primer clic
-      const r = await usuarios.updateOne({ _id: id, 'cola.0': a }, { $pop: { cola: -1 } });
-      if (!r.modifiedCount) return say('⏳ Esa pregunta ya fue respondida o no está activa. Usa *.reto*');
+    if (sub === 'r' && a) {
       const [t, n] = a.split('-').map(Number);
       const q = await col('preguntas').findOne({ test: t, n });
       if (!q?.clave) return say('❌ No encontré la clave de esa pregunta en Mongo.');
       const ok = b === q.clave.toLowerCase();
+      const enGrupo = String(from).endsWith('@g.us');
+      // En grupo, todo el que responde recibe ✅ o ❌
+      if (enGrupo) await sock.sendMessage(from, { react: { text: ok ? '✅' : '❌', key: msg.key } });
+      // Solo la primera respuesta cuenta y pasa a la siguiente
+      const r = await usuarios.updateOne({ _id: id, 'cola.0': a }, { $pop: { cola: -1 } });
+      if (!r.modifiedCount) return;
       await usuarios.updateOne({ _id: id }, ok ? { $addToSet: { bien: a } } : { $set: { falto: true } });
       const aviso = t > 4 ? '\n⚠️ Clave sin revisar: compárala con el libro.' : '';
       const resultado = (ok ? '✅ ¡Correcto!' : `❌ Era la *${q.clave}*.`) + aviso;
-      if (String(from).endsWith('@g.us')) {
-        // En grupo solo se reacciona: no se envía mensaje ni se revela la clave
-        await sock.sendMessage(from, { react: { text: ok ? '✅' : '❌', key: msg.key } });
-      } else {
-        await say(resultado);
-      }
+      if (!enGrupo) await say(resultado);
       u = await usuarios.findOne({ _id: id });
       u.cola = u.cola || [];
       if (u.cola.length) return preguntar(sock, from, u.cola[0]);
