@@ -3,6 +3,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { downloadContentFromMessage } from '@whiskeysockets/baileys'
 import { botConfig } from '../config.js'
+import { getActiveSessionIds, getSession } from '../sessionManager.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -153,15 +154,54 @@ export async function cachearMensaje(msg) {
   }
 }
 
-// Destino de los avisos: el número indicado (con código de país) o, si no se
-// indica ninguno, el chat contigo mismo (la cuenta donde está vinculado el bot).
-function jidDestino(sock, numero) {
-  const limpio = String(numero || '').replace(/\D/g, '')
-  const base = limpio || sock.user.id.split(':')[0].split('@')[0]
-  return base + '@s.whatsapp.net'
+// Chats personales a los que debe llegar el aviso: la sesión que detectó
+// el borrado más TODAS las sesiones conectadas con .conectar. Cada número
+// recibe el aviso en su propio chat, enviado desde su propia sesión.
+function destinosAviso(sockDetectado) {
+  const destinos = new Map()
+  try {
+    const miNumero = sockDetectado.user.id.split(':')[0].split('@')[0]
+    destinos.set(miNumero, sockDetectado)
+  } catch {}
+  for (const id of getActiveSessionIds()) {
+    if (destinos.has(id)) continue
+    const s = getSession(id)
+    if (s) destinos.set(id, s)
+  }
+  return destinos
 }
 
-export async function manejarMensajeEliminado(sock, msg, destinoNumero = '') {
+async function enviarMediaEliminada(sockDestino, destino, original, buffer) {
+  if (original.tipo === 'audio') {
+    await sockDestino.sendMessage(destino, {
+      audio: buffer,
+      mimetype: original.mimetype || 'audio/ogg; codecs=opus',
+      ptt: original.ptt
+    })
+  } else if (original.tipo === 'imagen') {
+    await sockDestino.sendMessage(destino, {
+      image: buffer,
+      caption: original.texto || undefined,
+      mimetype: original.mimetype
+    })
+  } else if (original.tipo === 'video') {
+    await sockDestino.sendMessage(destino, {
+      video: buffer,
+      caption: original.texto || undefined,
+      mimetype: original.mimetype
+    })
+  } else if (original.tipo === 'documento') {
+    await sockDestino.sendMessage(destino, {
+      document: buffer,
+      fileName: original.fileName || 'archivo',
+      mimetype: original.mimetype
+    })
+  } else if (original.tipo === 'sticker') {
+    await sockDestino.sendMessage(destino, { sticker: buffer })
+  }
+}
+
+export async function manejarMensajeEliminado(sock, msg) {
   try {
     const protocolMsg = msg.message?.protocolMessage
     if (!protocolMsg?.key?.id) return
@@ -182,8 +222,6 @@ export async function manejarMensajeEliminado(sock, msg, destinoNumero = '') {
     }
 
     if (!original) return
-
-    const destino = jidDestino(sock, destinoNumero)
 
     const eliminadoPorId = msg.key.participantAlt || msg.key.participant || msg.key.remoteJid
     const esMismaPersona = eliminadoPorId?.split('@')[0].split(':')[0] === original.senderId?.split('@')[0].split(':')[0]
@@ -210,37 +248,17 @@ export async function manejarMensajeEliminado(sock, msg, destinoNumero = '') {
     const mentions = [original.senderId]
     if (!esMismaPersona) mentions.push(eliminadoPorId)
 
-    await sock.sendMessage(destino, { text: textoAviso, mentions })
+    for (const [numero, sockDestino] of destinosAviso(sock)) {
+      try {
+        const destino = numero.includes('@') ? numero : numero + '@s.whatsapp.net'
+        await sockDestino.sendMessage(destino, { text: textoAviso, mentions })
 
-    if (tieneArchivo) {
-      const buffer = fs.readFileSync(original.mediaPath)
-
-      if (original.tipo === 'audio') {
-        await sock.sendMessage(destino, {
-          audio: buffer,
-          mimetype: original.mimetype || 'audio/ogg; codecs=opus',
-          ptt: original.ptt
-        })
-      } else if (original.tipo === 'imagen') {
-        await sock.sendMessage(destino, {
-          image: buffer,
-          caption: original.texto || undefined,
-          mimetype: original.mimetype
-        })
-      } else if (original.tipo === 'video') {
-        await sock.sendMessage(destino, {
-          video: buffer,
-          caption: original.texto || undefined,
-          mimetype: original.mimetype
-        })
-      } else if (original.tipo === 'documento') {
-        await sock.sendMessage(destino, {
-          document: buffer,
-          fileName: original.fileName || 'archivo',
-          mimetype: original.mimetype
-        })
-      } else if (original.tipo === 'sticker') {
-        await sock.sendMessage(destino, { sticker: buffer })
+        if (tieneArchivo) {
+          const buffer = fs.readFileSync(original.mediaPath)
+          await enviarMediaEliminada(sockDestino, destino, original, buffer)
+        }
+      } catch (err) {
+        console.error(`Error enviando aviso de borrado a ${numero}:`, err.message)
       }
     }
 

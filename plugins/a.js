@@ -120,12 +120,5 @@ export default {
         { quoted: msg }
       )
     }
-
-    const extra = ok > 1 ? ` (se envió a ${ok} chats conectados)` : ''
-    return sock.sendMessage(
-      from,
-      { text: `✅ *Listo:* el archivo se guardó y ya aparece en tu chat personal${extra}.` },
-      { quoted: msg }
-    )
   }
 }
