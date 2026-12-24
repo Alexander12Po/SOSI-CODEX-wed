@@ -3,8 +3,18 @@ import { enviarImagenConBotones, enviarBotones, rapido } from '../botones.js'
 
 export default {
   command: ['vv', 'viewonce'],
-  description: 'Descarga fotos, videos y audios enviados para ver una sola vez (duran 24 h guardados)',
+  description: 'Descarga fotos, videos y audios enviados para ver una sola vez (solo grupos, duran 24 h guardados)',
   exec: async ({ sock, from, msg, args }) => {
+    // Los botones interactivos solo funcionan en grupos. En chat privado
+    // se usa el comando .a, que no lleva botones.
+    if (!from.endsWith('@g.us')) {
+      return sock.sendMessage(
+        from,
+        { text: '❌ *El comando .vv con botones solo funciona en grupos.*\n\nEn chats privados responde a la foto, video o audio con *.a* y te llegará a tu chat personal.' },
+        { quoted: msg }
+      )
+    }
+
     const contextInfo = msg.message?.extendedTextMessage?.contextInfo
     const quotedId = (args[0] || contextInfo?.stanzaId || '').trim()
 
