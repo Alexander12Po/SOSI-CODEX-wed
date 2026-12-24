@@ -3,13 +3,18 @@ import { enviarImagenConBotones, rapido } from '../botones.js';
 
 // Números de imagen [desde, hasta]. Aquí se agregan los demás tests.
 const TESTS = {
-  1: { teoria: [5, 12], test: [13, 16] }
+  1: { teoria: [5, 12], test: [13, 16] },
+  2: { teoria: [22, 26], test: [27, 30] },
+  // 3: falta saber en qué hoja empieza su test
+  4: { teoria: [56, 66], test: [67, 69] },
+  5: { teoria: [73, 76], test: [77, 79] }
 };
 
 const col = n => mongoose.connection.getClient().db('SOSI-CODEX').collection('practica_' + n);
 const dia = (atras = 0) => new Date(Date.now() - atras * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Lima' });
 const azar = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const rango = ([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const siguiente = leidos => Object.keys(TESTS).map(Number).find(t => !leidos.includes(t));
 
 // La página puede estar guardada con _id numérico, como texto o con ceros
 // a la izquierda ("5", "005"). Se prueban las variantes antes de fallar.
@@ -24,6 +29,23 @@ async function foto(n) {
     }
   }
   throw new Error(`Falta la página ${n} en Mongo (colección practica_paginas).`);
+}
+
+async function teoria(sock, from, t) {
+  try {
+    const hojas = rango(TESTS[t].teoria);
+    const ultima = hojas.pop();
+    for (const n of hojas) await sock.sendMessage(from, { image: await foto(n) });
+    return await enviarImagenConBotones(sock, from, {
+      titulo: `📘 Teoría del test ${t}`,
+      cuerpo: 'Lee todas las hojas.',
+      pie: 'SOSI CODEX',
+      botones: [rapido('✅ Ya terminé de leer', `.reto leido ${t}`)],
+      imagenBuffer: await foto(ultima)
+    });
+  } catch (e) {
+    return sock.sendMessage(from, { text: `⚠️ ${e.message} Usa *.reto check* para ver qué falta.` });
+  }
 }
 
 async function preguntar(sock, from, clave, hoja) {
@@ -53,7 +75,9 @@ export default {
   command: ['reto'],
   description: 'Teoría, test y reto diario',
   exec: async ({ sock, msg, from, args, sender }) => {
-    const id = String(sender).split('@')[0].split(':')[0];
+    // En grupo el avance es del grupo: cualquiera puede responder
+    const quien = String(from).endsWith('@g.us') ? from : sender;
+    const id = String(quien).split('@')[0].split(':')[0];
     const [sub, a, b] = (args || []).map(x => String(x).toLowerCase());
     const say = text => sock.sendMessage(from, { text }, { quoted: msg });
     const usuarios = col('usuarios');
@@ -65,45 +89,31 @@ export default {
     u.bien = u.bien || [];
     u.cola = u.cola || [];
 
-    // .reto check: diagnostica si las imágenes del material están en Mongo
+    // .reto check: diagnostica qué falta en Mongo
     if (sub === 'check') {
       const docs = await col('paginas').find({}, { projection: { _id: 1 } }).toArray();
-      if (!docs.length) return say('❌ La colección practica_paginas está VACÍA: las imágenes del Drive no se subieron a Mongo. Usa *.reto check* de nuevo después de subirlas.');
       const tienen = new Set(docs.map(d => String(d._id).replace(/^0+(?=\d)/, '')));
-      const necesarias = [...rango(TESTS[1].teoria), ...rango(TESTS[1].test)].map(String);
-      const faltan = necesarias.filter(n => !tienen.has(n));
-      return say(`🔎 Material en Mongo: ${docs.length} página(s).\n${faltan.length ? `❌ Faltan páginas: ${faltan.join(', ')}` : '✅ Todas las páginas del test 1 están disponibles.'}`);
+      const lineas = [];
+      for (const [t, x] of Object.entries(TESTS)) {
+        const faltan = [...rango(x.teoria), ...rango(x.test)].filter(n => !tienen.has(String(n)));
+        const qs = await col('preguntas').countDocuments({ test: Number(t), ok: true });
+        lineas.push(`Test ${t}: ${qs} preguntas, ${faltan.length ? `faltan páginas ${faltan.join(', ')}` : 'páginas OK'}`);
+      }
+      return say(`🔎 Material en Mongo\n${lineas.join('\n')}`);
     }
 
     // .reto 1 -> teoría
-    if (TESTS[sub]) {
-      const hojas = rango(TESTS[sub].teoria);
-      const ultima = hojas.pop();
-      for (const n of hojas) {
-        try {
-          await sock.sendMessage(from, { image: await foto(n) });
-        } catch (e) {
-          return say(`⚠️ ${e.message} Usa *.reto check* para ver qué falta.`);
-        }
-      }
-      let imagenUltima;
-      try {
-        imagenUltima = await foto(ultima);
-      } catch (e) {
-        return say(`⚠️ ${e.message} Usa *.reto check* para ver qué falta.`);
-      }
-      return enviarImagenConBotones(sock, from, {
-        titulo: `📘 Teoría del test ${sub}`,
-        cuerpo: 'Lee todas las hojas.',
-        pie: 'SOSI CODEX',
-        botones: [rapido('✅ Ya terminé de leer', `.reto leido ${sub}`)],
-        imagenBuffer: imagenUltima
-      });
+    if (TESTS[sub]) return teoria(sock, from, Number(sub));
+
+    // .reto sig -> teoría del siguiente test sin leer
+    if (sub === 'sig') {
+      const t = siguiente(u.leidos);
+      return t ? teoria(sock, from, t) : say('🎉 Ya leíste todos los tests cargados.');
     }
 
     if (sub === 'leido' && TESTS[a]) {
       if (u.leidos.includes(Number(a))) {
-        return u.cola.length ? preguntar(sock, from, u.cola[0]) : say('Ese test ya lo hiciste. Usa *.reto*');
+        return u.cola.length ? preguntar(sock, from, u.cola[0]) : say('Ese test ya lo hiciste. Usa *.reto sig*');
       }
       const qs = await col('preguntas').find({ test: Number(a), ok: true }).sort({ n: 1 }).toArray();
       const cola = qs.map(q => `${q.test}-${q.n}`);
@@ -117,7 +127,7 @@ export default {
     if (sub === 'r') {
       // Solo vale el primer clic
       const r = await usuarios.updateOne({ _id: id, 'cola.0': a }, { $pop: { cola: -1 } });
-      if (!r.modifiedCount) return;
+      if (!r.modifiedCount) return say('⏳ Esa pregunta ya fue respondida o no está activa. Usa *.reto*');
       const [t, n] = a.split('-').map(Number);
       const q = await col('preguntas').findOne({ test: t, n });
       if (!q?.clave) return say('❌ No encontré la clave de esa pregunta en Mongo.');
@@ -131,19 +141,22 @@ export default {
         u.racha = u.ultimo === dia(1) ? u.racha + 1 : 1;
         await usuarios.updateOne({ _id: id }, { $set: { racha: u.racha, ultimo: dia() } });
       }
-      return say(`🏁 Terminado. 🔥 Racha: ${u.racha} día(s).`);
+      await say(`🏁 Terminado. 🔥 Racha: ${u.racha} día(s).`);
+      const prox = siguiente(u.leidos || []);
+      return prox ? teoria(sock, from, prox) : null;
     }
 
     // .reto -> reto diario
-    if (!u.leidos.length) return say('Empieza con *.reto 1*');
+    if (u.cola.length && !u.dia) return preguntar(sock, from, u.cola[0]);
+    if (!u.leidos.length) return teoria(sock, from, siguiente([]));
     if (u.dia === dia()) {
-      return u.cola.length ? preguntar(sock, from, u.cola[0]) : say(`Ya cumpliste hoy. 🔥 Racha: ${u.racha}`);
+      return u.cola.length ? preguntar(sock, from, u.cola[0]) : say(`Ya cumpliste hoy. 🔥 Racha: ${u.racha}\nPara avanzar: *.reto sig*`);
     }
     const castigo = u.dia && (u.falto || u.cola.length) ? azar(2, 5) : 0;
     const libres = (await col('preguntas').find({ ok: true, test: { $in: u.leidos } }).toArray())
       .map(q => `${q.test}-${q.n}`)
       .filter(k => !u.bien.includes(k));
-    if (!libres.length) return say('🎉 Ya resolviste todo. Lee otro test.');
+    if (!libres.length) return say('🎉 Ya resolviste todo. Usa *.reto sig*');
     const cola = libres.sort(() => Math.random() - 0.5).slice(0, azar(1, 10) + castigo);
     await usuarios.updateOne({ _id: id }, { $set: { cola, dia: dia(), falto: false } });
     await say(`📚 Reto de hoy: ${cola.length} preguntas`);
