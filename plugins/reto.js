@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { Jimp } from 'jimp';
 import { enviarImagenConBotones, rapido } from '../botones.js';
 
 // Números de imagen [desde, hasta]. Aquí se agregan los demás tests.
@@ -55,27 +56,49 @@ const azar = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const rango = ([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const siguiente = leidos => Object.keys(TESTS).map(Number).find(t => !leidos.includes(t));
 
-// Lee TODAS las páginas pedidas en UNA sola consulta a Mongo (antes eran
-// hasta 3 búsquedas por página, una por una: ahí se iba el tiempo).
-// La página puede estar guardada con _id numérico, como texto o con ceros
-// a la izquierda ("5", "005").
+// Caché en memoria de páginas ya comprimidas. El cuello real era subir
+// PNGs enormes a WhatsApp en CADA envío (25 de los 27 segundos). Las
+// páginas del libro son estáticas: se leen de Mongo y se comprimen UNA
+// vez por página; después salen de la memoria al instante.
+const ANCHO_MAX = 1000;   // suficiente para leer el texto del libro
+const CALIDAD_JPEG = 80;
+const cachePaginas = new Map(); // numero -> Buffer JPEG
+
+async function comprimir(buf) {
+  const img = await Jimp.read(buf);
+  if (img.bitmap.width > ANCHO_MAX) img.resize({ w: ANCHO_MAX });
+  return img.getBuffer('image/jpeg', { quality: CALIDAD_JPEG });
+}
+
+// Lee TODAS las páginas pedidas en UNA consulta a Mongo, las comprime y
+// devuelve Buffers listos para enviar. La segunda vez que se pide una
+// página no toca Mongo ni comprime: sale de la caché.
 async function fotos(nums) {
   const t0 = Date.now();
-  const c = col('paginas');
-  const variantes = nums.flatMap(n => [n, String(n), String(n).padStart(3, '0')]);
-  const docs = await c.find({ _id: { $in: variantes } }).toArray();
-  const mapa = new Map();
-  for (const d of docs) {
-    const img = d.img;
-    if (!img) continue;
-    mapa.set(String(d._id).replace(/^0+(?=\d)/, ''), Buffer.isBuffer(img) ? img : img.buffer);
+  const faltan = nums.filter(n => !cachePaginas.has(n));
+  if (faltan.length) {
+    const c = col('paginas');
+    const variantes = faltan.flatMap(n => [n, String(n), String(n).padStart(3, '0')]);
+    const docs = await c.find({ _id: { $in: variantes } }).toArray();
+    const mapa = new Map();
+    for (const d of docs) {
+      if (!d.img) continue;
+      mapa.set(String(d._id).replace(/^0+(?=\d)/, ''), Buffer.isBuffer(d.img) ? d.img : d.img.buffer);
+    }
+    // Compresión en paralelo (una página por CPU, no en serie)
+    await Promise.all(faltan.map(async n => {
+      const original = mapa.get(String(n));
+      if (!original) throw new Error(`Falta la página ${n} en Mongo (colección practica_paginas).`);
+      try {
+        cachePaginas.set(n, await comprimir(original));
+      } catch {
+        // Si Jimp falla con esta imagen, se usa el original sin comprimir
+        cachePaginas.set(n, original);
+      }
+    }));
   }
-  console.log(`[reto] Mongo: ${nums.length} páginas leídas en ${Date.now() - t0} ms`);
-  return nums.map(n => {
-    const buf = mapa.get(String(n));
-    if (!buf) throw new Error(`Falta la página ${n} en Mongo (colección practica_paginas).`);
-    return buf;
-  });
+  console.log(`[reto] ${nums.length} páginas listas en ${Date.now() - t0} ms (${cachePaginas.size} en caché)`);
+  return nums.map(n => cachePaginas.get(n));
 }
 
 // Guarda en Mongo las claves de CLAVES
@@ -93,8 +116,7 @@ async function teoria(sock, from, t) {
     const hojas = rango(TESTS[t].teoria);
     const ultima = hojas.pop();
     const bufs = await fotos(hojas.concat(ultima));
-    // Las fotos se envían EN PARALELO (antes una por una: en un grupo de
-    // 320 miembros cada envío serial sumaba varios segundos).
+    // Las fotos se envían EN PARALELO (antes una por una)
     await Promise.all(bufs.slice(0, -1).map(buf => sock.sendMessage(from, { image: buf })));
     const mensaje = await enviarImagenConBotones(sock, from, {
       titulo: `📘 Teoría del test ${t}`,
