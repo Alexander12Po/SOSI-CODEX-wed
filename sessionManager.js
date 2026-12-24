@@ -1,10 +1,12 @@
 import {
   makeWASocket,
   fetchLatestWaWebVersion,
-  DisconnectReason
+  DisconnectReason,
+  makeCacheableSignalKeyStore
 } from '@whiskeysockets/baileys'
 import { Boom } from '@hapi/boom'
 import pino from 'pino'
+import NodeCache from 'node-cache'
 import QRCode from 'qrcode'
 import { useMongoAuthState } from './mongoAuthState.js'
 import { guardarViewOnce } from './vvCache.js'
@@ -64,6 +66,35 @@ import { guardarViewOnce } from './vvCache.js'
 //    normaliza el nombre plataforma ella misma, así que ya no hace falta
 //    el cambio temporal de identidad que estaba aquí.)
 // -----------------------------------------------------------------------
+
+// Crea el socket guardando en memoria las claves de cifrado y los datos de
+// cada grupo, para no pedirlos otra vez en cada mensaje.
+export function crearSocketRapido({ auth, ...opciones }) {
+  const grupos = new NodeCache({ stdTTL: 10 * 60, useClones: false })
+  let sock = null
+
+  sock = makeWASocket({
+    ...opciones,
+    auth: { creds: auth.creds, keys: makeCacheableSignalKeyStore(auth.keys, opciones.logger) },
+    cachedGroupMetadata: async (jid) => {
+      let datos = grupos.get(jid)
+      if (!datos) {
+        try {
+          datos = await sock.groupMetadata(jid)
+          grupos.set(jid, datos)
+        } catch (err) {
+          console.error('Error leyendo el grupo:', err.message)
+        }
+      }
+      return datos
+    }
+  })
+
+  // Si cambia el grupo o sus miembros, se vuelve a consultar
+  sock.ev.on('group-participants.update', ({ id }) => grupos.del(id))
+  sock.ev.on('groups.update', (lista) => lista.forEach((g) => grupos.del(g.id)))
+  return sock
+}
 
 const sessions = new Map() // sessionId -> entrada (ver nuevaEntrada)
 
@@ -358,7 +389,7 @@ async function conectar(entry) {
     const { version } = await fetchLatestWaWebVersion()
     if (entry.gen !== gen) return // otro intento tomó el control mientras esperábamos
 
-    const sock = makeWASocket({
+    const sock = crearSocketRapido({
       version,
       logger: pino({ level: 'silent' }),
       auth: state,
