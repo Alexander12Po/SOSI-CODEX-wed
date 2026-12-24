@@ -143,6 +143,8 @@ export default {
       const tienen = new Set(docs.map(d => String(d._id).replace(/^0+(?=\d)/, '')));
       const lineas = [];
       for (const t of Object.keys(CLAVES)) await cargar(Number(t));
+      // El 19 quedó en Mongo con las claves del capítulo 20: se borran
+      if (!CLAVES[19]) await col('preguntas').deleteMany({ test: 19 });
       for (const [t, x] of Object.entries(TESTS)) {
         const faltan = [...rango(x.teoria), ...rango(x.test)].filter(n => !tienen.has(String(n)));
         const qs = await col('preguntas').countDocuments({ test: Number(t), ok: true });
@@ -161,9 +163,8 @@ export default {
     }
 
     if (sub === 'leido' && TESTS[a]) {
-      if (u.leidos.includes(Number(a))) {
-        return u.cola.length ? preguntar(sock, from, u.cola[0]) : say('Ese test ya lo hiciste. Usa *.reto sig*');
-      }
+      // Si ya está en ese test, continúa; si no, empieza el que se pidió
+      if (u.cola[0]?.startsWith(`${a}-`)) return preguntar(sock, from, u.cola[0]);
       await cargar(Number(a));
       const qs = await col('preguntas').find({ test: Number(a), ok: true }).sort({ n: 1 }).toArray();
       const cola = qs.map(q => `${q.test}-${q.n}`);
