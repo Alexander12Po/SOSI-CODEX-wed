@@ -571,25 +571,35 @@ async function startBot() {
 
     if (m.type !== 'notify') return
 
+    // ANTI-DELETE: procesamos TODOS los mensajes del lote, no solo el primero.
+    // En grupos WhatsApp manda varios mensajes juntos y antes solo se cacheaba
+    // el primero: los demás borrados no se detectaban.
+    for (const msg of m.messages || []) {
+      if (!msg?.message) continue
+      // Chats personales: WhatsApp envuelve mensajes (efímeros, ver-una-vez, etc.)
+      // en un sobre interior. Sin desenvolver, el texto/comandos llegan "vacíos".
+      const desnudo = normalizeMessageContent(msg.message)
+      if (desnudo && desnudo !== msg.message) msg.message = desnudo
+      try {
+        if (msg.message.protocolMessage?.type === 0 /* REVOKE */) {
+          // Sin tercer argumento: el aviso va SIEMPRE al chat personal del bot
+          // (chat contigo mismo), venga el borrado de un grupo o de un chat privado.
+          await manejarMensajeEliminado(sock, msg)
+          continue
+        }
+        await cachearMensaje(msg)
+      } catch (err) {
+        console.error('Error en antidelete:', err.message)
+      }
+    }
+
     const msg = m.messages[0]
     if (!msg?.message) return
-    // Chats personales: WhatsApp envuelve mensajes (efímeros, ver-una-vez, etc.) en un
-    // sobre interior. Sin desenvolver, el texto/comandos llegan "vacíos" y por eso
-    // funcionaban en grupos pero no en privado.
-    const desnudo = normalizeMessageContent(msg.message)
-    if (desnudo && desnudo !== msg.message) msg.message = desnudo
     // Si tocó un botón, lo convertimos en texto (ej. ".cmds") para que el handler lo trate como comando
     const idBoton = leerBoton(msg.message)
     if (idBoton) msg.message = { conversation: idBoton }
 
     try {
-      if (msg.message.protocolMessage?.type === 0 /* REVOKE */) {
-        await manejarMensajeEliminado(sock, msg, botConfig.ownerNumber)
-        return
-      }
-
-      cachearMensaje(msg).catch((err) => console.error('Error cacheando mensaje:', err.message))
-
       await handler(sock, m)
     } catch (err) {
       console.error('Error en handler:', err)
