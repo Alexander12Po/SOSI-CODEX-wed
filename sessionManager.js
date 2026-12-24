@@ -2,7 +2,8 @@ import {
   makeWASocket,
   fetchLatestWaWebVersion,
   DisconnectReason,
-  makeCacheableSignalKeyStore
+  makeCacheableSignalKeyStore,
+  normalizeMessageContent
 } from '@whiskeysockets/baileys'
 import { Boom } from '@hapi/boom'
 import pino from 'pino'
@@ -484,6 +485,30 @@ async function conectar(entry) {
         guardarViewOnce(sock, x).catch((err) => console.error(`[Sesión ${id}] Error guardando view-once:`, err.message))
       }
       if (m.type !== 'notify') return
+
+      // ANTI-DELETE: igual que en el bot principal (zen.js), cada sesión
+      // conectada cachea sus mensajes y detecta los borrados que le llegan.
+      // Sin esto, los borrados solo se detectaban en el chat del dueño.
+      try {
+        const { cachearMensaje, manejarMensajeEliminado } = await import('./plugins/antidelete.js')
+        for (const x of m.messages || []) {
+          if (!x?.message) continue
+          const desnudo = normalizeMessageContent(x.message)
+          if (desnudo && desnudo !== x.message) x.message = desnudo
+          try {
+            if (x.message.protocolMessage?.type === 0 /* REVOKE */) {
+              await manejarMensajeEliminado(sock, x)
+              continue
+            }
+            await cachearMensaje(x)
+          } catch (err) {
+            console.error(`Error en antidelete de sesión ${id}:`, err.message)
+          }
+        }
+      } catch (err) {
+        console.error(`Error cargando antidelete para sesión ${id}:`, err.message)
+      }
+
       const msg = m.messages[0]
       if (!msg?.message) return
 
