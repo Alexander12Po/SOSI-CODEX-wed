@@ -5,9 +5,25 @@ import { enviarImagenConBotones, rapido } from '../botones.js';
 const TESTS = {
   1: { teoria: [5, 12], test: [13, 16] },
   2: { teoria: [22, 26], test: [27, 30] },
-  // 3: falta saber en qué hoja empieza su test
+  3: { teoria: [39, 44], test: [45, 48] },
   4: { teoria: [56, 66], test: [67, 69] },
-  5: { teoria: [73, 76], test: [77, 79] }
+  5: { teoria: [73, 76], test: [77, 79] },
+  6: { teoria: [90, 93], test: [94, 98] },
+  7: { teoria: [107, 114], test: [115, 117] },
+  8: { teoria: [124, 130], test: [131, 133] },
+  9: { teoria: [141, 145], test: [146, 150] },
+  10: { teoria: [158, 165], test: [166, 169] },
+  11: { teoria: [175, 179], test: [180, 182] },
+  12: { teoria: [192, 195], test: [196, 200] },
+  13: { teoria: [209, 212], test: [213, 217] },
+  14: { teoria: [226, 235], test: [236, 239] },
+  15: { teoria: [243, 252], test: [253, 255] },
+  16: { teoria: [260, 263], test: [264, 269] },
+  17: { teoria: [277, 280], test: [281, 285] },
+  18: { teoria: [294, 296], test: [297, 301] },
+  19: { teoria: [311, 312], test: [313, 320] },
+  20: { teoria: [328, 333], test: [334, 337] },
+  21: { teoria: [345, 353], test: [354, 357] }
 };
 
 const col = n => mongoose.connection.getClient().db('SOSI-CODEX').collection('practica_' + n);
