@@ -5,7 +5,7 @@
 // FOTO + BOTONES EN UN SOLO MENSAJE: la foto se sube con prepareWAMessageMedia y se usa como
 // cabecera (header) de un mensaje interactivo (native flow); los botones quedan justo debajo.
 // (Antes se llamaba a waUploadToServer con un objeto inventado: la subida fallaba siempre y el
-//  menú caía al reintento "solo botones", por eso la foto nunca aparecía.)
+// menú caía al reintento "solo botones", por eso la foto nunca aparecía.)
 
 // Botón de respuesta rápida: al tocarlo, el bot recibe el id como si fuera un comando
 export const rapido = (texto, id) => ({
@@ -80,11 +80,13 @@ async function prepararImagen(sock, { imagenBuffer, imagenUrl }, prepareWAMessag
   let buffer = imagenBuffer
   if (!buffer && imagenUrl) {
     const axios = (await import('axios')).default
-    const r = await axios.get(imagenUrl, { responseType: 'arraybuffer', timeout: 20000 })
+    const r = await axios.get(imagenUrl, { responseType: 'arraybuffer', timeout: 12000 })
     buffer = Buffer.from(r.data)
   }
   if (!buffer) return null
-  const media = await prepareWAMessageMedia({ image: buffer }, { upload: sock.waUploadToServer })
+  const carga = prepareWAMessageMedia({ image: buffer }, { upload: sock.waUploadToServer })
+  const limite = new Promise((_, reject) => setTimeout(() => reject(new Error('Tiempo agotado subiendo la imagen')), 12000))
+  const media = await Promise.race([carga, limite])
   if (!media?.imageMessage) throw new Error('prepareWAMessageMedia no devolvió imageMessage')
   return media
 }
