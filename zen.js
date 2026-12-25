@@ -43,12 +43,12 @@ const { convertirPDF, CARPETA_PAGINAS } = practica
 // cambia un instante el nombre del dispositivo (ver pedirCodigoConNombreValido).
 // -----------------------------------------------------------------------
 // Por defecto: identidad Android (necesaria para .vv / "ver una vez").
-// Si WhatsApp rechaza varias veces seguidas la vinculación con Android
-// (401 "Stream Errored" en loop, problema conocido desde nov. 2026), el bot
-// cambia SOLO a identidad Ubuntu/Chrome y genera QR nuevo (el .vv deja de
-// funcionar en esa sesión). También puedes forzarla desde el inicio con
-// IDENTIDAD=chrome en Render. Cambiar la identidad exige cerrar la sesión en
-// el celular (Dispositivos vinculados) y vincular de nuevo.
+// Si WhatsApp rechaza la sesión con Android (401 "Stream Errored" mientras
+// el bot aún no ha logrado conectarse), el bot cambia YA a identidad
+// Ubuntu/Chrome y genera QR nuevo (el .vv deja de funcionar en esa sesión).
+// También puedes forzarla desde el inicio con IDENTIDAD=chrome en Render.
+// Cambiar la identidad exige cerrar la sesión en el celular (Dispositivos
+// vinculados) y vincular de nuevo.
 const USAR_CHROME = process.env.IDENTIDAD === 'chrome'
 let modoChrome = USAR_CHROME
 let TIENE_PRESET_ANDROID = !USAR_CHROME
@@ -95,10 +95,8 @@ const COOLDOWN_CODIGO_MS = 15000
 let intentosFallidosSeguidos = 0
 const MAX_INTENTOS_ANTES_DE_RESET = 5
 
-// Cuenta cuántas veces seguidas WhatsApp cerró la sesión con 401 mientras el
-// bot NO lograba vincularse. Si pasa 2 veces, es la señal típica de que
-// WhatsApp está rechazando la identidad Android al vincular: se activa el
-// cambio automático a Ubuntu/Chrome.
+// Cuenta los 401 recibidos sin que el bot llegue a conectarse. Con el
+// cambio inmediato a Chrome (ver abajo) rara vez pasa de 1.
 let fallos401Seguidos = 0
 
 // Anti-choque de deploy en Render: el contenedor viejo y el nuevo usan la
@@ -112,6 +110,10 @@ const SESSION_ID = process.env.SESSION_ID || 'main'
 let conflictosSeguidos = 0
 let cerrandoApp = false
 let sockActual = null
+// true cuando el bot principal llegó a 'open' al menos una vez en esta
+// corrida. Sirve para distinguir un 401 por rechazo al vincular (nunca
+// abrió) de un logout real de una sesión que sí funcionaba.
+let llegoAConectarse = false
 
 // Cuando Render apaga el contenedor viejo (SIGTERM), cerramos el socket
 // y dejamos de reconectar para no pelear con el contenedor nuevo.
@@ -458,7 +460,7 @@ http.createServer(async (req, res) => {
   console.log(`🌐 Servidor escuchando en el puerto ${PORT} (panel de vinculación en /qr)`)
 })
 
-// --- BLINDAJE GLOBAL: evita que errores no capturados tumben el bot ---
+// --- BLINDAJE GLOBAL: evita que errores no capturados tumban el bot ---
 process.on('uncaughtException', (err) => {
   console.error('⚠️ Error no capturado (uncaughtException):', err)
 })
@@ -472,8 +474,8 @@ async function startBot() {
   const commit = (process.env.RENDER_GIT_COMMIT || 'local').slice(0, 7)
   const instancia = process.env.RENDER_INSTANCE_ID || 'local'
   console.log(`🚀 Iniciando bot | sesión: ${SESSION_ID} | commit: ${commit} | instancia: ${instancia}`)
-  // Para comprobar en los logs de Render que la identidad Android quedó activa
-  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | preset android: ${TIENE_PRESET_ANDROID ? 'sí' : 'no (Ubuntu/Chrome: .vv no funciona)'}`)
+  // Para comprobar en los logs de Render qué identidad quedó activa
+  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | ${modoChrome ? 'Ubuntu/Chrome (activado tras rechazos: .vv no funciona)' : 'Android (activa: .vv funciona)'}`)
 
   // 👇 Antes: useMultiFileAuthState('./session') — se perdía en cada
   // redeploy de Render porque el disco es efímero.
@@ -565,11 +567,27 @@ async function startBot() {
         // caer en el límite de ciclos de QR (rate-overlimit).
         const esperaReintento = Math.min(3000 * intentosFallidosSeguidos, 30000)
         setTimeout(() => { if (!cerrandoApp) startBot() }, esperaReintento)
+      } else if (statusCode === 401 && !llegoAConectarse && fallos401Seguidos === 0 && !modoChrome) {
+        // Primer 401 sin que el bot haya llegado a conectarse nunca en esta
+        // corrida: WhatsApp rechazó la vinculación con esta identidad. No
+        // esperamos a que se repita: cambiamos YA a Ubuntu/Chrome (identidad
+        // que WhatsApp sí acepta) y borramos las credenciales para que el QR
+        // nuevo salga con la otra identidad.
+        modoChrome = true
+        fallos401Seguidos = 1
+        console.log('──────────────────────────────────────────────────────')
+        console.log('⚠️ WhatsApp rechazó la sesión con identidad Android (401).')
+        console.log('🔄 Cambiando a identidad Ubuntu/Chrome y generando QR nuevo...')
+        console.log('⚠️ OJO: con esta identidad el comando .vv (ver una vez) deja de funcionar.')
+        console.log('──────────────────────────────────────────────────────')
+        ultimoQR = null
+        intentosFallidosSeguidos = 0
+        await clearMongoAuthState(SESSION_ID)
+        setTimeout(() => { if (!cerrandoApp) startBot() }, 10000)
       } else {
-        // 401 = WhatsApp cerró la sesión. Si pasa repetidas veces mientras el
-        // bot no consigue vincularse, WhatsApp está rechazando esta identidad
-        // al vincular (problema conocido con Android desde nov. 2026):
-        // cambiamos solos a Ubuntu/Chrome para que el QR/código vuelva a funcionar.
+        // 401 = WhatsApp cerró la sesión. Si ya se había conectado antes
+        // (logout real) o el cambio a Chrome ya se activó, solo borramos
+        // credenciales y generamos QR nuevo.
         fallos401Seguidos++
         console.log('Sesión cerrada, borrando credenciales viejas y generando QR nuevo...')
         ultimoQR = null
@@ -588,6 +606,7 @@ async function startBot() {
       }
     } else if (connection === 'open') {
       botConectado = true
+      llegoAConectarse = true
       ultimoQR = null
       console.log(`✅ ${botConfig.botName} conectado correctamente | commit: ${commit} | instancia: ${instancia}`)
       intentosFallidosSeguidos = 0
