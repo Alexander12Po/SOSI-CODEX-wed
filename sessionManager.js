@@ -131,6 +131,7 @@ function nuevaEntrada(id) {
     reemplazos: 0,
     ciclosQR: 0,
     abrioAlgunaVez: false,
+    abiertoEn: 0,
     timer: null,
     pendiente: null,       // cola de saveCreds en curso
     conectando: null,      // promesa de conectar() en curso
@@ -430,8 +431,14 @@ async function conectar(entry) {
         entry.codigo = null
         entry.abrioAlgunaVez = true
         entry.intentos = 0
-        entry.reemplazos = 0
         entry.ciclosQR = 0
+        // reemplazos (440) solo se limpia si la conexión anterior estuvo
+        // estable un rato (5+ min). Si se abre y al instante la tumban con
+        // 440, es la MISMA pelea de conflictos: el contador debe seguir
+        // creciendo hasta MAX_REEMPLAZOS y rendirse, en vez de loopear
+        // abrir→440→abrir para siempre.
+        if (!entry.abiertoEn || Date.now() - entry.abiertoEn > 300000) entry.reemplazos = 0
+        entry.abiertoEn = Date.now()
         console.log(`✅ [Sesión ${id}] conectada correctamente`)
         const onOpen = entry.cb.onOpen
         entry.cb.onOpen = null // se avisa una sola vez, no en cada reconexión
