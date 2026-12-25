@@ -43,16 +43,29 @@ const { convertirPDF, CARPETA_PAGINAS } = practica
 // cambia un instante el nombre del dispositivo (ver pedirCodigoConNombreValido).
 // -----------------------------------------------------------------------
 // Por defecto: identidad Android (necesaria para .vv / "ver una vez").
-// Para vincular con código si WhatsApp rechaza Android, pon IDENTIDAD=chrome
-// en Render (usa Ubuntu/Chrome, pero .vv deja de funcionar). Cambiarla exige
-// cerrar la sesión en el celular y vincular de nuevo.
+// Si WhatsApp rechaza varias veces seguidas la vinculación con Android
+// (401 "Stream Errored" en loop, problema conocido desde nov. 2026), el bot
+// cambia SOLO a identidad Ubuntu/Chrome y genera QR nuevo (el .vv deja de
+// funcionar en esa sesión). También puedes forzarla desde el inicio con
+// IDENTIDAD=chrome en Render. Cambiar la identidad exige cerrar la sesión en
+// el celular (Dispositivos vinculados) y vincular de nuevo.
 const USAR_CHROME = process.env.IDENTIDAD === 'chrome'
-const TIENE_PRESET_ANDROID = !USAR_CHROME
-const IDENTIDAD_BOT = [...(USAR_CHROME
+let modoChrome = USAR_CHROME
+let TIENE_PRESET_ANDROID = !USAR_CHROME
+let IDENTIDAD_BOT = [...(USAR_CHROME
   ? Browsers.ubuntu('Chrome')
   : (typeof Browsers.android === 'function'
       ? Browsers.android('Android')
       : ['Android', 'Android', '14']))]
+
+function recalcularIdentidad() {
+  TIENE_PRESET_ANDROID = !modoChrome
+  IDENTIDAD_BOT = [...(modoChrome
+    ? Browsers.ubuntu('Chrome')
+    : (typeof Browsers.android === 'function'
+        ? Browsers.android('Android')
+        : ['Android', 'Android', '14']))]
+}
 
 // -----------------------------------------------------------------------
 // ESTADO DE LA VINCULACIÓN (lo lee el panel web /qr)
@@ -81,6 +94,12 @@ const COOLDOWN_CODIGO_MS = 15000
 // -----------------------------------------------------------------------
 let intentosFallidosSeguidos = 0
 const MAX_INTENTOS_ANTES_DE_RESET = 5
+
+// Cuenta cuántas veces seguidas WhatsApp cerró la sesión con 401 mientras el
+// bot NO lograba vincularse. Si pasa 2 veces, es la señal típica de que
+// WhatsApp está rechazando la identidad Android al vincular: se activa el
+// cambio automático a Ubuntu/Chrome.
+let fallos401Seguidos = 0
 
 // Anti-choque de deploy en Render: el contenedor viejo y el nuevo usan la
 // misma sesión. Un 440 (conflict) es normal durante unos segundos, NO
@@ -398,6 +417,7 @@ http.createServer(async (req, res) => {
       await clearMongoAuthState(SESSION_ID)
       ultimoQR = null
       intentosFallidosSeguidos = 0
+      fallos401Seguidos = 0
       res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' })
       res.end('✅ Sesión borrada de Mongo. El bot generará un QR nuevo en unos segundos, revisa /qr')
       console.log('🗑️ Sesión "' + SESSION_ID + '" borrada manualmente vía /reset-session')
@@ -464,6 +484,8 @@ async function startBot() {
   const { version } = await fetchLatestWaWebVersion()
 
   const groupCache = new NodeCache({ stdTTL: 5 * 60, useClones: false })
+
+  recalcularIdentidad()
 
   const sock = makeWASocket({
     version,
@@ -539,19 +561,37 @@ async function startBot() {
           await clearMongoAuthState(SESSION_ID)
         }
 
-        setTimeout(() => { if (!cerrandoApp) startBot() }, 3000)
+        // Espera creciente entre intentos: evita martillar a WhatsApp y
+        // caer en el límite de ciclos de QR (rate-overlimit).
+        const esperaReintento = Math.min(3000 * intentosFallidosSeguidos, 30000)
+        setTimeout(() => { if (!cerrandoApp) startBot() }, esperaReintento)
       } else {
+        // 401 = WhatsApp cerró la sesión. Si pasa repetidas veces mientras el
+        // bot no consigue vincularse, WhatsApp está rechazando esta identidad
+        // al vincular (problema conocido con Android desde nov. 2026):
+        // cambiamos solos a Ubuntu/Chrome para que el QR/código vuelva a funcionar.
+        fallos401Seguidos++
         console.log('Sesión cerrada, borrando credenciales viejas y generando QR nuevo...')
         ultimoQR = null
         intentosFallidosSeguidos = 0
         await clearMongoAuthState(SESSION_ID)
-        startBot()
+        if (fallos401Seguidos >= 2 && !modoChrome) {
+          modoChrome = true
+          console.log('──────────────────────────────────────────────────────')
+          console.log('⚠️ WhatsApp rechazó la vinculación varias veces con identidad Android.')
+          console.log('🔄 Cambiando automáticamente a identidad Ubuntu/Chrome y generando QR nuevo...')
+          console.log('⚠️ OJO: con esta identidad el comando .vv (ver una vez) deja de funcionar.')
+          console.log('──────────────────────────────────────────────────────')
+        }
+        const espera401 = modoChrome ? 10000 : 3000
+        setTimeout(() => { if (!cerrandoApp) startBot() }, espera401)
       }
     } else if (connection === 'open') {
       botConectado = true
       ultimoQR = null
       console.log(`✅ ${botConfig.botName} conectado correctamente | commit: ${commit} | instancia: ${instancia}`)
       intentosFallidosSeguidos = 0
+      fallos401Seguidos = 0
       conflictosSeguidos = 0
     }
   })
