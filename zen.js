@@ -42,14 +42,10 @@ const { convertirPDF, CARPETA_PAGINAS } = practica
 // Es una copia (array normal) porque al pedir un código de vinculación se
 // cambia un instante el nombre del dispositivo (ver pedirCodigoConNombreValido).
 // -----------------------------------------------------------------------
-// Por defecto: identidad Android (necesaria para .vv / "ver una vez").
-// Si WhatsApp rechaza la sesión con Android (401 "Stream Errored" mientras
-// el bot aún no ha logrado conectarse), el bot cambia YA a identidad
-// Ubuntu/Chrome y genera QR nuevo (el .vv deja de funcionar en esa sesión).
-// También puedes forzarla desde el inicio con IDENTIDAD=chrome en Render.
-// Cambiar la identidad exige cerrar la sesión en el celular (Dispositivos
-// vinculados) y vincular de nuevo.
-const USAR_CHROME = process.env.IDENTIDAD === 'chrome'
+// Por defecto: identidad Ubuntu/Chrome (prioriza que la vinculación funcione).
+// Con esta identidad el .vv puede no funcionar. Para probar Android pon
+// IDENTIDAD=android en Render, cierra la sesión en el celular y vincula de nuevo.
+const USAR_CHROME = process.env.IDENTIDAD !== 'android'
 let modoChrome = USAR_CHROME
 let TIENE_PRESET_ANDROID = !USAR_CHROME
 let IDENTIDAD_BOT = [...(USAR_CHROME
@@ -475,7 +471,7 @@ async function startBot() {
   const instancia = process.env.RENDER_INSTANCE_ID || 'local'
   console.log(`🚀 Iniciando bot | sesión: ${SESSION_ID} | commit: ${commit} | instancia: ${instancia}`)
   // Para comprobar en los logs de Render qué identidad quedó activa
-  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | ${modoChrome ? 'Ubuntu/Chrome (activado tras rechazos: .vv no funciona)' : 'Android (activa: .vv funciona)'}`)
+  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | ${modoChrome ? 'Ubuntu/Chrome (.vv puede no funcionar)' : 'Android (activa: .vv funciona)'}`)
 
   // 👇 Antes: useMultiFileAuthState('./session') — se perdía en cada
   // redeploy de Render porque el disco es efímero.
@@ -503,7 +499,21 @@ async function startBot() {
 
   let avisoQRMostrado = false
 
-  sock.ev.on('creds.update', saveCreds)
+  // Guarda las credenciales en orden. Así se puede esperar a que terminen de
+  // escribirse en Mongo antes de reconectar.
+  let guardado = Promise.resolve()
+  sock.ev.on('creds.update', () => {
+    guardado = guardado
+      .then(() => saveCreds())
+      .catch((err) => console.error('❌ No se pudo guardar la sesión en Mongo:', err?.message || err))
+  })
+
+  // Diagnóstico: WhatsApp pide una clave de acceso (passkey) para vincular.
+  for (const tipo of ['passkey_prologue_request', 'crsc_continuation']) {
+    sock.ws.on('CB:notification,type:' + tipo, () => {
+      console.log('🔐 WhatsApp pide PASSKEY (' + tipo + '). Baileys todavía no puede completar este paso.')
+    })
+  }
 
   sock.ev.on('connection.update', async (update) => {
     const { connection, lastDisconnect, qr } = update
@@ -531,6 +541,15 @@ async function startBot() {
       const shouldReconnect = statusCode !== DisconnectReason.loggedOut
       const motivo = lastDisconnect?.error?.message || lastDisconnect?.error
       console.log('❌ Conexión cerrada. Código:', statusCode, '| Motivo:', motivo)
+
+      // 515: es NORMAL justo después de escanear. Se guarda la sesión y se
+      // reconecta enseguida, sin contarlo como fallo.
+      if (statusCode === DisconnectReason.restartRequired) {
+        console.log('🔁 QR aceptado: reiniciando la conexión para terminar de vincular...')
+        await guardado
+        setTimeout(() => { if (!cerrandoApp) startBot() }, 500)
+        return
+      }
 
       // 🆕 Se acabaron los QR y nadie vinculó. Si antes pediste un código,
       // Baileys dejó guardado tu número en la sesión; al reconectar WhatsApp
@@ -673,14 +692,23 @@ async function startBot() {
     }
   })
 
-  // Práctica psicométrica: receptor de PDF + programador diario (una sola vez por proceso,
-  // aunque startBot se llame en cada reconexión).
+  // Práctica psicométrica: el receptor de PDF se registra en cada socket nuevo;
+  // el programador diario arranca una sola vez.
+  initPractica(sock)
   if (!programadorIniciado) {
     programadorIniciado = true
-    initPractica(sock)
+    iniciarProgramador(socketVigente)
   }
 }
 let programadorIniciado = false
+
+// Siempre apunta al socket actual, aunque el bot se haya reconectado.
+const socketVigente = new Proxy({}, {
+  get: (_, prop) => {
+    const valor = sockActual?.[prop]
+    return typeof valor === 'function' ? valor.bind(sockActual) : valor
+  }
+})
 
 // -----------------------------------------------------------------------
 // PRÁCTICA PSICOMÉTRICA: recepción del PDF y arranque del programador.
@@ -730,7 +758,6 @@ async function initPractica(sock) {
       console.error('[practica] error recibiendo PDF:', err.message)
     }
   })
-  iniciarProgramador(sock)
 }
 
 startBot()
