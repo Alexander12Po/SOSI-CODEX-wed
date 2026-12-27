@@ -117,6 +117,9 @@ export async function handler(sock, m) {
 
   if (!body) return;
 
+  // "cultura" sin punto funciona igual que ".cultura" (solo el mensaje exacto, para no activarse en una conversación)
+  if (/^cultura(\s+(reto|progreso|menu|hora(\s+\d{1,2})?))?$/i.test(body.trim())) body = botConfig.prefix + body.trim().toLowerCase();
+
   const prefijoUsado = prefijosAceptados.find(p => body.startsWith(p));
   
   // 🆕 LÓGICA DE IA FRÍA (SIN COMANDO, ACTIVADA CON .hd)
@@ -168,7 +171,10 @@ export async function handler(sock, m) {
   const senderRaw = msg.key.participantAlt || msg.key.participant || msg.key.remoteJidAlt || msg.key.remoteJid;
   const sender = normalizarJid(senderRaw);
 
-  sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {});
+  // Al responder una pregunta de cultura solo va la reacción ✅/❌
+  if (!(cmdName === 'cultura' && args[0] === 'resp')) {
+    sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {});
+  }
 
   const t0 = Date.now();
   try {

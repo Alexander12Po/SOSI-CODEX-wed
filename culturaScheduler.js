@@ -39,7 +39,7 @@ export async function revisarCultura(sock) {
 
     const extra = u?.extrasPendientes ? `\n⚠️ Hoy tienes ${u.extrasPendientes} preguntas extra por castigo.` : '';
     await sock.sendMessage(`${numero}@s.whatsapp.net`, {
-        text: `⏰ *Cultura pendiente:* toca el botón o escribe *.cultura reto* para las preguntas de hoy.${extra}\n🔥 Racha: ${u?.racha || 0} día(s)`
+        text: `⏰ *Cultura pendiente:* toca el botón o escribe *cultura* para las preguntas de hoy.${extra}\n🔥 Racha: ${u?.racha || 0} día(s)`
     });
     await Cultura.updateOne(
         { clave: 'global' },
