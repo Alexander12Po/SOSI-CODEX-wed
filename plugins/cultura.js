@@ -12,6 +12,8 @@ const __dirname = path.dirname(__filename);
 // Formato: [{"n":1,"pregunta":"...","respuesta":"...","opciones":{"A":"..","B":"..","C":"..","D":".."},"clave":"A"}, ...]
 const RUTA_CULTURA = path.join(__dirname, '..', 'cultura.json');
 const LETRAS = ['A', 'B', 'C', 'D'];
+// Emoji de opción: se ve más claro que la letra sola
+const EMOJI = { A: '🅰️', B: '🅱️', C: '🆎', D: '🆒' };
 
 // Se lee una vez y se cachea; si el archivo cambia, se rele solo.
 let cacheBanco = null;
@@ -43,15 +45,25 @@ export function esGrupo(jid) {
     return String(jid || '').endsWith('@g.us');
 }
 
-// Estilo común de todos los mensajes
-const PIE = '👮 PNP • SOSI CODEX';
-const LINEA = '━━━━━━━━━━━━━━━━━━';
-const cabecera = titulo => `👮 \`${titulo}\`\n${LINEA}`;
+// ── Estilo común de todos los mensajes ──────────────────────────────
+const PIE = '🛡️ SOSI CODEX · Cultura General';
+const barraProgreso = (idx, total) =>
+    total > 1 ? `${'▰'.repeat(idx + 1)}${'▱'.repeat(total - idx - 1)}  ${idx + 1}/${total}` : '';
 
 function textoDe(q, idx, total) {
-    const barra = total > 1 ? `\n${'▰'.repeat(idx + 1)}${'▱'.repeat(total - idx - 1)}` : '';
-    const opciones = LETRAS.filter(l => q.opciones[l]).map(l => `\`${l}\`  ${q.opciones[l]}`).join('\n\n');
-    return `${cabecera('CULTURA GENERAL · PNP')}\n📋 *Pregunta ${idx + 1} de ${total}*${barra}\n\n> ❓ *${q.pregunta}*\n\n${opciones}\n${LINEA}\n🎯 _Marca tu respuesta_`;
+    const opciones = LETRAS
+        .filter(l => q.opciones[l])
+        .map(l => `${EMOJI[l]}  ${q.opciones[l]}`)
+        .join('\n\n');
+    return (
+        `╭─🧠 *CULTURA GENERAL*\n` +
+        `│ 📋 Pregunta *${idx + 1}* de *${total}*\n` +
+        `│ ${barraProgreso(idx, total)}\n` +
+        `╰──────────────\n\n` +
+        `❓ *${q.pregunta}*\n\n` +
+        `${opciones}\n\n` +
+        `👇 _Toca tu respuesta_`
+    );
 }
 
 // Envía UNA pregunta con sus 4 botones. Cada botón lleva el número de la
@@ -132,9 +144,15 @@ export async function cerrarSesion(doc, sock, jid) {
     await doc.save();
 
     if (!enGrupo) {
-        const titulo = fallos === 0 ? '🏅 *¡Excelente, sin fallos!*' : `📉 *${fallos} fallo(s) de ${total}*`;
+        const titulo = fallos === 0 ? '🏆 *¡Perfecto! Sin fallos*' : `📉 *${fallos} fallo(s) de ${total}*`;
         await enviarBotones(sock, jid, {
-            texto: `${cabecera('RETO TERMINADO')}\n${titulo}\n\n✅ Aciertos: *${total - fallos}*\n🔥 Racha: *${doc.racha} día(s)*\n⚠️ Preguntas extra pendientes: *${doc.extrasPendientes}*`,
+            texto:
+                `╭─🏁 *RETO TERMINADO*\n` +
+                `│ ${titulo}\n` +
+                `╰──────────────\n\n` +
+                `✅ Aciertos: *${total - fallos}*\n` +
+                `🔥 Racha: *${doc.racha} día(s)*\n` +
+                `⚠️ Preguntas extra: *${doc.extrasPendientes}*`,
             pie: PIE,
             botones: [rapido('📊 Mi progreso', '.cultura progreso'), rapido('⏰ Cambiar hora', '.cultura hora')]
         });
@@ -154,7 +172,8 @@ export default {
         }
         if (!doc.numero) { doc.numero = numeroDe(sender); await doc.save(); }
 
-        const esDueno = numeroDe(sender) === doc.numero;
+        // Sin control de dueño: cualquier participante de cualquier grupo o
+        // chat puede iniciar el reto y responder.
 
         // ---- .cultura resp <n> <letra> (pulsación de botón) ----
         if (sub === 'resp') {
@@ -164,13 +183,12 @@ export default {
             if (!q || !LETRAS.includes(letra)) return;
 
             const bien = letra === q.clave;
-            // Reacción SIEMPRE (✅/❌) para quien toque, dueño o no
+            // Reacción SIEMPRE (✅/❌) para quien toque
             await sock.sendMessage(from, { react: { text: bien ? '✅' : '❌', key: msg.key } }).catch(() => {});
 
-            // Solo el dueño avanza la sesión. Reclamo atómico: si llegan dos
-            // toques casi juntos (grupo grande), solo el primero marca la
+            // Cualquier participante avanza la sesión. Reclamo atómico: si
+            // llegan dos toques casi juntos, solo el primero marca la
             // pregunta, así nunca se salta ni se duplica.
-            if (!esDueno) return;
             const reclamado = await Cultura.findOneAndUpdate(
                 { clave: 'global', sesion: { $elemMatch: { n, respondida: '' } } },
                 { $set: { 'sesion.$.respondida': bien ? 'bien' : 'mal' } },
@@ -183,7 +201,12 @@ export default {
             // En grupos solo la reacción, sin mensaje. En el chat personal,
             // los aciertos quedan en silencio y solo se avisa el fallo.
             if (!esGrupo(from) && !bien) {
-                await sock.sendMessage(from, { text: `📌 Respuesta correcta:\n\`${q.clave}\`  *${q.opciones[q.clave] || ''}*` });
+                await sock.sendMessage(from, {
+                    text:
+                        `╭─📌 *RESPUESTA CORRECTA*\n` +
+                        `╰──────────────\n\n` +
+                        `${EMOJI[q.clave]} *${q.clave}* — ${q.opciones[q.clave] || ''}`
+                });
             }
 
             if (!(await mandarSiguiente(sock, from, reclamado))) {
@@ -194,7 +217,6 @@ export default {
 
         // ---- cultura: empieza o continúa la sesión del día ----
         if (!sub || sub === 'reto' || sub === 'empezar') {
-            if (!esDueno) return;
             if (!(await iniciarSesionReto(doc))) {
                 return sock.sendMessage(from, { text: '❌ No encontré cultura.json en el proyecto. Súbelo a la raíz del repositorio (junto a zen.js).' }, { quoted: msg });
             }
@@ -211,27 +233,53 @@ export default {
             const bien = [...(doc.respondidas?.values() || [])].filter(v => v === 'bien').length;
             const mal = (doc.respondidas?.size || 0) - bien;
             return sock.sendMessage(from, {
-                text: `${cabecera('MI PROGRESO')}\n✅ ${bien} bien\n❌ ${mal} mal\n📚 Ciclo actual: ${doc.respondidas?.size || 0} de ${b.length} preguntas\n🔥 Racha: ${doc.racha} día(s)\n⚠️ Extra pendientes: ${doc.extrasPendientes}`
+                text:
+                    `╭─📊 *MI PROGRESO*\n` +
+                    `╰──────────────\n\n` +
+                    `✅ Aciertos: *${bien}*\n` +
+                    `❌ Fallos: *${mal}*\n` +
+                    `📚 Ciclo actual: *${doc.respondidas?.size || 0}* de *${b.length}* preguntas\n` +
+                    `🔥 Racha: *${doc.racha} día(s)*\n` +
+                    `⚠️ Preguntas extra: *${doc.extrasPendientes}*`
             }, { quoted: msg });
         }
 
         // ---- .cultura hora [0-23] ----
         if (sub === 'hora') {
-            if (!esDueno) return;
             const h = parseInt(args[1], 10);
             if (isNaN(h) || h < 0 || h > 23) {
                 const botones = [7, 8, 9, 18, 19, 20].map(hh => rapido(`${hh}:00`, `.cultura hora ${hh}`));
-                return enviarBotones(sock, from, { texto: `${cabecera('HORA DEL RETO')}\n⏰ ¿A qué hora lo quieres? (hora Perú)`, pie: PIE, botones }, msg);
+                return enviarBotones(sock, from, {
+                    texto:
+                        `╭─⏰ *HORA DEL RETO*\n` +
+                        `╰──────────────\n\n` +
+                        `¿A qué hora quieres el reto diario? _(hora Perú)_`,
+                    pie: PIE,
+                    botones
+                }, msg);
             }
             doc.horaEnvio = h;
             await doc.save();
-            return sock.sendMessage(from, { text: `✅ Enviaré el reto de cultura a las ${h}:00 (hora Perú).` });
+            return sock.sendMessage(from, {
+                text:
+                    `╭─✅ *HORA ACTUALIZADA*\n` +
+                    `╰──────────────\n\n` +
+                    `⏰ Enviaré el reto a las *${h}:00* (hora Perú).`
+            });
         }
 
         // ---- cultura menu ----
         const bien = [...(doc.respondidas?.values() || [])].filter(v => v === 'bien').length;
         const mal = (doc.respondidas?.size || 0) - bien;
-        const texto = `${cabecera('CULTURA GENERAL · PNP')}\n📊 Respondidas: ${bien + mal} (✅ ${bien} · ❌ ${mal})\n🔥 Racha: ${doc.racha} día(s)\n⏰ Reto diario: ${String(doc.horaEnvio).padStart(2, '0')}:00 (hora Perú)\n⚠️ Extra pendientes: ${doc.extrasPendientes}\n\nElige una opción:`;
+        const texto =
+            `╭─🧠 *CULTURA GENERAL*\n` +
+            `│ 👮 PNP · SOSI CODEX\n` +
+            `╰──────────────\n\n` +
+            `✅ Aciertos: *${bien}*   ❌ Fallos: *${mal}*\n` +
+            `🔥 Racha: *${doc.racha} día(s)*\n` +
+            `⏰ Reto diario: *${String(doc.horaEnvio).padStart(2, '0')}:00* (hora Perú)\n` +
+            `⚠️ Preguntas extra: *${doc.extrasPendientes}*\n\n` +
+            `👥 _Todos pueden participar._ Elige una opción:`;
         const botones = [
             rapido('🎲 Reto diario', '.cultura reto'),
             rapido('📊 Mi progreso', '.cultura progreso'),
