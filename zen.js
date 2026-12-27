@@ -23,6 +23,7 @@ import { restoreAllSessions } from './sessionManager.js'
 import { guardarViewOnce } from './vvCache.js'
 import { leerBoton } from './botones.js'
 import { iniciarProgramador } from './practicaScheduler.js'
+import { iniciarProgramadorCultura } from './culturaScheduler.js'
 import * as practica from './plugins/practica.js'
 import Practica from './models/Practica.js'
 import fs from 'fs'
@@ -456,7 +457,7 @@ http.createServer(async (req, res) => {
   console.log(`🌐 Servidor escuchando en el puerto ${PORT} (panel de vinculación en /qr)`)
 })
 
-// --- BLINDAJE GLOBAL: evita que errores no capturados tumban el bot ---
+// --- BLINDAJE GLOBAL: evita que errores no capturados tumben el bot ---
 process.on('uncaughtException', (err) => {
   console.error('⚠️ Error no capturado (uncaughtException):', err)
 })
@@ -698,6 +699,7 @@ async function startBot() {
   if (!programadorIniciado) {
     programadorIniciado = true
     iniciarProgramador(socketVigente)
+    iniciarProgramadorCultura(socketVigente)
   }
 }
 let programadorIniciado = false
