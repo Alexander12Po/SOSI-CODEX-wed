@@ -43,14 +43,15 @@ export function esGrupo(jid) {
     return String(jid || '').endsWith('@g.us');
 }
 
-// Texto de la pregunta (un solo mensaje, sin imagen):
-//   🧠 Cultura general
-//   <pregunta>
-//   A) ... B) ... C) ... D) ...
+// Estilo común de todos los mensajes
+const PIE = '👮 PNP • SOSI CODEX';
+const LINEA = '━━━━━━━━━━━━━━━━━━';
+const cabecera = titulo => `👮 \`${titulo}\`\n${LINEA}`;
+
 function textoDe(q, idx, total) {
-    const progreso = total > 1 ? ` (${idx + 1}/${total})` : '';
-    const opciones = LETRAS.filter(l => q.opciones[l]).map(l => `${l}) ${q.opciones[l]}`).join('\n');
-    return `🧠 Cultura general${progreso}\n${q.pregunta}\n${opciones}`;
+    const barra = total > 1 ? `\n${'▰'.repeat(idx + 1)}${'▱'.repeat(total - idx - 1)}` : '';
+    const opciones = LETRAS.filter(l => q.opciones[l]).map(l => `\`${l}\`  ${q.opciones[l]}`).join('\n\n');
+    return `${cabecera('CULTURA GENERAL · PNP')}\n📋 *Pregunta ${idx + 1} de ${total}*${barra}\n\n> ❓ *${q.pregunta}*\n\n${opciones}\n${LINEA}\n🎯 _Marca tu respuesta_`;
 }
 
 // Envía UNA pregunta con sus 4 botones. Cada botón lleva el número de la
@@ -60,7 +61,7 @@ export async function mandarPregunta(sock, jid, q, idx, total) {
     const botones = LETRAS.filter(l => q.opciones[l]).map(l => rapido(l, `.cultura resp ${q.n} ${l}`));
     await enviarBotones(sock, jid, {
         texto: textoDe(q, idx, total),
-        pie: 'Cultura general • SOSI CODEX',
+        pie: PIE,
         botones
     });
 }
@@ -131,10 +132,12 @@ export async function cerrarSesion(doc, sock, jid) {
     await doc.save();
 
     if (!enGrupo) {
-        const frase = fallos === 0
-            ? `🎉 ¡Reto perfecto! Racha: *${doc.racha} día(s)*.`
-            : `📉 ${fallos} fallo(s) de ${total}. Mañana tendrás *${doc.extrasPendientes}* extra. Racha: *${doc.racha}*.`;
-        await sock.sendMessage(jid, { text: frase });
+        const titulo = fallos === 0 ? '🏅 *¡Excelente, sin fallos!*' : `📉 *${fallos} fallo(s) de ${total}*`;
+        await enviarBotones(sock, jid, {
+            texto: `${cabecera('RETO TERMINADO')}\n${titulo}\n\n✅ Aciertos: *${total - fallos}*\n🔥 Racha: *${doc.racha} día(s)*\n⚠️ Preguntas extra pendientes: *${doc.extrasPendientes}*`,
+            pie: PIE,
+            botones: [rapido('📊 Mi progreso', '.cultura progreso'), rapido('⏰ Cambiar hora', '.cultura hora')]
+        });
     }
 }
 
@@ -180,7 +183,7 @@ export default {
             // En grupos solo la reacción, sin mensaje. En el chat personal,
             // los aciertos quedan en silencio y solo se avisa el fallo.
             if (!esGrupo(from) && !bien) {
-                await sock.sendMessage(from, { text: `La respuesta era *${q.clave}) ${q.opciones[q.clave] || ''}*.` });
+                await sock.sendMessage(from, { text: `📌 Respuesta correcta:\n\`${q.clave}\`  *${q.opciones[q.clave] || ''}*` });
             }
 
             if (!(await mandarSiguiente(sock, from, reclamado))) {
@@ -189,8 +192,8 @@ export default {
             return;
         }
 
-        // ---- .cultura reto: empieza o continúa la sesión del día ----
-        if (sub === 'reto' || sub === 'empezar') {
+        // ---- cultura: empieza o continúa la sesión del día ----
+        if (!sub || sub === 'reto' || sub === 'empezar') {
             if (!esDueno) return;
             if (!(await iniciarSesionReto(doc))) {
                 return sock.sendMessage(from, { text: '❌ No encontré cultura.json en el proyecto. Súbelo a la raíz del repositorio (junto a zen.js).' }, { quoted: msg });
@@ -208,7 +211,7 @@ export default {
             const bien = [...(doc.respondidas?.values() || [])].filter(v => v === 'bien').length;
             const mal = (doc.respondidas?.size || 0) - bien;
             return sock.sendMessage(from, {
-                text: `🧠 *Cultura general*\n\n✅ ${bien} bien\n❌ ${mal} mal\n📚 Ciclo actual: ${doc.respondidas?.size || 0} de ${b.length} preguntas\n🔥 Racha: ${doc.racha} día(s)\n⚠️ Extra pendientes: ${doc.extrasPendientes}`
+                text: `${cabecera('MI PROGRESO')}\n✅ ${bien} bien\n❌ ${mal} mal\n📚 Ciclo actual: ${doc.respondidas?.size || 0} de ${b.length} preguntas\n🔥 Racha: ${doc.racha} día(s)\n⚠️ Extra pendientes: ${doc.extrasPendientes}`
             }, { quoted: msg });
         }
 
@@ -218,22 +221,22 @@ export default {
             const h = parseInt(args[1], 10);
             if (isNaN(h) || h < 0 || h > 23) {
                 const botones = [7, 8, 9, 18, 19, 20].map(hh => rapido(`${hh}:00`, `.cultura hora ${hh}`));
-                return enviarBotones(sock, from, { texto: '⏰ ¿A qué hora quieres el reto de cultura? (hora Perú)', pie: 'SOSI CODEX', botones }, msg);
+                return enviarBotones(sock, from, { texto: `${cabecera('HORA DEL RETO')}\n⏰ ¿A qué hora lo quieres? (hora Perú)`, pie: PIE, botones }, msg);
             }
             doc.horaEnvio = h;
             await doc.save();
             return sock.sendMessage(from, { text: `✅ Enviaré el reto de cultura a las ${h}:00 (hora Perú).` });
         }
 
-        // ---- Sin subcomando: menú ----
+        // ---- cultura menu ----
         const bien = [...(doc.respondidas?.values() || [])].filter(v => v === 'bien').length;
         const mal = (doc.respondidas?.size || 0) - bien;
-        const texto = `🧠 *CULTURA GENERAL*\n📊 Respondidas: ${bien + mal} (✅ ${bien} · ❌ ${mal})\n🔥 Racha: ${doc.racha} día(s)\n⏰ Reto diario: ${String(doc.horaEnvio).padStart(2, '0')}:00 (hora Perú)\n⚠️ Extra pendientes: ${doc.extrasPendientes}\n\nElige una opción:`;
+        const texto = `${cabecera('CULTURA GENERAL · PNP')}\n📊 Respondidas: ${bien + mal} (✅ ${bien} · ❌ ${mal})\n🔥 Racha: ${doc.racha} día(s)\n⏰ Reto diario: ${String(doc.horaEnvio).padStart(2, '0')}:00 (hora Perú)\n⚠️ Extra pendientes: ${doc.extrasPendientes}\n\nElige una opción:`;
         const botones = [
             rapido('🎲 Reto diario', '.cultura reto'),
             rapido('📊 Mi progreso', '.cultura progreso'),
             rapido('⏰ Cambiar hora', '.cultura hora')
         ];
-        await enviarBotones(sock, from, { texto, pie: 'SOSI CODEX', botones }, msg);
+        await enviarBotones(sock, from, { texto, pie: PIE, botones }, msg);
     }
 };
