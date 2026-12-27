@@ -107,7 +107,7 @@ export async function iniciarSesionReto(doc) {
     let libres = b.filter(q => !doc.respondidas?.has(String(q.n)));
     if (!libres.length) {
         // Banco agotado: empieza un ciclo nuevo desde cero
-        await Cultura.updateOne({ clave: 'global' }, { $set: { respondidas: {} } });
+        await Cultura.updateOne({ clave: doc.clave }, { $set: { respondidas: {} } });
         doc.respondidas = new Map();
         libres = b;
     }
@@ -126,8 +126,6 @@ export async function cerrarSesion(doc, sock, jid) {
     const fallos = doc.sesion.filter(it => it.respondida === 'mal').length;
     const total = doc.sesion.length;
     const hoy = fechaLima();
-    const enGrupo = esGrupo(jid);
-
     if (fallos === 0 && total > 0) {
         doc.racha = (doc.ultimoDiaCumplido === fechaAyer() || !doc.ultimoDiaCumplido) ? doc.racha + 1 : 1;
         doc.ultimoDiaCumplido = hoy;
@@ -142,7 +140,7 @@ export async function cerrarSesion(doc, sock, jid) {
     doc.ultimoEnvio = hoy;
     await doc.save();
 
-    if (!enGrupo) {
+    if (total > 0) {
         const titulo = fallos === 0 ? '🏆 *¡Perfecto! Sin fallos*' : `📉 *${fallos} fallo(s) de ${total}*`;
         await enviarBotones(sock, jid, {
             texto:
@@ -164,10 +162,11 @@ export default {
     description: 'Práctica diaria de cultura general con botones',
     exec: async ({ sock, msg, from, args, sender }) => {
         const sub = (args[0] || '').toLowerCase();
+        const clave = esGrupo(from) ? from : 'global';
 
-        let doc = await Cultura.findOne({ clave: 'global' });
+        let doc = await Cultura.findOne({ clave });
         if (!doc) {
-            doc = new Cultura({ clave: 'global', numero: numeroDe(sender) });
+            doc = new Cultura({ clave, numero: numeroDe(sender) });
             await doc.save();
         }
         if (!doc.numero) { doc.numero = numeroDe(sender); await doc.save(); }
@@ -190,7 +189,7 @@ export default {
             // llegan dos toques casi juntos, solo el primero marca la
             // pregunta, así nunca se salta ni se duplica.
             const reclamado = await Cultura.findOneAndUpdate(
-                { clave: 'global', sesion: { $elemMatch: { n, respondida: '' } } },
+                { clave, sesion: { $elemMatch: { n, respondida: '' } } },
                 { $set: { 'sesion.$.respondida': bien ? 'bien' : 'mal' } },
                 { new: true }
             );
@@ -221,7 +220,7 @@ export default {
             if (!(await iniciarSesionReto(doc))) {
                 return sock.sendMessage(from, { text: '❌ No encontré cultura.json en el proyecto. Súbelo a la raíz del repositorio (junto a zen.js).' }, { quoted: msg });
             }
-            const d2 = await Cultura.findOne({ clave: 'global' });
+            const d2 = await Cultura.findOne({ clave });
             if (!(await mandarSiguiente(sock, from, d2))) {
                 await cerrarSesion(d2, sock, from);
             }
@@ -261,8 +260,7 @@ export default {
                     botones
                 }, msg);
             }
-            doc.horaEnvio = h;
-            await doc.save();
+            await Cultura.updateOne({ clave: 'global' }, { $set: { horaEnvio: h } }, { upsert: true });
             return sock.sendMessage(from, {
                 text:
                     `╭─────────────────\n` +
@@ -275,6 +273,7 @@ export default {
         // ---- cultura menu ----
         const bien = [...(doc.respondidas?.values() || [])].filter(v => v === 'bien').length;
         const mal = (doc.respondidas?.size || 0) - bien;
+        const programacion = await Cultura.findOne({ clave: 'global' }).select('horaEnvio');
         const texto =
             `╭─────────────────\n` +
             `│ 🧠 *CULTURA GENERAL*\n` +
@@ -282,7 +281,7 @@ export default {
             `╰─────────────────\n\n` +
             `✅ Aciertos: *${bien}*   ❌ Fallos: *${mal}*\n` +
             `🔥 Racha: *${doc.racha} día(s)*\n` +
-            `⏰ Reto diario: *${String(doc.horaEnvio).padStart(2, '0')}:00* (hora Perú)\n` +
+            `⏰ Reto diario: *${String(programacion?.horaEnvio ?? 8).padStart(2, '0')}:00* (hora Perú)\n` +
             `⚠️ Preguntas extra: *${doc.extrasPendientes}*\n\n` +
             `👥 _Todos pueden participar._ Elige una opción:`;
         const botones = [
