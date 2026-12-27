@@ -12,8 +12,6 @@ const __dirname = path.dirname(__filename);
 // Formato: [{"n":1,"pregunta":"...","respuesta":"...","opciones":{"A":"..","B":"..","C":"..","D":".."},"clave":"A"}, ...]
 const RUTA_CULTURA = path.join(__dirname, '..', 'cultura.json');
 const LETRAS = ['A', 'B', 'C', 'D'];
-// Emoji de opción: se ve más claro que la letra sola
-const EMOJI = { A: '🅰️', B: '🅱️', C: '🆎', D: '🆒' };
 
 // Se lee una vez y se cachea; si el archivo cambia, se rele solo.
 let cacheBanco = null;
@@ -53,13 +51,14 @@ const barraProgreso = (idx, total) =>
 function textoDe(q, idx, total) {
     const opciones = LETRAS
         .filter(l => q.opciones[l])
-        .map(l => `${EMOJI[l]}  ${q.opciones[l]}`)
-        .join('\n\n');
+        .map(l => `*${l}.*  ${q.opciones[l]}`)
+        .join('\n');
     return (
-        `╭─🧠 *CULTURA GENERAL*\n` +
+        `╭─────────────────\n` +
+        `│ 🧠 *CULTURA GENERAL*\n` +
         `│ 📋 Pregunta *${idx + 1}* de *${total}*\n` +
         `│ ${barraProgreso(idx, total)}\n` +
-        `╰──────────────\n\n` +
+        `╰─────────────────\n\n` +
         `❓ *${q.pregunta}*\n\n` +
         `${opciones}\n\n` +
         `👇 _Toca tu respuesta_`
@@ -147,9 +146,10 @@ export async function cerrarSesion(doc, sock, jid) {
         const titulo = fallos === 0 ? '🏆 *¡Perfecto! Sin fallos*' : `📉 *${fallos} fallo(s) de ${total}*`;
         await enviarBotones(sock, jid, {
             texto:
-                `╭─🏁 *RETO TERMINADO*\n` +
+                `╭─────────────────\n` +
+                `│ 🏁 *RETO TERMINADO*\n` +
                 `│ ${titulo}\n` +
-                `╰──────────────\n\n` +
+                `╰─────────────────\n\n` +
                 `✅ Aciertos: *${total - fallos}*\n` +
                 `🔥 Racha: *${doc.racha} día(s)*\n` +
                 `⚠️ Preguntas extra: *${doc.extrasPendientes}*`,
@@ -203,9 +203,10 @@ export default {
             if (!esGrupo(from) && !bien) {
                 await sock.sendMessage(from, {
                     text:
-                        `╭─📌 *RESPUESTA CORRECTA*\n` +
-                        `╰──────────────\n\n` +
-                        `${EMOJI[q.clave]} *${q.clave}* — ${q.opciones[q.clave] || ''}`
+                        `╭─────────────────\n` +
+                        `│ 📌 *RESPUESTA CORRECTA*\n` +
+                        `╰─────────────────\n\n` +
+                        `*${q.clave}.*  ${q.opciones[q.clave] || ''}`
                 });
             }
 
@@ -234,8 +235,9 @@ export default {
             const mal = (doc.respondidas?.size || 0) - bien;
             return sock.sendMessage(from, {
                 text:
-                    `╭─📊 *MI PROGRESO*\n` +
-                    `╰──────────────\n\n` +
+                    `╭─────────────────\n` +
+                    `│ 📊 *MI PROGRESO*\n` +
+                    `╰─────────────────\n\n` +
                     `✅ Aciertos: *${bien}*\n` +
                     `❌ Fallos: *${mal}*\n` +
                     `📚 Ciclo actual: *${doc.respondidas?.size || 0}* de *${b.length}* preguntas\n` +
@@ -251,8 +253,9 @@ export default {
                 const botones = [7, 8, 9, 18, 19, 20].map(hh => rapido(`${hh}:00`, `.cultura hora ${hh}`));
                 return enviarBotones(sock, from, {
                     texto:
-                        `╭─⏰ *HORA DEL RETO*\n` +
-                        `╰──────────────\n\n` +
+                        `╭─────────────────\n` +
+                        `│ ⏰ *HORA DEL RETO*\n` +
+                        `╰─────────────────\n\n` +
                         `¿A qué hora quieres el reto diario? _(hora Perú)_`,
                     pie: PIE,
                     botones
@@ -262,8 +265,9 @@ export default {
             await doc.save();
             return sock.sendMessage(from, {
                 text:
-                    `╭─✅ *HORA ACTUALIZADA*\n` +
-                    `╰──────────────\n\n` +
+                    `╭─────────────────\n` +
+                    `│ ✅ *HORA ACTUALIZADA*\n` +
+                    `╰─────────────────\n\n` +
                     `⏰ Enviaré el reto a las *${h}:00* (hora Perú).`
             });
         }
@@ -272,9 +276,10 @@ export default {
         const bien = [...(doc.respondidas?.values() || [])].filter(v => v === 'bien').length;
         const mal = (doc.respondidas?.size || 0) - bien;
         const texto =
-            `╭─🧠 *CULTURA GENERAL*\n` +
+            `╭─────────────────\n` +
+            `│ 🧠 *CULTURA GENERAL*\n` +
             `│ 👮 PNP · SOSI CODEX\n` +
-            `╰──────────────\n\n` +
+            `╰─────────────────\n\n` +
             `✅ Aciertos: *${bien}*   ❌ Fallos: *${mal}*\n` +
             `🔥 Racha: *${doc.racha} día(s)*\n` +
             `⏰ Reto diario: *${String(doc.horaEnvio).padStart(2, '0')}:00* (hora Perú)\n` +
