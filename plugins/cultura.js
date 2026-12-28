@@ -248,6 +248,15 @@ export default {
             const q = bancoCultura().find(x => x.n === n);
             if (!q || !LETRAS.includes(letra)) return;
 
+            // La pregunta publicada en el grupo también puede ser la primera
+            // interacción de otro miembro. Prepara su sesión individual con
+            // el mismo cuestionario compartido antes de aceptar la respuesta.
+            if (!doc.sesion?.length || doc.sesionTipo !== 'reto') {
+                if (!(await iniciarSesionReto(doc))) return;
+                doc = await Cultura.findOne({ clave });
+                if (!doc?.sesion?.some(item => item.n === n && !item.respondida)) return;
+            }
+
             const bien = letra === q.clave;
             // Reacción SIEMPRE (✅/❌) para quien toque
             await sock.sendMessage(from, { react: { text: bien ? '✅' : '❌', key: msg.key } }).catch(() => {});
