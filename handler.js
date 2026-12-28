@@ -178,7 +178,7 @@ export async function handler(sock, m) {
 
   const t0 = Date.now();
   try {
-    await plugin.exec({ sock, msg, from, args, sender, body });
+    await plugin.exec({ sock, msg, from, args, sender, body, pushName: msg.pushName || '' });
   } catch (err) {
     console.error(`Error ejecutando "${cmdName}":`, err);
     await sock.sendMessage(from, { text: '❌ Ocurrió un error al ejecutar el comando.' }, { quoted: msg });
