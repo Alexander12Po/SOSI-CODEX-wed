@@ -39,6 +39,16 @@ function numeroDe(jid) {
     return String(jid || '').split('@')[0].split(':')[0];
 }
 
+export function claveParticipante(chat, jid) {
+    const participante = String(jid || '').trim();
+    if (!participante) throw new Error('JID de participante requerido');
+    return `${esGrupo(chat) ? 'group' : 'direct'}|${chat || 'direct'}|${participante}`;
+}
+
+export function rendimiento(bien, total) {
+    return total > 0 ? Number(((bien / total) * 100).toFixed(2)) : 0;
+}
+
 export function esGrupo(jid) {
     return String(jid || '').endsWith('@g.us');
 }
@@ -111,10 +121,33 @@ export async function iniciarSesionReto(doc) {
         doc.respondidas = new Map();
         libres = b;
     }
-    const cantidad = Math.min(1 + Math.floor(Math.random() * 10) + (doc.extrasPendientes || 0), libres.length);
-    doc.sesion = libres.sort(() => Math.random() - 0.5).slice(0, cantidad).map(q => ({ n: q.n, respondida: '' }));
+    // Las 15 preguntas del reto son compartidas por todos los participantes
+    // del mismo chat. Cada documento individual conserva su propio avance.
+    const hoy = fechaLima();
+    const chat = doc.chat || (doc.tipoChat === 'direct' ? 'direct' : '');
+    const claveCompartida = `shared|${chat}|${hoy}`;
+    let compartido = await Cultura.findOne({ clave: claveCompartida });
+    if (!compartido?.sesion?.length) {
+        const cantidad = Math.min(15, libres.length);
+        const preguntas = libres.sort(() => Math.random() - 0.5).slice(0, cantidad).map(q => ({ n: q.n, respondida: '' }));
+        try {
+            compartido = await Cultura.create({
+                clave: claveCompartida,
+                chat,
+                tipoChat: doc.tipoChat || '',
+                sesion: preguntas,
+                sesionTipo: 'compartido',
+                ultimoEnvio: hoy
+            });
+        } catch {
+            compartido = await Cultura.findOne({ clave: claveCompartida });
+        }
+    }
+    if (!compartido?.sesion?.length) return false;
+
+    doc.sesion = compartido.sesion.map(item => ({ n: item.n, respondida: '', letra: '', respondidaAt: null }));
     doc.sesionTipo = 'reto';
-    doc.extrasPendientes = 0;
+    doc.sesionId = `${hoy}-${String(Date.now())}-${doc.jid || doc.numero || 'participante'}`;
     doc.recordatoriosHoy = 0;
     await doc.save();
     return true;
@@ -123,7 +156,9 @@ export async function iniciarSesionReto(doc) {
 // Cierra la sesión del día: racha y castigo. Si todo salió bien sube la
 // racha; si hubo fallos, cae la racha y se acumulan 2-5 preguntas extra.
 export async function cerrarSesion(doc, sock, jid) {
+    if (doc.sesionTipo !== 'reto') return;
     const fallos = doc.sesion.filter(it => it.respondida === 'mal').length;
+    const aciertos = doc.sesion.filter(it => it.respondida === 'bien').length;
     const total = doc.sesion.length;
     const hoy = fechaLima();
     if (fallos === 0 && total > 0) {
@@ -134,6 +169,17 @@ export async function cerrarSesion(doc, sock, jid) {
         doc.racha = 0;
         doc.ultimoDiaCumplido = hoy;
     }
+    const yaRegistrado = (doc.historial || []).some(h => h.sesionId === doc.sesionId);
+    if (!yaRegistrado) {
+        doc.historial.push({
+            sesionId: doc.sesionId,
+            fecha: hoy,
+            aciertos,
+            errores: fallos,
+            preguntas: total,
+            rendimiento: rendimiento(aciertos, total)
+        });
+    }
     doc.sesion = [];
     doc.sesionTipo = '';
     doc.recordatoriosHoy = 0;
@@ -141,16 +187,23 @@ export async function cerrarSesion(doc, sock, jid) {
     await doc.save();
 
     if (total > 0) {
-        const titulo = fallos === 0 ? '🏆 *¡Perfecto! Sin fallos*' : `📉 *${fallos} fallo(s) de ${total}*`;
+        const nombre = String(doc.nombre || '').trim() || `Participante ${doc.numero || ''}`.trim();
+        const numero = doc.numero ? `+${doc.numero}` : 'No disponible';
         await enviarBotones(sock, jid, {
             texto:
                 `╭─────────────────\n` +
                 `│ 🏁 *RETO TERMINADO*\n` +
-                `│ ${titulo}\n` +
                 `╰─────────────────\n\n` +
-                `✅ Aciertos: *${total - fallos}*\n` +
-                `🔥 Racha: *${doc.racha} día(s)*\n` +
-                `⚠️ Preguntas extra: *${doc.extrasPendientes}*`,
+                `📊 *RESULTADO INDIVIDUAL*\n\n` +
+                `👤 Dirigido a: *${nombre}*\n` +
+                `📱 Participante: *${numero}*\n\n` +
+                `━━━━━━━━━━━━━━━━━━\n\n` +
+                `✅ Aciertos: *${aciertos}*\n` +
+                `❌ Fallos: *${fallos}*\n` +
+                `📚 Preguntas: *${total}*\n\n` +
+                `📈 Rendimiento: *${rendimiento(aciertos, total).toFixed(2)} %*\n` +
+                `🔥 Racha: *${doc.racha} días*\n` +
+                `⚠️ Preguntas extras: *${doc.extrasPendientes}*`,
             pie: PIE,
             botones: [rapido('📊 Mi progreso', '.cultura progreso'), rapido('⏰ Cambiar hora', '.cultura hora')]
         });
@@ -160,16 +213,30 @@ export async function cerrarSesion(doc, sock, jid) {
 export default {
     command: 'cultura',
     description: 'Práctica diaria de cultura general con botones',
-    exec: async ({ sock, msg, from, args, sender }) => {
+    exec: async ({ sock, msg, from, args, sender, pushName }) => {
         const sub = (args[0] || '').toLowerCase();
-        const clave = esGrupo(from) ? from : 'global';
+        const participanteJid = String(sender || msg.key.participant || msg.key.remoteJid || '').trim();
+        const clave = claveParticipante(from, participanteJid);
 
         let doc = await Cultura.findOne({ clave });
         if (!doc) {
-            doc = new Cultura({ clave, numero: numeroDe(sender) });
+            doc = new Cultura({
+                clave,
+                jid: participanteJid,
+                numero: numeroDe(participanteJid),
+                nombre: String(pushName || '').trim(),
+                chat: from,
+                tipoChat: esGrupo(from) ? 'group' : 'direct'
+            });
             await doc.save();
         }
-        if (!doc.numero) { doc.numero = numeroDe(sender); await doc.save(); }
+        let perfilCambio = false;
+        if (!doc.jid) { doc.jid = participanteJid; perfilCambio = true; }
+        if (!doc.numero) { doc.numero = numeroDe(participanteJid); perfilCambio = true; }
+        if (pushName && doc.nombre !== String(pushName).trim()) { doc.nombre = String(pushName).trim(); perfilCambio = true; }
+        if (!doc.chat) { doc.chat = from; perfilCambio = true; }
+        if (!doc.tipoChat) { doc.tipoChat = esGrupo(from) ? 'group' : 'direct'; perfilCambio = true; }
+        if (perfilCambio) await doc.save();
 
         // Sin control de dueño: cualquier participante de cualquier grupo o
         // chat puede iniciar el reto y responder.
@@ -185,12 +252,28 @@ export default {
             // Reacción SIEMPRE (✅/❌) para quien toque
             await sock.sendMessage(from, { react: { text: bien ? '✅' : '❌', key: msg.key } }).catch(() => {});
 
-            // Cualquier participante avanza la sesión. Reclamo atómico: si
-            // llegan dos toques casi juntos, solo el primero marca la
-            // pregunta, así nunca se salta ni se duplica.
+            const resultado = bien ? 'bien' : 'mal';
+            const cambios = {
+                'sesion.$.respondida': resultado,
+                'sesion.$.letra': letra,
+                'sesion.$.respondidaAt': new Date()
+            };
+            cambios[`respondidas.${n}`] = resultado;
             const reclamado = await Cultura.findOneAndUpdate(
-                { clave, sesion: { $elemMatch: { n, respondida: '' } } },
-                { $set: { 'sesion.$.respondida': bien ? 'bien' : 'mal' } },
+                { clave, sesionTipo: 'reto', sesion: { $elemMatch: { n, respondida: '' } } },
+                {
+                    $set: cambios,
+                    $inc: bien ? { aciertos: 1, progresoAcumulado: 1 } : { errores: 1, progresoAcumulado: 1 },
+                    $push: {
+                        respuestas: {
+                            n,
+                            letra,
+                            resultado,
+                            sesionId: doc.sesionId,
+                            fecha: new Date()
+                        }
+                    }
+                },
                 { new: true }
             );
             if (!reclamado) return;
