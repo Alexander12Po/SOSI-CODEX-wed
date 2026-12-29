@@ -140,13 +140,21 @@ async function responder(sock, msg, from, sender, sessionId, n, opcion) {
     );
     if (!actualizada) return;
 
+    try {
+        await sock.sendMessage(from, {
+            react: { text: '✅', key: msg.key }
+        });
+    } catch (err) {
+        console.error('[personalidad] No se pudo enviar la reacción:', err.message);
+    }
+
     if (siguienteN !== null) {
         await mandarPregunta(sock, from, actualizada, bancoPersonalidad().find(item => item.n === siguienteN));
         return;
     }
 
     const porcentaje = actualizada.puntaje / (TOTAL_PREGUNTAS * (OPCIONES.length - 1)) * 100;
-    const estado = porcentaje >= 60 ? 'APTO' : 'NO APTO';
+    const estado = porcentaje >= 60 ? 'APTO' : 'INAPTO';
     await sock.sendMessage(from, {
         text:
             `🏁 *TEST TERMINADO*\n\n` +

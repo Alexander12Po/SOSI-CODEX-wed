@@ -83,9 +83,15 @@ async function responder(sock, msg, from, n, letra) {
     const col = sesiones();
     const actual = await col.findOne({ _id: from });
     const sesion = actual?.session;
-    if (!sesion || sesion.currentN !== n || sesion.completada) return;
+    if (!sesion || !sesion.preguntas.includes(n)) return;
 
     const bien = letra === q.clave;
+    await sock.sendMessage(from, {
+        react: { text: bien ? '✅' : '❌', key: msg.key }
+    });
+
+    if (sesion.currentN !== n || sesion.completada) return;
+
     const siguienteIndice = sesion.indice + 1;
     const siguienteN = sesion.preguntas[siguienteIndice] ?? null;
     const actualizada = await col.findOneAndUpdate(
@@ -106,14 +112,6 @@ async function responder(sock, msg, from, n, letra) {
         { returnDocument: 'after' }
     );
     if (!actualizada) return;
-
-    await sock.sendMessage(from, {
-        react: { text: bien ? '✅' : '❌', key: msg.key }
-    });
-    if (!bien) {
-        const correcta = q.opciones[q.clave] || q.respuesta;
-        await sock.sendMessage(from, { text: `❌ El número correcto es *${correcta}*.` });
-    }
 
     if (siguienteN !== null) {
         await mandarPregunta(sock, from, banco.find(item => item.n === siguienteN), siguienteIndice, sesion.preguntas.length);
