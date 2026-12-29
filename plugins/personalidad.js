@@ -103,12 +103,12 @@ async function responder(sock, msg, from, sender, sessionId, n, opcion) {
     const col = sesiones();
     const sesion = await col.findOne({ _id: sessionId, chat: from });
     if (!sesion) {
-        return sock.sendMessage(from, { text: 'Escribe *.personalidad* para iniciar tu propio test.' }, { quoted: msg });
+        return sock.sendMessage(from, { text: 'Escribe personalidad para iniciar el tuyo.' }, { quoted: msg });
     }
 
     const identidades = identidadesParticipante(msg, from, sender);
     if (!sesion.ownerAliases.some(id => identidades.includes(id))) {
-        return sock.sendMessage(from, { text: 'Este test pertenece a otra persona. Escribe *.personalidad* para iniciar el tuyo.' }, { quoted: msg });
+        return sock.sendMessage(from, { text: 'Este test pertenece a otra persona. Escribe personalidad para iniciar el tuyo.' }, { quoted: msg });
     }
 
     if (!Number.isInteger(opcion) || opcion < 0 || opcion >= OPCIONES.length ||
