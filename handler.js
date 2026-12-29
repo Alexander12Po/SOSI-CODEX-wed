@@ -175,7 +175,7 @@ export async function handler(sock, m) {
   const sender = normalizarJid(senderRaw);
 
   // Al responder una pregunta de cultura solo va la reacción ✅/❌
-  if (!(['cultura', 'palabras'].includes(cmdName) && String(args[0] || '').toLowerCase() === 'resp')) {
+  if (!(['cultura', 'palabras', 'series', 'personalidad'].includes(cmdName) && String(args[0] || '').toLowerCase() === 'resp')) {
     sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {});
   }
 
