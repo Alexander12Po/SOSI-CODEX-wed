@@ -120,8 +120,18 @@ export async function handler(sock, m) {
   // "cultura" sin punto funciona igual que ".cultura" (solo el mensaje exacto, para no activarse en una conversación)
   if (/^cultura(\s+(reto|progreso|menu|hora(\s+\d{1,2})?))?$/i.test(body.trim())) body = botConfig.prefix + body.trim().toLowerCase();
   const textoSimple = body.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const comandoLibreQuiz = textoSimple === 'series' || textoSimple === 'personalidad';
   if (textoSimple === 'sinonimos') body = `${botConfig.prefix}palabras sin`;
   if (textoSimple === 'antonimos') body = `${botConfig.prefix}palabras ant`;
+  if (textoSimple === 'series') body = `${botConfig.prefix}series`;
+  if (textoSimple === 'personalidad') body = `${botConfig.prefix}personalidad`;
+
+  const textoConPrefijo = body.trim();
+  const prefijoManual = prefijosAceptados.find(p => textoConPrefijo.startsWith(p));
+  if (!idBoton && prefijoManual && !comandoLibreQuiz) {
+    const comando = textoConPrefijo.slice(prefijoManual.length).trim().split(/ +/)[0].toLowerCase();
+    if (comando === 'series' || comando === 'personalidad') return;
+  }
 
   const prefijoUsado = prefijosAceptados.find(p => body.startsWith(p));
   
