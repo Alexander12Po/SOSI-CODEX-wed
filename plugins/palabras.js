@@ -71,7 +71,7 @@ async function iniciarRonda(sock, msg, from, tipo) {
     let usadas = Array.isArray(actual?.usadas?.[tipo]) ? actual.usadas[tipo] : [];
     if (usadas.length >= banco.length) usadas = [];
     const disponibles = banco.filter(q => !usadas.includes(q.n));
-    const preguntas = mezclar(disponibles).slice(0, 10).map(q => q.n);
+    const preguntas = mezclar(disponibles).slice(0, 50).map(q => q.n);
     const sesion = {
         tipo,
         preguntas,
@@ -99,9 +99,19 @@ async function responder(sock, msg, from, tipo, n, letra) {
     const actual = await col.findOne({ _id: from });
     const sessionPath = `sessions.${tipo}`;
     const sesion = actual?.sessions?.[tipo];
-    if (!sesion || sesion.currentN !== n || sesion.completada) return;
+    if (!sesion || !sesion.preguntas.includes(n)) return;
 
     const bien = letra === q.clave;
+    try {
+        await sock.sendMessage(from, {
+            react: { text: bien ? '✅' : '❌', key: msg.key }
+        });
+    } catch (err) {
+        console.error('[palabras] No se pudo enviar la reacción:', err.message);
+    }
+
+    if (sesion.currentN !== n || sesion.completada) return;
+
     const indiceSiguiente = sesion.indice + 1;
     const siguienteN = sesion.preguntas[indiceSiguiente] ?? null;
     const actualizada = await col.findOneAndUpdate(
@@ -123,14 +133,6 @@ async function responder(sock, msg, from, tipo, n, letra) {
         { returnDocument: 'after' }
     );
     if (!actualizada) return;
-
-    try {
-        await sock.sendMessage(from, {
-            react: { text: bien ? '✅' : '❌', key: msg.key }
-        });
-    } catch (err) {
-        console.error('[palabras] No se pudo enviar la reacción:', err.message);
-    }
 
     if (!bien) {
         const correcta = q.opciones[q.clave] || q.respuesta;
