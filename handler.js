@@ -119,6 +119,9 @@ export async function handler(sock, m) {
 
   // "cultura" sin punto funciona igual que ".cultura" (solo el mensaje exacto, para no activarse en una conversación)
   if (/^cultura(\s+(reto|progreso|menu|hora(\s+\d{1,2})?))?$/i.test(body.trim())) body = botConfig.prefix + body.trim().toLowerCase();
+  const textoSimple = body.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (textoSimple === 'sinonimos') body = `${botConfig.prefix}palabras sin`;
+  if (textoSimple === 'antonimos') body = `${botConfig.prefix}palabras ant`;
 
   const prefijoUsado = prefijosAceptados.find(p => body.startsWith(p));
   
@@ -172,7 +175,7 @@ export async function handler(sock, m) {
   const sender = normalizarJid(senderRaw);
 
   // Al responder una pregunta de cultura solo va la reacción ✅/❌
-  if (!(cmdName === 'cultura' && args[0] === 'resp')) {
+  if (!(['cultura', 'palabras'].includes(cmdName) && String(args[0] || '').toLowerCase() === 'resp')) {
     sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {});
   }
 
