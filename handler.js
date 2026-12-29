@@ -129,8 +129,9 @@ export async function handler(sock, m) {
   const textoConPrefijo = body.trim();
   const prefijoManual = prefijosAceptados.find(p => textoConPrefijo.startsWith(p));
   if (!idBoton && prefijoManual && !comandoLibreQuiz) {
-    const comando = textoConPrefijo.slice(prefijoManual.length).trim().split(/ +/)[0].toLowerCase();
-    if (comando === 'series' || comando === 'personalidad') return;
+    const [comando, subcomando] = textoConPrefijo.slice(prefijoManual.length).trim().split(/ +/);
+    const nombre = String(comando || '').toLowerCase();
+    if (['series', 'personalidad'].includes(nombre) && String(subcomando || '').toLowerCase() !== 'resp') return;
   }
 
   const prefijoUsado = prefijosAceptados.find(p => body.startsWith(p));
