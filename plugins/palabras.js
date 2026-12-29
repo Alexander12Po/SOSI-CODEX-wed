@@ -83,7 +83,7 @@ async function iniciarRonda(sock, msg, from, tipo) {
 
     await col.updateOne(
         { _id: from },
-        { $set: { [`usadas.${tipo}`]: usadas, session: sesion } },
+        { $set: { [`usadas.${tipo}`]: usadas, [`sessions.${tipo}`]: sesion } },
         { upsert: true }
     );
     const q = banco.find(item => item.n === preguntas[0]);
@@ -97,8 +97,9 @@ async function responder(sock, msg, from, tipo, n, letra) {
 
     const col = sesiones();
     const actual = await col.findOne({ _id: from });
-    const sesion = actual?.session;
-    if (sesion?.tipo !== tipo || sesion.currentN !== n || sesion.completada) return;
+    const sessionPath = `sessions.${tipo}`;
+    const sesion = actual?.sessions?.[tipo];
+    if (!sesion || sesion.currentN !== n || sesion.completada) return;
 
     const bien = letra === q.clave;
     const indiceSiguiente = sesion.indice + 1;
@@ -106,19 +107,18 @@ async function responder(sock, msg, from, tipo, n, letra) {
     const actualizada = await col.findOneAndUpdate(
         {
             _id: from,
-            'session.tipo': tipo,
-            'session.currentN': n,
-            'session.indice': sesion.indice,
-            'session.completada': false
+            [`${sessionPath}.currentN`]: n,
+            [`${sessionPath}.indice`]: sesion.indice,
+            [`${sessionPath}.completada`]: false
         },
         {
             $addToSet: { [`usadas.${tipo}`]: n },
             $set: {
-                'session.indice': indiceSiguiente,
-                'session.currentN': siguienteN,
-                'session.completada': siguienteN === null
+                [`${sessionPath}.indice`]: indiceSiguiente,
+                [`${sessionPath}.currentN`]: siguienteN,
+                [`${sessionPath}.completada`]: siguienteN === null
             },
-            $inc: { 'session.aciertos': bien ? 1 : 0 }
+            $inc: { [`${sessionPath}.aciertos`]: bien ? 1 : 0 }
         },
         { returnDocument: 'after' }
     );
@@ -146,7 +146,7 @@ async function responder(sock, msg, from, tipo, n, letra) {
     await sock.sendMessage(from, {
         text:
             `🏁 *Ronda terminada*\n\n` +
-            `✅ Aciertos: *${actualizada.session.aciertos}/${actualizada.session.preguntas.length}*`
+            `✅ Aciertos: *${actualizada.sessions[tipo].aciertos}/${actualizada.sessions[tipo].preguntas.length}*`
     });
 }
 
