@@ -3,16 +3,16 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { botConfig } from './config.js';
 import { connectDB } from './database.js';
-import { preguntarIA, chatActivo } from './groq.js'; // ✅ MANTENIDO
-import { transcribirAudio, generarAudioRespuesta } from './audio.js'; // ✅ MANTENIDO
-import { chatsConIA } from './plugins/sos.js'; // 🆕 NUEVO: Para la IA fría
-import axios from 'axios'; // 🆕 NUEVO: Para la API de Xrahat
-import { leerBoton, esBotonMio } from './botones.js'; // 🆕 BOTONES: leer pulsaciones
+import { preguntarIA, chatActivo } from './groq.js';
+import { transcribirAudio, generarAudioRespuesta } from './audio.js';
+import { chatsConIA } from './plugins/sos.js';
+import axios from 'axios';
+import { leerBoton, esBotonMio } from './botones.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const pluginsPath = path.join(__dirname, 'plugins');
-const prefijosAceptados = [...new Set([botConfig.prefix, '/'])];
+const prefijosAceptados = [...new Set([botConfig.prefix, '/')];
 
 function normalizarJid(jid) {
   const numero = jid.split('@')[0].split(':')[0];
@@ -56,8 +56,6 @@ export function getUniquePlugins() {
 
 await loadPlugins();
 
-// 🆕 ANTI-DUPLICADOS: el mismo mensaje/pulsación no se procesa dos veces (reconexión, listener repetido).
-// La clave incluye el número del bot, así los sub-bots no se bloquean entre sí.
 const vistos = new Map();
 function yaProcesado(sock, msg) {
   const id = msg.key?.id;
@@ -71,14 +69,21 @@ function yaProcesado(sock, msg) {
 }
 
 export async function handler(sock, m) {
-  const tMsg = Date.now(); // ⏱️ para medir la demora total
-  const msg = m.messages[0];
+  const mensajes = Array.isArray(m.messages) ? m.messages : [];
+  if (mensajes.length !== 1) {
+    for (const msg of mensajes) {
+      await handler(sock, { ...m, messages: [msg] });
+    }
+    return;
+  }
+
+  const tMsg = Date.now();
+  const msg = mensajes[0];
   if (!msg?.message) return;
-  if (yaProcesado(sock, msg)) return; // 🆕
+  if (yaProcesado(sock, msg)) return;
   const from = msg.key.remoteJid;
   const type = Object.keys(msg.message)[0];
 
-  // ✅ LÓGICA DE AUDIO (MANTENIDA INTACTA)
   if (type === 'audioMessage') {
     const iaEstaActiva = await chatActivo(from);
     if (!iaEstaActiva) return;
@@ -107,20 +112,16 @@ export async function handler(sock, m) {
     type === 'videoMessage' ? (msg.message.videoMessage.caption || '') :
     '';
 
-  // 🆕 BOTONES: una pulsación (botón rápido o fila de lista) llega como interactiveResponseMessage, no como
-  // texto. Se convierte en el comando que representa, así corre por el mismo flujo de siempre.
   const idBoton = leerBoton(msg.message);
   if (idBoton) {
-    if (!esBotonMio(msg.message, sock)) return; // botón de otro bot del mismo grupo
+    if (!esBotonMio(msg.message, sock)) return;
     body = idBoton;
   }
 
   if (!body) return;
 
-  // "cultura" sin punto funciona igual que ".cultura" (solo el mensaje exacto, para no activarse en una conversación)
   if (/^cultura(\s+(reto|progreso|menu|hora(\s+\d{1,2})?))?$/i.test(body.trim())) body = botConfig.prefix + body.trim().toLowerCase();
 
-  // Palabras sueltas (sin punto, con o sin acentos) que inician las prácticas de estudio.
   const textoSimple = body.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const comandoLibreQuiz = textoSimple === 'series' || textoSimple === 'personalidad';
   if (textoSimple === 'sinonimos') body = `${botConfig.prefix}palabras sin`;
@@ -128,8 +129,6 @@ export async function handler(sock, m) {
   if (textoSimple === 'series') body = `${botConfig.prefix}series`;
   if (textoSimple === 'personalidad') body = `${botConfig.prefix}personalidad`;
 
-  // ".series" / ".personalidad" con punto se ignoran a propósito (diseño de palabra suela),
-  // salvo ".series resp" / ".personalidad resp", que son las respuestas de los botones.
   const textoConPrefijo = body.trim();
   const prefijoManual = prefijosAceptados.find(p => textoConPrefijo.startsWith(p));
   if (!idBoton && prefijoManual && !comandoLibreQuiz) {
@@ -139,13 +138,9 @@ export async function handler(sock, m) {
   }
 
   const prefijoUsado = prefijosAceptados.find(p => body.startsWith(p));
-  
-  // 🆕 LÓGICA DE IA FRÍA (SIN COMANDO, ACTIVADA CON .hd)
+
   if (!prefijoUsado) {
-    // Primero verificamos si el chat tiene la IA de groq.js activa (iaon)
     const iaGroqActiva = await chatActivo(from);
-    
-    // Si tiene groq.js activa, usamos esa (tu lógica original)
     if (iaGroqActiva) {
       const respuestaIA = await preguntarIA(from, body);
       if (respuestaIA) {
@@ -153,19 +148,18 @@ export async function handler(sock, m) {
       }
       return;
     }
-    
-    // Si NO tiene groq.js activa, verificamos si tiene la IA fría activa (.hd)
+
     if (chatsConIA.has(from)) {
       if (from === 'status@broadcast' || msg.key.fromMe) return;
 
       const userId = (msg.key.participant || msg.key.remoteJid || from).replace(/[^0-9]/g, '');
-      const promptSistema = "Responde como una persona real, fría, seca y de muy pocas palabras. No uses emojis. No actúes como asistente virtual ni uses frases como 'en qué puedo ayudarte'. Responde directamente, con indiferencia y naturalidad. Máximo 20 palabras. Mensaje del usuario: ";
-      
+      const promptSistema = 'Responde como una persona real, fría, seca y de muy pocas palabras. No uses emojis. No actúes como asistente virtual ni uses frases como \'en qué puedo ayudarte\'. Responde directamente, con indiferencia y naturalidad. Máximo 20 palabras. Mensaje del usuario: ';
+
       try {
         await sock.sendPresenceUpdate('composing', from);
         const url = `https://xrahat-worm-ai.vercel.app/api/chat?text=${encodeURIComponent(promptSistema + body)}&uid=${userId}&stream=0`;
         const response = await axios.get(url, { timeout: 15000 });
-        
+
         if (response.data && response.data.success && response.data.reply) {
           let respuestaFinal = response.data.reply.trim();
           respuestaFinal = respuestaFinal.replace(/🤖|👋|¡Hola!|¿En qué puedo ayudarte?/gi, '');
@@ -180,16 +174,19 @@ export async function handler(sock, m) {
     return;
   }
 
-  // ✅ LÓGICA DE COMANDOS (SIN REGISTRO NI COBRO DE CRÉDITOS)
   const args = body.slice(prefijoUsado.length).trim().split(/ +/);
   const cmdName = args.shift().toLowerCase();
   const plugin = plugins.get(cmdName);
-  if (!plugin) return;
+  if (!plugin) {
+    if (process.env.LOG_MENSAJES === 'si') console.log(`📩 Comando no encontrado: ${cmdName} | chat: ${from}`);
+    return;
+  }
+
+  if (process.env.LOG_MENSAJES === 'si') console.log(`📩 Comando recibido: ${body} | chat: ${from}`);
 
   const senderRaw = msg.key.participantAlt || msg.key.participant || msg.key.remoteJidAlt || msg.key.remoteJid;
   const sender = normalizarJid(senderRaw);
 
-  // Al responder una pregunta (cultura/palabras/series/personalidad) solo va la reacción ✅/❌
   if (!(['cultura', 'palabras', 'series', 'personalidad'].includes(cmdName) && String(args[0] || '').toLowerCase() === 'resp')) {
     sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {});
   }
@@ -201,7 +198,6 @@ export async function handler(sock, m) {
     console.error(`Error ejecutando "${cmdName}":`, err);
     await sock.sendMessage(from, { text: '❌ Ocurrió un error al ejecutar el comando.' }, { quoted: msg });
   } finally {
-    // ⏱️ Log de rendimiento: avisa si un comando tarda demasiado en responder
     const ms = Date.now() - t0;
     const esperaCola = t0 - tMsg;
     if (ms > 1500) console.log(`⏱️ "${cmdName}" tardó ${ms} ms en ejecutarse (otros ${esperaCola} ms desde que llegó el mensaje)`);
