@@ -82,12 +82,10 @@ const MIN_RESTANTE_MS = 100000
 const COOLDOWN_CODIGO_MS = 15000
 
 // -----------------------------------------------------------------------
-// Contador de reconexiones fallidas seguidas. Si Baileys no detecta un
-// logout "limpio" (401) pero las credenciales igual están inválidas
-// (por ejemplo, sesión vinculada a otro WhatsApp, o error 515/428 en
-// loop), el bot se queda reconectando infinitamente sin nunca borrar
-// Mongo. Con este contador, si falla muchas veces seguidas en poco
-// tiempo, forzamos el borrado y pedimos QR nuevo automáticamente.
+// Contador de reconexiones fallidas seguidas. Antes alcanzaba el tope y
+// borraba la sesión de Mongo: una caída de red de ~2 minutos bastaba para
+// desvincular el bot. Ahora el tope SOLO fija la espera máxima de reintento
+// (60 s); las credenciales jamás se borran por caídas transitorias.
 // -----------------------------------------------------------------------
 let intentosFallidosSeguidos = 0
 const MAX_INTENTOS_ANTES_DE_RESET = 5
@@ -175,7 +173,7 @@ async function esperarQR(msMax) {
 // -----------------------------------------------------------------------
 
 // 🆕 Arreglo 1: Baileys manda a WhatsApp el nombre del dispositivo como
-// "<IDENTIDAD[1]> (<IDENTIDAD[0]>)". Con la identidad Android eso es
+// "<IDENTIDAD[1]> (<IDENTITY[0]>)". Con la identidad Android eso es
 // "Android (Android)", un nombre que WhatsApp NO acepta para códigos: la
 // librería te devuelve el código, pero WhatsApp lo rechaza después (código
 // muerto, en el celular sale "incorrecto"). Solo para este paso usamos un
@@ -304,10 +302,10 @@ const PAGINA_VINCULAR = `<!DOCTYPE html>
     <div id="p-codigo" class="oculto">
       <p class="nota">Escribe tu número con código de país, sin + ni espacios.<br>Perú: 51 + tu número (si pones solo 9 dígitos, se asume +51).</p>
       <input id="numero" type="tel" inputmode="numeric" placeholder="51987654321" autocomplete="tel">
-      <button id="btn" class="btn" onclick="pedir()">Generar código</button>
+      <button id="btn" class="btn">Generar código</button>
       <div id="codigo"></div>
       <p id="msg" class="nota"></p>
-      <p class="nota">WhatsApp &gt; Dispositivos vinculados &gt; Vincular un dispositivo &gt; Vincular con el número de teléfono</p>
+      <p class="nota">WhatsApp &gt; Dispositivos vinculados &gt; Vincular con el número de teléfono</p>
       <p class="nota">Si WhatsApp dice que el código es incorrecto, usa la pestaña QR.</p>
     </div>
   </div>
@@ -564,17 +562,24 @@ async function startBot() {
       // 🆕 Se acabaron los QR y nadie vinculó. Si antes pediste un código,
       // Baileys dejó guardado tu número en la sesión; al reconectar WhatsApp
       // respondería 401 y recién ahí borraría todo. Como el bot NO está
-      // vinculado, limpiamos aquí y reconectamos limpio.
-      if (/QR refs attempts ended/i.test(String(motivo))) {
+      // vinculado (creds.registered solo existe tras un emparejamiento real),
+      // limpiamos aquí y reconectamos limpio. Un bot vinculado nunca muestra
+      // QR, así que si estuviera vinculado esto sería falso y no se borra.
+      if (/QR refs attempts ended/i.test(String(motivo)) && !sock?.authState?.creds?.registered) {
         await clearMongoAuthState(SESSION_ID)
       }
 
       // 440 = conflicto (otra instancia usando la misma sesión, típico en
       // un deploy). Esperamos con backoff y NO borramos nada de Mongo.
-      if (statusCode === DisconnectReason.connectionReplaced) {
+      // También entra aquí un 401 cuyo motivo es "conflict": es un choque
+      // de conexiones disfrazado de logout (típico justo después de
+      // vincular o durante un deploy). Borrar credenciales ahí destruía
+      // una sesión perfectamente válida.
+      if (statusCode === DisconnectReason.connectionReplaced ||
+          (statusCode === DisconnectReason.loggedOut && /conflict/i.test(String(motivo)))) {
         conflictosSeguidos++
         const espera = Math.min(10000 * conflictosSeguidos, 60000)
-        console.log(`⚠️ Conflicto 440 #${conflictosSeguidos} (probable deploy). Reintento en ${espera / 1000}s. La sesión NO se borra.`)
+        console.log(`⚠️ Conflicto de conexiones #${conflictosSeguidos} (deploy o doble conexión). Reintento en ${espera / 1000}s. La sesión NO se borra.`)
         setTimeout(() => { if (!cerrandoApp) startBot() }, espera)
         return
       }
@@ -585,23 +590,31 @@ async function startBot() {
         console.log(`Reconectando... (intento fallido ${intentosFallidosSeguidos}/${MAX_INTENTOS_ANTES_DE_RESET})`)
 
         if (intentosFallidosSeguidos >= MAX_INTENTOS_ANTES_DE_RESET) {
-          console.log('⚠️ Demasiados intentos fallidos seguidos. Las credenciales guardadas parecen inválidas.')
-          console.log('Borrando sesión de Mongo automáticamente y generando QR nuevo...')
-          ultimoQR = null
-          intentosFallidosSeguidos = 0
-          await clearMongoAuthState(SESSION_ID)
+          // ⚠️ Antes esto borraba la sesión de Mongo. Era EL motivo por el
+          // que el bot "se desvinculaba solo": una caída de red de ~2
+          // minutos (o un reinicio de Render) sumaba 5 reintentos fallidos
+          // y borraba credenciales perfectamente válidas. Ahora NUNCA se
+          // borran credenciales por caídas transitorias: se reintenta para
+          // siempre con espera máxima de 60 s. La sesión solo se pierde con
+          // un logout REAL de WhatsApp (401 sin "conflict"), que de todos
+          // modos exige volver a escanear el QR.
+          console.log('⏳ Muchos intentos fallidos seguidos (red inestable o WhatsApp caído).')
+          console.log('Se sigue reintentando cada 60 s. La sesión NO se borra.')
+          intentosFallidosSeguidos = MAX_INTENTOS_ANTES_DE_RESET // se mantiene en el tope
         }
 
         // Espera creciente entre intentos: evita martillar a WhatsApp y
-        // caer en el límite de ciclos de QR (rate-overlimit).
-        const esperaReintento = Math.min(3000 * intentosFallidosSeguidos, 30000)
+        // caer en el límite de ciclos de QR (rate-overlimit). Con el tope
+        // de intentos alcanzado, la espera queda fija en 60 s.
+        const esperaReintento = Math.min(3000 * intentosFallidosSeguidos, 60000)
         setTimeout(() => { if (!cerrandoApp) startBot() }, esperaReintento)
       } else if (statusCode === 401 && !llegoAConectarse && fallos401Seguidos === 0 && !modoChrome) {
         // Primer 401 sin que el bot haya llegado a conectarse nunca en esta
         // corrida: WhatsApp rechazó la vinculación con esta identidad. No
         // esperamos a que se repita: cambiamos YA a Ubuntu/Chrome (identidad
         // que WhatsApp sí acepta) y borramos las credenciales para que el QR
-        // nuevo salga con la otra identidad.
+        // nuevo salga con la otra identidad. Aquí NO hay nada válido que
+        // perder: el bot nunca llegó a conectarse.
         modoChrome = true
         fallos401Seguidos = 1
         console.log('──────────────────────────────────────────────────────')
@@ -613,23 +626,26 @@ async function startBot() {
         intentosFallidosSeguidos = 0
         await clearMongoAuthState(SESSION_ID)
         setTimeout(() => { if (!cerrandoApp) startBot() }, 10000)
-      } else {
-        // 401 = WhatsApp cerró la sesión. Si ya se había conectado antes
-        // (logout real) o el cambio a Chrome ya se activó, solo borramos
-        // credenciales y generamos QR nuevo.
+      } else if (statusCode === 401 && llegoAConectarse && sock?.authState?.creds?.registered) {
+        // 401 con el bot ya conectado antes y credenciales registradas =
+        // logout REAL: alguien cerró la sesión desde el teléfono
+        // (Dispositivos vinculados). Las credenciales ya no sirven para
+        // nada, se borran y se pide QR nuevo. Único caso que desvincula.
         fallos401Seguidos++
-        console.log('Sesión cerrada, borrando credenciales viejas y generando QR nuevo...')
+        console.log('🔓 Logout real de WhatsApp (cerrado desde el teléfono). Borrando credenciales y generando QR nuevo...')
         ultimoQR = null
         intentosFallidosSeguidos = 0
         await clearMongoAuthState(SESSION_ID)
-        if (fallos401Seguidos >= 2 && !modoChrome) {
-          modoChrome = true
-          console.log('──────────────────────────────────────────────────────')
-          console.log('⚠️ WhatsApp rechazó la vinculación varias veces con identidad Android.')
-          console.log('🔄 Cambiando automáticamente a identidad Ubuntu/Chrome y generando QR nuevo...')
-          console.log('⚠️ OJO: con esta identidad el comando .vv (ver una vez) deja de funcionar.')
-          console.log('──────────────────────────────────────────────────────')
-        }
+        const espera401 = modoChrome ? 10000 : 3000
+        setTimeout(() => { if (!cerrandoApp) startBot() }, espera401)
+      } else {
+        // 401 en cualquier otra combinación (sin credenciales registradas
+        // o sin haberse conectado): lo más probable es que las creds sean
+        // provisionales/incompletas. NO se borra Mongo para no destruir una
+        // sesión válida; se reintenta y se deja que WhatsApp decida.
+        fallos401Seguidos++
+        console.log('⚠️ 401 sin sesión confirmada. Reintentando SIN borrar la sesión guardada...')
+        ultimoQR = null
         const espera401 = modoChrome ? 10000 : 3000
         setTimeout(() => { if (!cerrandoApp) startBot() }, espera401)
       }
