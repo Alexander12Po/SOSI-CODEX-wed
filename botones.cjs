@@ -27,18 +27,8 @@ const lista = (titulo, filas, seccion = 'Comandos') => ({
 })
 
 async function enviarBotones(sock, jid, { texto, pie = '', botones }, quoted) {
-  const { generateWAMessageFromContent, normalizeMessageContent, proto } = await import('@whiskeysockets/baileys')
+  const { generateWAMessageFromContent, proto } = await import('@whiskeysockets/baileys')
   const IM = proto.Message.InteractiveMessage
-
-  // Deja solo el mensaje citado "plano" que Baileys sabe procesar; si viene
-  // undefined o con un tipo raro, se descarta para no romper generateWAMessageFromContent.
-  function citaSegura(q) {
-    if (!q?.message || !q?.key) return undefined
-    const m = normalizeMessageContent(q.message)
-    const tipo = m ? Object.keys(m)[0] : null
-    const simples = ['conversation', 'extendedTextMessage', 'imageMessage', 'videoMessage', 'audioMessage', 'documentMessage']
-    return tipo && simples.includes(tipo) ? { ...q, message: m } : undefined
-  }
 
   const msg = generateWAMessageFromContent(jid, {
     viewOnceMessage: {
@@ -51,7 +41,7 @@ async function enviarBotones(sock, jid, { texto, pie = '', botones }, quoted) {
         })
       }
     }
-  }, { quoted: citaSegura(quoted), userJid: sock.user.id })
+  }, { quoted, userJid: sock.user.id })
 
   // Nodos extra que WhatsApp exige para mostrar los botones
   const nodos = [{
@@ -67,16 +57,9 @@ async function enviarBotones(sock, jid, { texto, pie = '', botones }, quoted) {
 }
 
 // Lee el botón que tocó el usuario y devuelve su id (o null)
-// Cubre quick_reply ({id}), single_select ({single_select_reply:{id}}) y cta_url ({url_button_reply:{id}})
 function leerBoton(message) {
-  const r = message?.viewOnceMessage?.message?.interactiveResponseMessage ||
-           message?.interactiveResponseMessage
-  const json = r?.nativeFlowResponseMessage?.paramsJson || r?.paramsJson
-  if (!json) return null
-  try {
-    const p = JSON.parse(json)
-    return p.id || p.single_select_reply?.id || p.url_button_reply?.id || null
-  } catch { return null }
+  const json = message?.interactiveResponseMessage?.nativeFlowResponseMessage?.paramsJson
+  try { return json ? JSON.parse(json).id : null } catch { return null }
 }
 
 // Envía foto + botones interactivos en UN SOLO mensaje (interactiveMessage con header image)

@@ -4,7 +4,9 @@ import {
   makeWASocket,
   Browsers,
   fetchLatestWaWebVersion,
-  DisconnectReason
+  DisconnectReason,
+  downloadContentFromMessage,
+  normalizeMessageContent
 } from '@whiskeysockets/baileys'
 import { Boom } from '@hapi/boom'
 import pino from 'pino'
@@ -20,6 +22,13 @@ import { useMongoAuthState, listRegisteredSessions, clearMongoAuthState } from '
 import { restoreAllSessions } from './sessionManager.js'
 import { guardarViewOnce } from './vvCache.js'
 import { leerBoton } from './botones.js'
+import { iniciarProgramador } from './practicaScheduler.js'
+import { iniciarProgramadorCultura } from './culturaScheduler.js'
+import * as practica from './plugins/practica.js'
+import Practica from './models/Practica.js'
+import fs from 'fs'
+import path from 'path'
+const { convertirPDF, CARPETA_PAGINAS } = practica
 
 // -----------------------------------------------------------------------
 // IDENTIDAD DEL DISPOSITIVO VINCULADO
@@ -34,17 +43,26 @@ import { leerBoton } from './botones.js'
 // Es una copia (array normal) porque al pedir un código de vinculación se
 // cambia un instante el nombre del dispositivo (ver pedirCodigoConNombreValido).
 // -----------------------------------------------------------------------
-// Por defecto: identidad Android (necesaria para .vv / "ver una vez").
-// Para vincular con código si WhatsApp rechaza Android, pon IDENTIDAD=chrome
-// en Render (usa Ubuntu/Chrome, pero .vv deja de funcionar). Cambiarla exige
-// cerrar la sesión en el celular y vincular de nuevo.
-const USAR_CHROME = process.env.IDENTIDAD === 'chrome'
-const TIENE_PRESET_ANDROID = !USAR_CHROME
-const IDENTIDAD_BOT = [...(USAR_CHROME
+// Por defecto: identidad Ubuntu/Chrome (prioriza que la vinculación funcione).
+// Con esta identidad el .vv puede no funcionar. Para probar Android pon
+// IDENTIDAD=android en Render, cierra la sesión en el celular y vincula de nuevo.
+const USAR_CHROME = process.env.IDENTIDAD !== 'android'
+let modoChrome = USAR_CHROME
+let TIENE_PRESET_ANDROID = !USAR_CHROME
+let IDENTIDAD_BOT = [...(USAR_CHROME
   ? Browsers.ubuntu('Chrome')
   : (typeof Browsers.android === 'function'
       ? Browsers.android('Android')
       : ['Android', 'Android', '14']))]
+
+function recalcularIdentidad() {
+  TIENE_PRESET_ANDROID = !modoChrome
+  IDENTIDAD_BOT = [...(modoChrome
+    ? Browsers.ubuntu('Chrome')
+    : (typeof Browsers.android === 'function'
+        ? Browsers.android('Android')
+        : ['Android', 'Android', '14']))]
+}
 
 // -----------------------------------------------------------------------
 // ESTADO DE LA VINCULACIÓN (lo lee el panel web /qr)
@@ -74,6 +92,10 @@ const COOLDOWN_CODIGO_MS = 15000
 let intentosFallidosSeguidos = 0
 const MAX_INTENTOS_ANTES_DE_RESET = 5
 
+// Cuenta los 401 recibidos sin que el bot llegue a conectarse. Con el
+// cambio inmediato a Chrome (ver abajo) rara vez pasa de 1.
+let fallos401Seguidos = 0
+
 // Anti-choque de deploy en Render: el contenedor viejo y el nuevo usan la
 // misma sesión. Un 440 (conflict) es normal durante unos segundos, NO
 // significa credenciales rotas, así que no cuenta para el reset.
@@ -85,6 +107,10 @@ const SESSION_ID = process.env.SESSION_ID || 'main'
 let conflictosSeguidos = 0
 let cerrandoApp = false
 let sockActual = null
+// true cuando el bot principal llegó a 'open' al menos una vez en esta
+// corrida. Sirve para distinguir un 401 por rechazo al vincular (nunca
+// abrió) de un logout real de una sesión que sí funcionaba.
+let llegoAConectarse = false
 
 // Cuando Render apaga el contenedor viejo (SIGTERM), cerramos el socket
 // y dejamos de reconectar para no pelear con el contenedor nuevo.
@@ -370,12 +396,17 @@ const PAGINA_VINCULAR = `<!DOCTYPE html>
 //   /qr-data       -> estado y QR actual (lo usa el panel)
 //   /codigo (POST) -> genera el código de vinculación para un número
 //   /reset-session -> borra la sesión y fuerza un QR nuevo
+//   /capture/:id, /upload -> cámara web (delegadas a webcamApp)
 // -----------------------------------------------------------------------
 const PORT = process.env.PORT || 3000
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost')
     const ruta = url.pathname
+
+    if (ruta.startsWith('/capture/') || ruta === '/upload') {
+      return webcamApp(req, res)
+    }
 
     if (['/qr', '/qr-data', '/codigo', '/reset-session'].includes(ruta) && !autorizado(url)) {
       return responderJSON(res, 401, { ok: false, error: 'Falta la clave. Abre el enlace con ?key=TU_CLAVE' })
@@ -385,6 +416,7 @@ http.createServer(async (req, res) => {
       await clearMongoAuthState(SESSION_ID)
       ultimoQR = null
       intentosFallidosSeguidos = 0
+      fallos401Seguidos = 0
       res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' })
       res.end('✅ Sesión borrada de Mongo. El bot generará un QR nuevo en unos segundos, revisa /qr')
       console.log('🗑️ Sesión "' + SESSION_ID + '" borrada manualmente vía /reset-session')
@@ -439,8 +471,8 @@ async function startBot() {
   const commit = (process.env.RENDER_GIT_COMMIT || 'local').slice(0, 7)
   const instancia = process.env.RENDER_INSTANCE_ID || 'local'
   console.log(`🚀 Iniciando bot | sesión: ${SESSION_ID} | commit: ${commit} | instancia: ${instancia}`)
-  // Para comprobar en los logs de Render que la identidad Android quedó activa
-  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | preset android: ${TIENE_PRESET_ANDROID ? 'sí' : 'no (Ubuntu/Chrome: .vv no funciona)'}`)
+  // Para comprobar en los logs de Render qué identidad quedó activa
+  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | ${modoChrome ? 'Ubuntu/Chrome (.vv puede no funcionar)' : 'Android (activa: .vv funciona)'}`)
 
   // 👇 Antes: useMultiFileAuthState('./session') — se perdía en cada
   // redeploy de Render porque el disco es efímero.
@@ -456,6 +488,8 @@ async function startBot() {
   const { version } = await fetchLatestWaWebVersion()
 
   const groupCache = new NodeCache({ stdTTL: 5 * 60, useClones: false })
+
+  recalcularIdentidad()
 
   const sock = makeWASocket({
     version,
@@ -475,7 +509,21 @@ async function startBot() {
 
   let avisoQRMostrado = false
 
-  sock.ev.on('creds.update', saveCreds)
+  // Guarda las credenciales en orden. Así se puede esperar a que terminen de
+  // escribirse en Mongo antes de reconectar.
+  let guardado = Promise.resolve()
+  sock.ev.on('creds.update', () => {
+    guardado = guardado
+      .then(() => saveCreds())
+      .catch((err) => console.error('❌ No se pudo guardar la sesión en Mongo:', err?.message || err))
+  })
+
+  // Diagnóstico: WhatsApp pide una clave de acceso (passkey) para vincular.
+  for (const tipo of ['passkey_prologue_request', 'crsc_continuation']) {
+    sock.ws.on('CB:notification,type:' + tipo, () => {
+      console.log('🔐 WhatsApp pide PASSKEY (' + tipo + '). Baileys todavía no puede completar este paso.')
+    })
+  }
 
   sock.ev.on('connection.update', async (update) => {
     const { connection, lastDisconnect, qr } = update
@@ -503,6 +551,15 @@ async function startBot() {
       const shouldReconnect = statusCode !== DisconnectReason.loggedOut
       const motivo = lastDisconnect?.error?.message || lastDisconnect?.error
       console.log('❌ Conexión cerrada. Código:', statusCode, '| Motivo:', motivo)
+
+      // 515: es NORMAL justo después de escanear. Se guarda la sesión y se
+      // reconecta enseguida, sin contarlo como fallo.
+      if (statusCode === DisconnectReason.restartRequired) {
+        console.log('🔁 QR aceptado: reiniciando la conexión para terminar de vincular...')
+        await guardado
+        setTimeout(() => { if (!cerrandoApp) startBot() }, 500)
+        return
+      }
 
       // 🆕 Se acabaron los QR y nadie vinculó. Si antes pediste un código,
       // Baileys dejó guardado tu número en la sesión; al reconectar WhatsApp
@@ -535,19 +592,54 @@ async function startBot() {
           await clearMongoAuthState(SESSION_ID)
         }
 
-        setTimeout(() => { if (!cerrandoApp) startBot() }, 3000)
+        // Espera creciente entre intentos: evita martillar a WhatsApp y
+        // caer en el límite de ciclos de QR (rate-overlimit).
+        const esperaReintento = Math.min(3000 * intentosFallidosSeguidos, 30000)
+        setTimeout(() => { if (!cerrandoApp) startBot() }, esperaReintento)
+      } else if (statusCode === 401 && !llegoAConectarse && fallos401Seguidos === 0 && !modoChrome) {
+        // Primer 401 sin que el bot haya llegado a conectarse nunca en esta
+        // corrida: WhatsApp rechazó la vinculación con esta identidad. No
+        // esperamos a que se repita: cambiamos YA a Ubuntu/Chrome (identidad
+        // que WhatsApp sí acepta) y borramos las credenciales para que el QR
+        // nuevo salga con la otra identidad.
+        modoChrome = true
+        fallos401Seguidos = 1
+        console.log('──────────────────────────────────────────────────────')
+        console.log('⚠️ WhatsApp rechazó la sesión con identidad Android (401).')
+        console.log('🔄 Cambiando a identidad Ubuntu/Chrome y generando QR nuevo...')
+        console.log('⚠️ OJO: con esta identidad el comando .vv (ver una vez) deja de funcionar.')
+        console.log('──────────────────────────────────────────────────────')
+        ultimoQR = null
+        intentosFallidosSeguidos = 0
+        await clearMongoAuthState(SESSION_ID)
+        setTimeout(() => { if (!cerrandoApp) startBot() }, 10000)
       } else {
+        // 401 = WhatsApp cerró la sesión. Si ya se había conectado antes
+        // (logout real) o el cambio a Chrome ya se activó, solo borramos
+        // credenciales y generamos QR nuevo.
+        fallos401Seguidos++
         console.log('Sesión cerrada, borrando credenciales viejas y generando QR nuevo...')
         ultimoQR = null
         intentosFallidosSeguidos = 0
         await clearMongoAuthState(SESSION_ID)
-        startBot()
+        if (fallos401Seguidos >= 2 && !modoChrome) {
+          modoChrome = true
+          console.log('──────────────────────────────────────────────────────')
+          console.log('⚠️ WhatsApp rechazó la vinculación varias veces con identidad Android.')
+          console.log('🔄 Cambiando automáticamente a identidad Ubuntu/Chrome y generando QR nuevo...')
+          console.log('⚠️ OJO: con esta identidad el comando .vv (ver una vez) deja de funcionar.')
+          console.log('──────────────────────────────────────────────────────')
+        }
+        const espera401 = modoChrome ? 10000 : 3000
+        setTimeout(() => { if (!cerrandoApp) startBot() }, espera401)
       }
     } else if (connection === 'open') {
       botConectado = true
+      llegoAConectarse = true
       ultimoQR = null
       console.log(`✅ ${botConfig.botName} conectado correctamente | commit: ${commit} | instancia: ${instancia}`)
       intentosFallidosSeguidos = 0
+      fallos401Seguidos = 0
       conflictosSeguidos = 0
     }
   })
@@ -556,7 +648,7 @@ async function startBot() {
     // Guarda los "ver una sola vez" de TODOS los mensajes del lote
     // (notify y append), antes de cualquier filtro. Es para el comando .vv
     for (const x of m.messages || []) {
-      // Si WhatsApp no entrega el contenido de un "ver una vez", el mensaje
+      // Si WhatsApp no entrega el contenido de un "ver una sola vez", el mensaje
       // llega SIN x.message. Este aviso te dice que el problema es de WhatsApp
       // (identidad del dispositivo) y no del código de vvCache.js.
       if (!x.message && (x.key?.isViewOnce || x.messageStubParameters?.[0] === 'Message absent from node')) {
@@ -574,6 +666,11 @@ async function startBot() {
     for (const msg of m.messages || []) {
       if (!msg?.message) continue
 
+      // Chats personales: WhatsApp envuelve mensajes (efímeros, ver-una-vez, etc.)
+      // en un sobre interior. Sin desenvolver, el texto/comandos llegan "vacíos".
+      const desnudo = normalizeMessageContent(msg.message)
+      if (desnudo && desnudo !== msg.message) msg.message = desnudo
+
       // Si tocó un botón, lo convertimos en texto (ej. ".cmds") para que el handler lo trate como comando
       const idBoton = leerBoton(msg.message)
       if (idBoton) msg.message = { conversation: idBoton }
@@ -584,6 +681,7 @@ async function startBot() {
           // manejarMensajeEliminado descarga multimedia y envía avisos; si se
           // espera con await, cada borrado en un grupo grande frena el despacho
           // de comandos. Se dispara en segundo plano.
+          // Sin tercer argumento: el aviso va al chat personal del bot.
           Promise.resolve(manejarMensajeEliminado(sock, msg)).catch((err) => console.error('Error antidelete:', err.message))
           continue
         }
@@ -610,16 +708,77 @@ async function startBot() {
       console.error('Error en evento de bienvenida:', err)
     }
   })
+
+  // Práctica psicométrica: el receptor de PDF se registra en cada socket nuevo;
+  // el programador diario arranca una sola vez.
+  initPractica(sock)
+  if (!programadorIniciado) {
+    programadorIniciado = true
+    iniciarProgramador(socketVigente)
+    iniciarProgramadorCultura(socketVigente)
+  }
+}
+let programadorIniciado = false
+
+// Siempre apunta al socket actual, aunque el bot se haya reconectado.
+const socketVigente = new Proxy({}, {
+  get: (_, prop) => {
+    const valor = sockActual?.[prop]
+    return typeof valor === 'function' ? valor.bind(sockActual) : valor
+  }
+})
+
+// -----------------------------------------------------------------------
+// PRÁCTICA PSICOMÉTRICA: recepción del PDF y arranque del programador.
+// -----------------------------------------------------------------------
+const practicaConSocket = (sock) => ({
+  async recibirPDF(msg, from) {
+    const doc = msg.message.documentMessage
+    if (!/\.pdf$/i.test(doc.fileName || '')) return false
+
+    fs.mkdirSync(CARPETA_PAGINAS, { recursive: true })
+    const destino = path.join(CARPETA_PAGINAS, 'material.pdf')
+    const buffer = await downloadContentFromMessage(doc, 'document')
+    let chunks = []
+    for await (const c of buffer) chunks.push(c)
+    fs.writeFileSync(destino, Buffer.concat(chunks))
+
+    await sock.sendMessage(from, { text: '📥 PDF recibido. Convirtiendo a imágenes... (esto toma un minuto, son muchas páginas)' })
+
+    const { nuevas, total } = await convertirPDF(destino)
+    const p = await Practica.findOne({ clave: 'global' })
+    if (p) {
+      p.totalPaginas = total
+      await p.save()
+    }
+
+    await sock.sendMessage(from, {
+      text: `✅ Listo: *${total}* páginas convertidas (${nuevas} nuevas).\n\nEscribe *${botConfig.prefix}practica* para empezar. Antes revisa la clave de respuestas con *${botConfig.prefix}practica clave*.`
+    })
+    return true
+  }
+})
+
+async function initPractica(sock) {
+  const api = practicaConSocket(sock)
+  sock.ev.on('messages.upsert', async (m) => {
+    try {
+      const msg = m.messages?.[0]
+      const doc = msg?.message?.documentMessage
+      if (!doc) return
+      const from = msg.key.remoteJid
+      // Solo el dueño del bot o un admin puede subir el material (en cualquier chat)
+      const num = String(msg.key.participantAlt || msg.key.participant || from).split('@')[0].split(':')[0]
+      const esDelAdmin = botConfig.admins.some((a) => String(a).split('@')[0] === num)
+      if (!esDelAdmin && num !== botConfig.ownerNumber) return
+      await api.recibirPDF(msg, from)
+    } catch (err) {
+      console.error('[practica] error recibiendo PDF:', err.message)
+    }
+  })
 }
 
-// Espera un poco a que el bot principal se estabilice antes de
-// intentar restaurar las sesiones de sub-usuarios, para evitar conflictos.
 startBot()
 setTimeout(() => {
   restoreAllSessions(listRegisteredSessions)
 }, 5000)
-
-// 🌐 Iniciar servidor webcam
-webcamApp.listen(process.env.PORT || 3000, () => {
-  console.log(`🌐 Servidor webcam activo en puerto ${process.env.PORT || 3000}`)
-})

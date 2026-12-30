@@ -1,12 +1,16 @@
 import {
   makeWASocket,
   fetchLatestWaWebVersion,
-  DisconnectReason
+  DisconnectReason,
+  makeCacheableSignalKeyStore,
+  normalizeMessageContent
 } from '@whiskeysockets/baileys'
 import { Boom } from '@hapi/boom'
 import pino from 'pino'
+import NodeCache from 'node-cache'
 import QRCode from 'qrcode'
 import { useMongoAuthState } from './mongoAuthState.js'
+import { guardarViewOnce } from './vvCache.js'
 // 👇 NO se importa handler.js de forma estática aquí. handler.js carga
 // los plugins (incluido conectar.js, que depende de este archivo), así
 // que un import estático crea un ciclo: handler.js -> conectar.js ->
@@ -29,19 +33,75 @@ import { useMongoAuthState } from './mongoAuthState.js'
 //   caido        -> se detuvo (logout, bloqueo, QR expirado...). Hay que
 //                   pulsar "Volver a vincular" en el panel.
 //
-// IMPORTANTE (causa del bug de "dejan de responder a los ~1 min"):
+// IMPORTANTE:
 // 1) Los eventos de un socket viejo ya no pueden tocar a su reemplazo:
 //    cada socket tiene un número de generación (gen) y sus listeners se
 //    ignoran si la generación ya cambió.
 // 2) Una caída transitoria (428, 408, 503...) NUNCA borra las credenciales:
 //    solo reintenta con espera creciente. Solo se borra la sesión en
 //    logout (401) o si nunca llegó a vincularse.
+// 3) FIX QR EXPIRADO (408 "QR refs attempts ended"): cuando nadie escanea
+//    el QR a tiempo, WhatsApp cierra la conexión. Antes la sesión moría y
+//    había que usar .conectar de nuevo. Ahora arranca sola un ciclo nuevo
+//    de QR (hasta MAX_CICLOS_QR veces) mientras haya alguien esperando.
+// 4) FIX 401 DISFRAZADO: justo después de vincular (tras el 515), WhatsApp
+//    a veces cierra la sesión vieja con un 401 cuyo motivo es "conflict".
+//    Eso NO es un logout real: es un choque entre la conexión vieja y la
+//    nueva. Borrar las credenciales en ese momento destruía la sesión
+//    recién vinculada y el usuario tenía que vincular una y otra vez
+//    ("se queda trabado al vincular"). Ahora ese caso se trata como un
+//    choque de conexiones: se reintenta y NO se borra nada.
+// 5) FIX CÓDIGO DE VINCULACIÓN MUERTO: requestPairingCode() de Baileys
+//    deja en creds un `me` PROVISIONAL ({ id: número, name: '~' }) antes
+//    de que el usuario escriba el código, y Baileys decide "login vs
+//    registro" con `creds.me` (si existe, hace login). Si la conexión
+//    caía entre pedir el código y escribirlo, se reconectaba con ese `me`
+//    provisional, WhatsApp respondía 401 y se borraba la sesión: el
+//    código mostrado quedaba muerto. Ahora "vinculada" solo se define con
+//    señales reales de pair-success (creds.registered / creds.account /
+//    haber abierto conexión), y una caída sin vincular limpia las creds
+//    provisionales y arranca un ciclo nuevo en vez de dar el 401 por
+//    logout.
+//    (Baileys 7.2.4 además corrige el rechazo de WhatsApp a los códigos
+//    pedidos con nombres de dispositivo personalizados: la librería
+//    normaliza el nombre plataforma ella misma, así que ya no hace falta
+//    el cambio temporal de identidad que estaba aquí.)
 // -----------------------------------------------------------------------
+
+// Crea el socket guardando en memoria las claves de cifrado y los datos de
+// cada grupo, para no pedirlos otra vez en cada mensaje.
+export function crearSocketRapido({ auth, ...opciones }) {
+  const grupos = new NodeCache({ stdTTL: 10 * 60, useClones: false })
+  let sock = null
+
+  sock = makeWASocket({
+    ...opciones,
+    auth: { creds: auth.creds, keys: makeCacheableSignalKeyStore(auth.keys, opciones.logger) },
+    cachedGroupMetadata: async (jid) => {
+      let datos = grupos.get(jid)
+      if (!datos) {
+        try {
+          datos = await sock.groupMetadata(jid)
+          grupos.set(jid, datos)
+        } catch (err) {
+          console.error('Error leyendo el grupo:', err.message)
+        }
+      }
+      return datos
+    }
+  })
+
+  // Si cambia el grupo o sus miembros, se vuelve a consultar
+  sock.ev.on('group-participants.update', ({ id }) => grupos.del(id))
+  sock.ev.on('groups.update', (lista) => lista.forEach((g) => grupos.del(g.id)))
+  return sock
+}
 
 const sessions = new Map() // sessionId -> entrada (ver nuevaEntrada)
 
 const ESPERA_MAX_MS = 60000
-const MAX_REEMPLAZOS = 8            // 440 seguidos antes de rendirse
+const MAX_REEMPLAZOS = 8            // 440/401-conflict seguidos antes de rendirse
+const MAX_CICLOS_QR = 5             // ciclos de QR seguidos sin que nadie vincule antes de rendirse
 const CODIGO_VIGENCIA_MS = 120000
 const QR_FRESCO_MS = 60000          // un código pedido con el QR más viejo que esto no alcanzaría a usarse
 const COOLDOWN_CODIGO_MS = 15000
@@ -69,7 +129,9 @@ function nuevaEntrada(id) {
     ultimoPedidoCodigo: 0,
     intentos: 0,
     reemplazos: 0,
+    ciclosQR: 0,
     abrioAlgunaVez: false,
+    abiertoEn: 0,
     timer: null,
     pendiente: null,       // cola de saveCreds en curso
     conectando: null,      // promesa de conectar() en curso
@@ -94,6 +156,27 @@ async function borrarSesionMongo(id, { desregistrar = true } = {}) {
 }
 
 // -----------------------------------------------------------------------
+// ¿La sesión ya está vinculada de verdad?
+//
+// SOLO cuenta una señal real de pair-success:
+//  - creds.registered: Baileys lo pone en true únicamente al recibir el
+//    par-success (lib/Socket/messages-recv.js).
+//  - creds.account: la identidad firmada del dispositivo que Baileys
+//    guarda al configurar el emparejamiento (configureSuccessfulPairing).
+//  - abrioAlgunaVez: esta conexión ya llegó a 'open' al menos una vez.
+//
+// creds.me NO vale: requestPairingCode() lo rellena con un valor
+// provisional ({ id: numero, name: '~' }) ANTES de que el usuario escriba
+// el código, y Baileys usa `creds.me` para decidir entre hacer "login" y
+// "registro" en el handshake. Considerar esa creds como "vinculada" hacía
+// que un cierre intermedio reconectara en modo login con credenciales que
+// no existen todavía → 401 → borrado de la sesión → código muerto.
+// -----------------------------------------------------------------------
+export function credencialesVinculadas(entry, creds) {
+  return !!(entry?.abrioAlgunaVez || creds?.registered || creds?.account)
+}
+
+// -----------------------------------------------------------------------
 // API compatible con la versión anterior
 // -----------------------------------------------------------------------
 
@@ -106,6 +189,14 @@ export function getActiveSessionIds() {
 
 export function getSession(sessionId) {
   return sessions.get(String(sessionId))?.sock || undefined
+}
+
+// Estado de una sesión para dar retroalimentación en el chat (lo usa
+// conectar.js para no dejar al usuario esperando un QR que nunca llega).
+export function getEstadoSesion(sessionId) {
+  const e = sessions.get(String(sessionId))
+  if (!e) return { estado: 'desconocida', detalle: '', qr: false }
+  return { estado: e.estado, detalle: e.detalle, qr: e.estado === 'qr' && !!e.qr }
 }
 
 export async function getOrCreateSession(sessionId, callbacks = {}) {
@@ -129,6 +220,7 @@ export async function getOrCreateSession(sessionId, callbacks = {}) {
   if (entry.estado === 'caido') {
     entry.intentos = 0
     entry.reemplazos = 0
+    entry.ciclosQR = 0
   }
   if (!entry.conectando) {
     entry.conectando = conectar(entry).finally(() => { entry.conectando = null })
@@ -158,6 +250,88 @@ export async function restoreAllSessions(listRegisteredSessions, excluir = []) {
     )
     await esperar(1500) // escalonado: no abrir todas las conexiones a la vez
   }
+}
+
+// -----------------------------------------------------------------------
+// Decisión de qué hacer cuando se cierra la conexión.
+// Función pura (exportada para poder probarla sin WhatsApp real).
+// -----------------------------------------------------------------------
+export function decidirCierre({ statusCode, motivo = '', vinculada, reemplazos, ciclosQR, intentos }) {
+  // 401: normalmente es que el usuario cerró la sesión desde su teléfono
+  // (credenciales inservibles). PERO un 401 cuyo motivo es "conflict" es
+  // un choque de conexiones disfrazado (típico justo después de vincular,
+  // cuando la conexión vieja aún se está cerrando). Borrar ahí destruiría
+  // una sesión recién vinculada: se trata como 440.
+  if (statusCode === DisconnectReason.loggedOut && vinculada) {
+    if (/conflict/i.test(motivo)) {
+      const n = reemplazos + 1
+      if (n > MAX_REEMPLAZOS) {
+        return { accion: 'terminar', borrar: false, mensaje: 'Conflicto de conexiones persistente (401/440). Vuelve a vincular.' }
+      }
+      return {
+        accion: 'reconectar',
+        ms: Math.min(5000 * n, ESPERA_MAX_MS),
+        reemplazos: n,
+        mensaje: 'Terminando de vincular (choque de conexiones)…',
+        log: `401 "conflict" tras vincular: choque de conexiones #${n}. La sesión NO se borra.`
+      }
+    }
+    return { accion: 'terminar', borrar: true, mensaje: 'Cerró sesión desde WhatsApp. Hay que volver a vincular.' }
+  }
+  // Un 401 SIN sesión vinculada (p. ej. se reconectó con el `me`
+  // provisional de requestPairingCode) NO es un logout: cae abajo, a la
+  // rama de "no vinculada", que limpia y reintenta en vez de borrar todo.
+
+  // 403: WhatsApp rechazó la sesión. Reintentar no sirve; no borramos nada.
+  if (statusCode === DisconnectReason.forbidden) {
+    return { accion: 'terminar', borrar: false, mensaje: 'WhatsApp rechazó la sesión (403).' }
+  }
+  // 515: cierre normal justo después de escanear/escribir el código. Se
+  // espera 2 s antes de reconectar para darle tiempo a la conexión vieja
+  // a morir del todo (reconectar muy rápido provoca el 401 conflict).
+  // conectar() hace `await entry.pendiente` antes de leer las creds, así
+  // que saveCreds siempre termina antes de la reconexión.
+  if (statusCode === DisconnectReason.restartRequired) {
+    return { accion: 'reconectar', ms: 2000, mensaje: 'Terminando de vincular…' }
+  }
+
+  // Nunca llegó a vincularse (QR expirado, cierre antes de escribir el
+  // código, login falso con creds provisionales...). Las credenciales no
+  // valen nada: se limpian y se arranca un ciclo nuevo, hasta
+  // MAX_CICLOS_QR veces; pasado eso, se rinde y borra la sesión.
+  if (!vinculada) {
+    const n = ciclosQR + 1
+    if (n <= MAX_CICLOS_QR) {
+      const qrExpirado = /QR refs attempts ended/i.test(motivo)
+      return {
+        accion: 'reconectar',
+        ms: 1000,
+        ciclosQR: n,
+        limpiar: true,
+        mensaje: qrExpirado
+          ? 'El QR expiró. Generando uno nuevo…'
+          : 'No se llegó a vincular. Reintentando con credenciales limpias…',
+        log: qrExpirado
+          ? `QR expirado (ciclo ${n}/${MAX_CICLOS_QR}). Generando un QR nuevo...`
+          : `Cierre sin vincular (código ${statusCode}). Limpiando creds provisionales y reintentando (ciclo ${n}/${MAX_CICLOS_QR})...`
+      }
+    }
+    return { accion: 'terminar', borrar: true, mensaje: 'No se llegó a vincular después de varios intentos. Vuelve a usar .conectar o .bot codigo.' }
+  }
+
+  // 440: otra conexión con las mismas credenciales (deploy en curso, doble socket...).
+  if (statusCode === DisconnectReason.connectionReplaced) {
+    const n = reemplazos + 1
+    if (n > MAX_REEMPLAZOS) {
+      return { accion: 'terminar', borrar: false, mensaje: 'Otra conexión está usando este número (440). Vuelve a vincular.' }
+    }
+    return { accion: 'reconectar', ms: Math.min(15000 * n, ESPERA_MAX_MS), reemplazos: n }
+  }
+
+  // Cualquier otra caída (red, 408, 428, 503...): reintentar con espera creciente.
+  const n = intentos + 1
+  const ms = Math.min(2000 * 2 ** (n - 1), ESPERA_MAX_MS)
+  return { accion: 'reconectar', ms, intentos: n, mensaje: `Reintento ${n} en ${Math.round(ms / 1000)} s (código ${statusCode})` }
 }
 
 // -----------------------------------------------------------------------
@@ -217,7 +391,7 @@ async function conectar(entry) {
     const { version } = await fetchLatestWaWebVersion()
     if (entry.gen !== gen) return // otro intento tomó el control mientras esperábamos
 
-    const sock = makeWASocket({
+    const sock = crearSocketRapido({
       version,
       logger: pino({ level: 'silent' }),
       auth: state,
@@ -259,7 +433,14 @@ async function conectar(entry) {
         entry.codigo = null
         entry.abrioAlgunaVez = true
         entry.intentos = 0
-        entry.reemplazos = 0
+        entry.ciclosQR = 0
+        // reemplazos (440) solo se limpia si la conexión anterior estuvo
+        // estable un rato (5+ min). Si se abre y al instante la tumban con
+        // 440, es la MISMA pelea de conflictos: el contador debe seguir
+        // creciendo hasta MAX_REEMPLAZOS y rendirse, en vez de loopear
+        // abrir→440→abrir para siempre.
+        if (!entry.abiertoEn || Date.now() - entry.abiertoEn > 300000) entry.reemplazos = 0
+        entry.abiertoEn = Date.now()
         console.log(`✅ [Sesión ${id}] conectada correctamente`)
         const onOpen = entry.cb.onOpen
         entry.cb.onOpen = null // se avisa una sola vez, no en cada reconexión
@@ -275,56 +456,80 @@ async function conectar(entry) {
       entry.qr = null
       console.log(`❌ [Sesión ${id}] Conexión cerrada. Código: ${statusCode} | ${motivo}`)
 
-      const creds = state.creds
-      const vinculada = entry.abrioAlgunaVez || !!(creds?.registered || creds?.me)
+      const vinculada = credencialesVinculadas(entry, state.creds)
+      const d = decidirCierre({
+        statusCode,
+        motivo,
+        vinculada,
+        reemplazos: entry.reemplazos,
+        ciclosQR: entry.ciclosQR,
+        intentos: entry.intentos
+      })
 
-      // 401: el usuario cerró la sesión desde su teléfono. Credenciales inservibles.
-      if (statusCode === DisconnectReason.loggedOut) {
-        return terminar(entry, 'Cerró sesión desde WhatsApp. Hay que volver a vincular.', { borrar: true })
+      if (d.reemplazos !== undefined) entry.reemplazos = d.reemplazos
+      if (d.ciclosQR !== undefined) entry.ciclosQR = d.ciclosQR
+      if (d.intentos !== undefined) entry.intentos = d.intentos
+      if (d.log) console.log(`⚠️ [Sesión ${id}] ${d.log}`)
+
+      if (d.accion === 'terminar') {
+        return terminar(entry, d.mensaje, { borrar: d.borrar })
       }
-      // 403: WhatsApp rechazó la sesión. Reintentar no sirve; no borramos nada.
-      if (statusCode === DisconnectReason.forbidden) {
-        return terminar(entry, 'WhatsApp rechazó la sesión (403).', { borrar: false })
-      }
-      // 515: cierre normal justo después de escanear/escribir el código.
-      if (statusCode === DisconnectReason.restartRequired) {
-        return programarReconexion(entry, 500, 'Terminando de vincular…')
-      }
-      // Nunca llegó a vincularse (QR expirado o conexión cortada antes de escanear).
-      if (!vinculada) {
-        return terminar(entry, 'No se llegó a vincular (QR expirado). Vuelve a vincular.', { borrar: true })
-      }
-      // 440: otra conexión con las mismas credenciales (deploy en curso, doble socket...).
-      if (statusCode === DisconnectReason.connectionReplaced) {
-        entry.reemplazos++
-        if (entry.reemplazos > MAX_REEMPLAZOS) {
-          return terminar(entry, 'Otra conexión está usando este número (440). Vuelve a vincular.', { borrar: false })
+
+      if (d.limpiar) {
+        // Las credenciales actuales no valen nada (provisionales o de un
+        // ciclo de QR agotado): se limpian para que el ciclo nuevo arranque
+        // de cero y no dispare un 401 por "login falso".
+        try { await borrarSesionMongo(id, { desregistrar: false }) } catch (err) {
+          console.error(`Error limpiando sesión ${id} de Mongo:`, err.message)
         }
-        return programarReconexion(entry, Math.min(15000 * entry.reemplazos, ESPERA_MAX_MS))
       }
-      // Cualquier otra caída (red, 408, 428, 503...): reintentar con espera creciente.
-      entry.intentos++
-      const espera = Math.min(2000 * 2 ** (entry.intentos - 1), ESPERA_MAX_MS)
-      programarReconexion(entry, espera, `Reintento ${entry.intentos} en ${Math.round(espera / 1000)} s (código ${statusCode})`)
+      return programarReconexion(entry, d.ms, d.mensaje)
     })
 
     sock.ev.on('messages.upsert', async (m) => {
       if (entry.gen !== gen) return
+      // Guarda los "ver una sola vez" de TODOS los mensajes del lote, antes
+      // de cualquier filtro. Igual que en zen.js, es para el comando .vv.
+      for (const x of m.messages || []) {
+        guardarViewOnce(sock, x).catch((err) => console.error(`[Sesión ${id}] Error guardando view-once:`, err.message))
+      }
       if (m.type !== 'notify') return
 
       // ⚡ Se despacha TODO el lote (antes solo m.messages[0]) y cada handler
       // corre en segundo plano para que un comando lento no retrase al resto.
+      // ANTI-DELETE: igual que en zen.js, cada sesión cachea sus mensajes y
+      // detecta borrados sin bloquear el despacho (todo va en background).
+      let antideleteCargado = null
       for (const msg of m.messages || []) {
         if (!msg?.message) continue
-        const lote = { ...m, messages: [msg] }
-        setImmediate(async () => {
-          try {
-            const { handler } = await import('./handler.js')
-            await handler(sock, lote)
-          } catch (err) {
-            console.error(`Error en handler de sesión ${id}:`, err)
+        const desnudo = normalizeMessageContent(msg.message)
+        if (desnudo && desnudo !== msg.message) msg.message = desnudo
+
+        try {
+          if (msg.message.protocolMessage?.type === 0 /* REVOKE */) {
+            antideleteCargado = antideleteCargado || import('./plugins/antidelete.js')
+            antideleteCargado
+              .then(({ manejarMensajeEliminado }) => manejarMensajeEliminado(sock, msg))
+              .catch((err) => console.error(`Error antidelete de sesión ${id}:`, err.message))
+            continue
           }
-        })
+          antideleteCargado = antideleteCargado || import('./plugins/antidelete.js')
+          antideleteCargado
+            .then(({ cachearMensaje }) => cachearMensaje(msg))
+            .catch((err) => console.error(`Error cacheando en sesión ${id}:`, err.message))
+
+          const lote = { ...m, messages: [msg] }
+          setImmediate(async () => {
+            try {
+              const { handler } = await import('./handler.js')
+              await handler(sock, lote)
+            } catch (err) {
+              console.error(`Error en handler de sesión ${id}:`, err)
+            }
+          })
+        } catch (err) {
+          console.error(`Error en listener de sesión ${id}:`, err)
+        }
       }
     })
   } catch (err) {
@@ -353,6 +558,7 @@ async function reiniciarLimpio(entry) {
   entry.abrioAlgunaVez = false
   entry.intentos = 0
   entry.reemplazos = 0
+  entry.ciclosQR = 0
   entry.codigo = null
   entry.qr = null
   entry.detalle = ''
@@ -426,11 +632,16 @@ export async function revincularSubBot(sessionId) {
 }
 
 // Código de vinculación de 8 caracteres para ESTE bot (el número es su id).
-export async function pedirCodigoSubBot(sessionId, { forzar = false } = {}) {
+//
+// Hace el arranque completo él mismo: NO hace falta (y es dañino) llamar
+// antes a getOrCreateSession, porque casi siempre terminaría en
+// reiniciarLimpio() y quedarían dos sockets y dos borrados de auth en
+// menos de un segundo para el mismo número. Aquí hay un único arranque
+// limpio: o se aprovecha un QR fresco ya abierto, o se (re)inicia UNA vez.
+export async function pedirCodigoSubBot(sessionId, { forzar = false, onOpen } = {}) {
   const id = String(sessionId)
   const numero = id.replace(/\D/g, '')
-  const entry = sessions.get(id)
-  if (!entry) return { status: 404, error: 'Ese bot no existe en el panel.' }
+  const entry = obtenerEntrada(id)
   if (numero.length < 8 || numero.length > 15) {
     return { status: 400, error: 'El identificador de este bot no es un número de teléfono válido.' }
   }
@@ -443,14 +654,32 @@ export async function pedirCodigoSubBot(sessionId, { forzar = false } = {}) {
 
   entry.ocupado = true
   try {
-    // Con el QR muy avanzado el código no alcanzaría a usarse: reinicio limpio.
+    if (onOpen) entry.cb.onOpen = onOpen
+
+    // Con el QR muy avanzado el código no alcanzaría a usarse: un único
+    // reinicio limpio antes de pedir el código.
     const fresco = entry.sock && entry.estado === 'qr' && Date.now() - entry.inicioCiclo < QR_FRESCO_MS
-    if (!fresco) await reiniciarLimpio(entry)
+    if (!fresco) {
+      if (entry.sock || entry.conectando) {
+        await reiniciarLimpio(entry)
+      } else {
+        if (entry.estado === 'caido') {
+          entry.intentos = 0
+          entry.reemplazos = 0
+          entry.ciclosQR = 0
+        }
+        entry.conectando = conectar(entry).finally(() => { entry.conectando = null })
+        await entry.conectando
+      }
+    }
 
     const listo = await esperarHasta(() => entry.estado === 'qr' || entry.estado === 'conectado' || entry.estado === 'caido', 30000)
     if (!listo || entry.estado !== 'qr' || !entry.sock) {
       return { status: 503, error: 'No se pudo conectar con WhatsApp para generar el código. Intenta otra vez o usa el QR.' }
     }
+    // Baileys 7.2.4: requestPairingCode espera la confirmación del servidor
+    // (companion_hello) y lanza error si WhatsApp lo rechaza, en vez de
+    // devolver un código que nunca podría vincularse.
     const codigo = await entry.sock.requestPairingCode(numero)
     const legible = codigo.match(/.{1,4}/g)?.join('-') || codigo
     entry.codigo = legible

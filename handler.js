@@ -7,6 +7,7 @@ import { preguntarIA, chatActivo } from './groq.js'; // ✅ MANTENIDO
 import { transcribirAudio, generarAudioRespuesta } from './audio.js'; // ✅ MANTENIDO
 import { chatsConIA } from './plugins/sos.js'; // 🆕 NUEVO: Para la IA fría
 import axios from 'axios'; // 🆕 NUEVO: Para la API de Xrahat
+import { leerBoton, esBotonMio } from './botones.js'; // 🆕 BOTONES: leer pulsaciones
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -55,9 +56,25 @@ export function getUniquePlugins() {
 
 await loadPlugins();
 
+// 🆕 ANTI-DUPLICADOS: el mismo mensaje/pulsación no se procesa dos veces (reconexión, listener repetido).
+// La clave incluye el número del bot, así los sub-bots no se bloquean entre sí.
+const vistos = new Map();
+function yaProcesado(sock, msg) {
+  const id = msg.key?.id;
+  if (!id) return false;
+  const k = `${sock.user?.id || ''}|${msg.key.remoteJid}|${id}`;
+  const ahora = Date.now();
+  if (vistos.has(k)) return true;
+  vistos.set(k, ahora);
+  if (vistos.size > 1000) for (const [kk, t] of vistos) { if (ahora - t > 120000) vistos.delete(kk); else break; }
+  return false;
+}
+
 export async function handler(sock, m) {
+  const tMsg = Date.now(); // ⏱️ para medir la demora total
   const msg = m.messages[0];
   if (!msg?.message) return;
+  if (yaProcesado(sock, msg)) return; // 🆕
   const from = msg.key.remoteJid;
   const type = Object.keys(msg.message)[0];
 
@@ -83,14 +100,39 @@ export async function handler(sock, m) {
     return;
   }
 
-  const body =
+  let body =
     type === 'conversation' ? msg.message.conversation :
     type === 'extendedTextMessage' ? msg.message.extendedTextMessage.text :
     type === 'imageMessage' ? (msg.message.imageMessage.caption || '') :
     type === 'videoMessage' ? (msg.message.videoMessage.caption || '') :
     '';
 
+  // 🆕 BOTONES: una pulsación (botón rápido o fila de lista) llega como interactiveResponseMessage, no como
+  // texto. Se convierte en el comando que representa, así corre por el mismo flujo de siempre.
+  const idBoton = leerBoton(msg.message);
+  if (idBoton) {
+    if (!esBotonMio(msg.message, sock)) return; // botón de otro bot del mismo grupo
+    body = idBoton;
+  }
+
   if (!body) return;
+
+  // "cultura" sin punto funciona igual que ".cultura" (solo el mensaje exacto, para no activarse en una conversación)
+  if (/^cultura(\s+(reto|progreso|menu|hora(\s+\d{1,2})?))?$/i.test(body.trim())) body = botConfig.prefix + body.trim().toLowerCase();
+  const textoSimple = body.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const comandoLibreQuiz = textoSimple === 'series' || textoSimple === 'personalidad';
+  if (textoSimple === 'sinonimos') body = `${botConfig.prefix}palabras sin`;
+  if (textoSimple === 'antonimos') body = `${botConfig.prefix}palabras ant`;
+  if (textoSimple === 'series') body = `${botConfig.prefix}series`;
+  if (textoSimple === 'personalidad') body = `${botConfig.prefix}personalidad`;
+
+  const textoConPrefijo = body.trim();
+  const prefijoManual = prefijosAceptados.find(p => textoConPrefijo.startsWith(p));
+  if (!idBoton && prefijoManual && !comandoLibreQuiz) {
+    const [comando, subcomando] = textoConPrefijo.slice(prefijoManual.length).trim().split(/ +/);
+    const nombre = String(comando || '').toLowerCase();
+    if (['series', 'personalidad'].includes(nombre) && String(subcomando || '').toLowerCase() !== 'resp') return;
+  }
 
   const prefijoUsado = prefijosAceptados.find(p => body.startsWith(p));
   
@@ -143,6 +185,7 @@ export async function handler(sock, m) {
   const senderRaw = msg.key.participantAlt || msg.key.participant || msg.key.remoteJidAlt || msg.key.remoteJid;
   const sender = normalizarJid(senderRaw);
 
+<<<<<<< HEAD
   // ⚡ REACIÓN NO BLOQUEANTE (arreglo de lentitud en grupos grandes)
   // Antes se hacía AWAIT de la reacción 📩 ANTES de ejecutar el comando.
   // En WhatsApp Business, enviar un mensaje a un grupo grande puede tardar
@@ -151,11 +194,23 @@ export async function handler(sock, m) {
   // empezar a trabajar. Ahora la reacción se dispara en segundo plano y el
   // comando se ejecuta de inmediato.
   sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {})
+=======
+  // Al responder una pregunta de cultura solo va la reacción ✅/❌
+  if (!(['cultura', 'palabras', 'series', 'personalidad'].includes(cmdName) && String(args[0] || '').toLowerCase() === 'resp')) {
+    sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {});
+  }
+>>>>>>> 7d2534c1e4dd829fd4b4382fabd13e2867a5e1bb
 
+  const t0 = Date.now();
   try {
-    await plugin.exec({ sock, msg, from, args, sender, body });
+    await plugin.exec({ sock, msg, from, args, sender, body, pushName: msg.pushName || '' });
   } catch (err) {
     console.error(`Error ejecutando "${cmdName}":`, err);
     await sock.sendMessage(from, { text: '❌ Ocurrió un error al ejecutar el comando.' }, { quoted: msg });
+  } finally {
+    // ⏱️ Log de rendimiento: avisa si un comando tarda demasiado en responder
+    const ms = Date.now() - t0;
+    const esperaCola = t0 - tMsg;
+    if (ms > 1500) console.log(`⏱️ "${cmdName}" tardó ${ms} ms en ejecutarse (otros ${esperaCola} ms desde que llegó el mensaje)`);
   }
 }

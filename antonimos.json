@@ -1,0 +1,6002 @@
+[
+ {
+  "n": 1,
+  "pregunta": "ANTÓNIMO de abundante",
+  "opciones": {
+   "A": "lógico",
+   "B": "insociable",
+   "C": "escaso",
+   "D": "atenuar"
+  },
+  "clave": "C",
+  "respuesta": "escaso"
+ },
+ {
+  "n": 2,
+  "pregunta": "ANTÓNIMO de escaso",
+  "opciones": {
+   "A": "elogiar",
+   "B": "abundante",
+   "C": "coherente",
+   "D": "modesto"
+  },
+  "clave": "B",
+  "respuesta": "abundante"
+ },
+ {
+  "n": 3,
+  "pregunta": "ANTÓNIMO de accesible",
+  "opciones": {
+   "A": "dadivoso",
+   "B": "meditar",
+   "C": "inaccesible",
+   "D": "plácido"
+  },
+  "clave": "C",
+  "respuesta": "inaccesible"
+ },
+ {
+  "n": 4,
+  "pregunta": "ANTÓNIMO de inaccesible",
+  "opciones": {
+   "A": "frugal",
+   "B": "congruente",
+   "C": "detallado",
+   "D": "accesible"
+  },
+  "clave": "D",
+  "respuesta": "accesible"
+ },
+ {
+  "n": 5,
+  "pregunta": "ANTÓNIMO de acertado",
+  "opciones": {
+   "A": "obstinado",
+   "B": "dadivoso",
+   "C": "erróneo",
+   "D": "meditar"
+  },
+  "clave": "C",
+  "respuesta": "erróneo"
+ },
+ {
+  "n": 6,
+  "pregunta": "ANTÓNIMO de erróneo",
+  "opciones": {
+   "A": "acertado",
+   "B": "impetuoso",
+   "C": "desear",
+   "D": "próximo"
+  },
+  "clave": "A",
+  "respuesta": "acertado"
+ },
+ {
+  "n": 7,
+  "pregunta": "ANTÓNIMO de activo",
+  "opciones": {
+   "A": "continuidad",
+   "B": "inactivo",
+   "C": "alteración",
+   "D": "copioso"
+  },
+  "clave": "B",
+  "respuesta": "inactivo"
+ },
+ {
+  "n": 8,
+  "pregunta": "ANTÓNIMO de inactivo",
+  "opciones": {
+   "A": "secreto",
+   "B": "urgente",
+   "C": "activo",
+   "D": "lógico"
+  },
+  "clave": "C",
+  "respuesta": "activo"
+ },
+ {
+  "n": 9,
+  "pregunta": "ANTÓNIMO de afable",
+  "opciones": {
+   "A": "respeto",
+   "B": "franco",
+   "C": "huraño",
+   "D": "meditar"
+  },
+  "clave": "C",
+  "respuesta": "huraño"
+ },
+ {
+  "n": 10,
+  "pregunta": "ANTÓNIMO de huraño",
+  "opciones": {
+   "A": "afable",
+   "B": "detallista",
+   "C": "insigne",
+   "D": "lucha"
+  },
+  "clave": "A",
+  "respuesta": "afable"
+ },
+ {
+  "n": 11,
+  "pregunta": "ANTÓNIMO de afirmar",
+  "opciones": {
+   "A": "constancia",
+   "B": "soslayar",
+   "C": "negar",
+   "D": "desconfianza"
+  },
+  "clave": "C",
+  "respuesta": "negar"
+ },
+ {
+  "n": 12,
+  "pregunta": "ANTÓNIMO de negar",
+  "opciones": {
+   "A": "hábil",
+   "B": "sostener",
+   "C": "equitativo",
+   "D": "afirmar"
+  },
+  "clave": "D",
+  "respuesta": "afirmar"
+ },
+ {
+  "n": 13,
+  "pregunta": "ANTÓNIMO de agitado",
+  "opciones": {
+   "A": "suavizar",
+   "B": "circunspecto",
+   "C": "sereno",
+   "D": "oportuno"
+  },
+  "clave": "C",
+  "respuesta": "sereno"
+ },
+ {
+  "n": 14,
+  "pregunta": "ANTÓNIMO de sereno",
+  "opciones": {
+   "A": "terminante",
+   "B": "resuelto",
+   "C": "agitado",
+   "D": "inaplazable"
+  },
+  "clave": "C",
+  "respuesta": "agitado"
+ },
+ {
+  "n": 15,
+  "pregunta": "ANTÓNIMO de alegría",
+  "opciones": {
+   "A": "tristeza",
+   "B": "aminorar",
+   "C": "generoso",
+   "D": "anómalo"
+  },
+  "clave": "A",
+  "respuesta": "tristeza"
+ },
+ {
+  "n": 16,
+  "pregunta": "ANTÓNIMO de tristeza",
+  "opciones": {
+   "A": "perseverancia",
+   "B": "alegría",
+   "C": "acertado",
+   "D": "miramiento"
+  },
+  "clave": "B",
+  "respuesta": "alegría"
+ },
+ {
+  "n": 17,
+  "pregunta": "ANTÓNIMO de altruista",
+  "opciones": {
+   "A": "duradero",
+   "B": "franco",
+   "C": "eterno",
+   "D": "egoísta"
+  },
+  "clave": "D",
+  "respuesta": "egoísta"
+ },
+ {
+  "n": 18,
+  "pregunta": "ANTÓNIMO de egoísta",
+  "opciones": {
+   "A": "difícil",
+   "B": "altruista",
+   "C": "sacudida",
+   "D": "perspicaz"
+  },
+  "clave": "B",
+  "respuesta": "altruista"
+ },
+ {
+  "n": 19,
+  "pregunta": "ANTÓNIMO de amplio",
+  "opciones": {
+   "A": "corroborar",
+   "B": "aspiración",
+   "C": "anacrónico",
+   "D": "estrecho"
+  },
+  "clave": "D",
+  "respuesta": "estrecho"
+ },
+ {
+  "n": 20,
+  "pregunta": "ANTÓNIMO de estrecho",
+  "opciones": {
+   "A": "lacónico",
+   "B": "reacio",
+   "C": "incitar",
+   "D": "amplio"
+  },
+  "clave": "D",
+  "respuesta": "amplio"
+ },
+ {
+  "n": 21,
+  "pregunta": "ANTÓNIMO de análogo",
+  "opciones": {
+   "A": "diferente",
+   "B": "incesante",
+   "C": "encomiar",
+   "D": "enfrentamiento"
+  },
+  "clave": "A",
+  "respuesta": "diferente"
+ },
+ {
+  "n": 22,
+  "pregunta": "ANTÓNIMO de diferente",
+  "opciones": {
+   "A": "deferencia",
+   "B": "soslayar",
+   "C": "análogo",
+   "D": "dilatado"
+  },
+  "clave": "C",
+  "respuesta": "análogo"
+ },
+ {
+  "n": 23,
+  "pregunta": "ANTÓNIMO de anterior",
+  "opciones": {
+   "A": "intimidación",
+   "B": "posterior",
+   "C": "lúcido",
+   "D": "capaz"
+  },
+  "clave": "B",
+  "respuesta": "posterior"
+ },
+ {
+  "n": 24,
+  "pregunta": "ANTÓNIMO de posterior",
+  "opciones": {
+   "A": "elogio",
+   "B": "notable",
+   "C": "anterior",
+   "D": "transgredir"
+  },
+  "clave": "C",
+  "respuesta": "anterior"
+ },
+ {
+  "n": 25,
+  "pregunta": "ANTÓNIMO de apacible",
+  "opciones": {
+   "A": "cordial",
+   "B": "turbulento",
+   "C": "presunción",
+   "D": "aciago"
+  },
+  "clave": "B",
+  "respuesta": "turbulento"
+ },
+ {
+  "n": 26,
+  "pregunta": "ANTÓNIMO de turbulento",
+  "opciones": {
+   "A": "apacible",
+   "B": "colosal",
+   "C": "desear",
+   "D": "transgredir"
+  },
+  "clave": "A",
+  "respuesta": "apacible"
+ },
+ {
+  "n": 27,
+  "pregunta": "ANTÓNIMO de apogeo",
+  "opciones": {
+   "A": "anacrónico",
+   "B": "decadencia",
+   "C": "atípico",
+   "D": "prevención"
+  },
+  "clave": "B",
+  "respuesta": "decadencia"
+ },
+ {
+  "n": 28,
+  "pregunta": "ANTÓNIMO de decadencia",
+  "opciones": {
+   "A": "amplio",
+   "B": "apogeo",
+   "C": "disputa",
+   "D": "especulación"
+  },
+  "clave": "B",
+  "respuesta": "apogeo"
+ },
+ {
+  "n": 29,
+  "pregunta": "ANTÓNIMO de aprobación",
+  "opciones": {
+   "A": "gravoso",
+   "B": "reprobación",
+   "C": "arrojado",
+   "D": "cautela"
+  },
+  "clave": "B",
+  "respuesta": "reprobación"
+ },
+ {
+  "n": 30,
+  "pregunta": "ANTÓNIMO de reprobación",
+  "opciones": {
+   "A": "reacio",
+   "B": "aprobación",
+   "C": "compensar",
+   "D": "constante"
+  },
+  "clave": "B",
+  "respuesta": "aprobación"
+ },
+ {
+  "n": 31,
+  "pregunta": "ANTÓNIMO de arduo",
+  "opciones": {
+   "A": "ansia",
+   "B": "persistente",
+   "C": "esquivo",
+   "D": "sencillo"
+  },
+  "clave": "D",
+  "respuesta": "sencillo"
+ },
+ {
+  "n": 32,
+  "pregunta": "ANTÓNIMO de sencillo",
+  "opciones": {
+   "A": "cercano",
+   "B": "arduo",
+   "C": "encomiar",
+   "D": "escrutar"
+  },
+  "clave": "B",
+  "respuesta": "arduo"
+ },
+ {
+  "n": 33,
+  "pregunta": "ANTÓNIMO de arrogante",
+  "opciones": {
+   "A": "intimidación",
+   "B": "auténtico",
+   "C": "descomunal",
+   "D": "humilde"
+  },
+  "clave": "D",
+  "respuesta": "humilde"
+ },
+ {
+  "n": 34,
+  "pregunta": "ANTÓNIMO de humilde",
+  "opciones": {
+   "A": "comedido",
+   "B": "loor",
+   "C": "arrogante",
+   "D": "taimado"
+  },
+  "clave": "C",
+  "respuesta": "arrogante"
+ },
+ {
+  "n": 35,
+  "pregunta": "ANTÓNIMO de ascender",
+  "opciones": {
+   "A": "templado",
+   "B": "descender",
+   "C": "porfiado",
+   "D": "perseverante"
+  },
+  "clave": "B",
+  "respuesta": "descender"
+ },
+ {
+  "n": 36,
+  "pregunta": "ANTÓNIMO de descender",
+  "opciones": {
+   "A": "sincero",
+   "B": "obsoleto",
+   "C": "ascender",
+   "D": "perspicaz"
+  },
+  "clave": "C",
+  "respuesta": "ascender"
+ },
+ {
+  "n": 37,
+  "pregunta": "ANTÓNIMO de asentir",
+  "opciones": {
+   "A": "veraz",
+   "B": "disentir",
+   "C": "noble",
+   "D": "argumentar"
+  },
+  "clave": "B",
+  "respuesta": "disentir"
+ },
+ {
+  "n": 38,
+  "pregunta": "ANTÓNIMO de disentir",
+  "opciones": {
+   "A": "dilatado",
+   "B": "perseverante",
+   "C": "argumentar",
+   "D": "asentir"
+  },
+  "clave": "D",
+  "respuesta": "asentir"
+ },
+ {
+  "n": 39,
+  "pregunta": "ANTÓNIMO de asiduidad",
+  "opciones": {
+   "A": "deseo",
+   "B": "constante",
+   "C": "sondear",
+   "D": "inconstancia"
+  },
+  "clave": "D",
+  "respuesta": "inconstancia"
+ },
+ {
+  "n": 40,
+  "pregunta": "ANTÓNIMO de inconstancia",
+  "opciones": {
+   "A": "dadivoso",
+   "B": "cumplir",
+   "C": "insigne",
+   "D": "asiduidad"
+  },
+  "clave": "D",
+  "respuesta": "asiduidad"
+ },
+ {
+  "n": 41,
+  "pregunta": "ANTÓNIMO de audaz",
+  "opciones": {
+   "A": "oculto",
+   "B": "temeroso",
+   "C": "alentar",
+   "D": "astuto"
+  },
+  "clave": "B",
+  "respuesta": "temeroso"
+ },
+ {
+  "n": 42,
+  "pregunta": "ANTÓNIMO de temeroso",
+  "opciones": {
+   "A": "audaz",
+   "B": "perseverante",
+   "C": "ambigüedad",
+   "D": "funesto"
+  },
+  "clave": "A",
+  "respuesta": "audaz"
+ },
+ {
+  "n": 43,
+  "pregunta": "ANTÓNIMO de aumentar",
+  "opciones": {
+   "A": "limitado",
+   "B": "franco",
+   "C": "disminuir",
+   "D": "abundante"
+  },
+  "clave": "C",
+  "respuesta": "disminuir"
+ },
+ {
+  "n": 44,
+  "pregunta": "ANTÓNIMO de disminuir",
+  "opciones": {
+   "A": "alentar",
+   "B": "aumentar",
+   "C": "mover",
+   "D": "suposición"
+  },
+  "clave": "B",
+  "respuesta": "aumentar"
+ },
+ {
+  "n": 45,
+  "pregunta": "ANTÓNIMO de auténtico",
+  "opciones": {
+   "A": "declarar",
+   "B": "coherente",
+   "C": "despejado",
+   "D": "falso"
+  },
+  "clave": "D",
+  "respuesta": "falso"
+ },
+ {
+  "n": 46,
+  "pregunta": "ANTÓNIMO de falso",
+  "opciones": {
+   "A": "acertado",
+   "B": "auténtico",
+   "C": "enfrentamiento",
+   "D": "frugal"
+  },
+  "clave": "B",
+  "respuesta": "auténtico"
+ },
+ {
+  "n": 47,
+  "pregunta": "ANTÓNIMO de beneficioso",
+  "opciones": {
+   "A": "perjudicial",
+   "B": "eludir",
+   "C": "audaz",
+   "D": "costoso"
+  },
+  "clave": "A",
+  "respuesta": "perjudicial"
+ },
+ {
+  "n": 48,
+  "pregunta": "ANTÓNIMO de perjudicial",
+  "opciones": {
+   "A": "anhelar",
+   "B": "enorme",
+   "C": "desdén",
+   "D": "beneficioso"
+  },
+  "clave": "D",
+  "respuesta": "beneficioso"
+ },
+ {
+  "n": 49,
+  "pregunta": "ANTÓNIMO de benevolente",
+  "opciones": {
+   "A": "compensar",
+   "B": "malévolo",
+   "C": "cortesía",
+   "D": "perpetuo"
+  },
+  "clave": "B",
+  "respuesta": "malévolo"
+ },
+ {
+  "n": 50,
+  "pregunta": "ANTÓNIMO de malévolo",
+  "opciones": {
+   "A": "suposición",
+   "B": "benevolente",
+   "C": "limitado",
+   "D": "fértil"
+  },
+  "clave": "B",
+  "respuesta": "benevolente"
+ },
+ {
+  "n": 51,
+  "pregunta": "ANTÓNIMO de brillante",
+  "opciones": {
+   "A": "opaco",
+   "B": "asiduidad",
+   "C": "hipótesis",
+   "D": "dadivoso"
+  },
+  "clave": "A",
+  "respuesta": "opaco"
+ },
+ {
+  "n": 52,
+  "pregunta": "ANTÓNIMO de opaco",
+  "opciones": {
+   "A": "brillante",
+   "B": "incitar",
+   "C": "impetuoso",
+   "D": "testarudo"
+  },
+  "clave": "A",
+  "respuesta": "brillante"
+ },
+ {
+  "n": 53,
+  "pregunta": "ANTÓNIMO de calma",
+  "opciones": {
+   "A": "infringir",
+   "B": "alabanza",
+   "C": "agitación",
+   "D": "fidedigno"
+  },
+  "clave": "C",
+  "respuesta": "agitación"
+ },
+ {
+  "n": 54,
+  "pregunta": "ANTÓNIMO de agitación",
+  "opciones": {
+   "A": "perseverancia",
+   "B": "calma",
+   "C": "apremiante",
+   "D": "caduco"
+  },
+  "clave": "B",
+  "respuesta": "calma"
+ },
+ {
+  "n": 55,
+  "pregunta": "ANTÓNIMO de capaz",
+  "opciones": {
+   "A": "respetar",
+   "B": "encomiar",
+   "C": "inepto",
+   "D": "cautela"
+  },
+  "clave": "C",
+  "respuesta": "inepto"
+ },
+ {
+  "n": 56,
+  "pregunta": "ANTÓNIMO de inepto",
+  "opciones": {
+   "A": "capaz",
+   "B": "secreto",
+   "C": "esmerado",
+   "D": "regularidad"
+  },
+  "clave": "A",
+  "respuesta": "capaz"
+ },
+ {
+  "n": 57,
+  "pregunta": "ANTÓNIMO de cercano",
+  "opciones": {
+   "A": "alabar",
+   "B": "ansiar",
+   "C": "lejano",
+   "D": "coherente"
+  },
+  "clave": "C",
+  "respuesta": "lejano"
+ },
+ {
+  "n": 58,
+  "pregunta": "ANTÓNIMO de lejano",
+  "opciones": {
+   "A": "evitar",
+   "B": "precavido",
+   "C": "sagaz",
+   "D": "cercano"
+  },
+  "clave": "D",
+  "respuesta": "cercano"
+ },
+ {
+  "n": 59,
+  "pregunta": "ANTÓNIMO de claridad",
+  "opciones": {
+   "A": "oscuridad",
+   "B": "exiguo",
+   "C": "perpetuo",
+   "D": "noble"
+  },
+  "clave": "A",
+  "respuesta": "oscuridad"
+ },
+ {
+  "n": 60,
+  "pregunta": "ANTÓNIMO de oscuridad",
+  "opciones": {
+   "A": "anhelo",
+   "B": "frugal",
+   "C": "claro",
+   "D": "claridad"
+  },
+  "clave": "D",
+  "respuesta": "claridad"
+ },
+ {
+  "n": 61,
+  "pregunta": "ANTÓNIMO de coherente",
+  "opciones": {
+   "A": "incoherente",
+   "B": "honrado",
+   "C": "excluir",
+   "D": "recto"
+  },
+  "clave": "A",
+  "respuesta": "incoherente"
+ },
+ {
+  "n": 62,
+  "pregunta": "ANTÓNIMO de incoherente",
+  "opciones": {
+   "A": "presión",
+   "B": "coherente",
+   "C": "numeroso",
+   "D": "íntegro"
+  },
+  "clave": "B",
+  "respuesta": "coherente"
+ },
+ {
+  "n": 63,
+  "pregunta": "ANTÓNIMO de complejo",
+  "opciones": {
+   "A": "confiable",
+   "B": "neutral",
+   "C": "simple",
+   "D": "desaire"
+  },
+  "clave": "C",
+  "respuesta": "simple"
+ },
+ {
+  "n": 64,
+  "pregunta": "ANTÓNIMO de simple",
+  "opciones": {
+   "A": "complejo",
+   "B": "caro",
+   "C": "sondear",
+   "D": "disuadir"
+  },
+  "clave": "A",
+  "respuesta": "complejo"
+ },
+ {
+  "n": 65,
+  "pregunta": "ANTÓNIMO de concordia",
+  "opciones": {
+   "A": "discordia",
+   "B": "menosprecio",
+   "C": "sempiterno",
+   "D": "presión"
+  },
+  "clave": "A",
+  "respuesta": "discordia"
+ },
+ {
+  "n": 66,
+  "pregunta": "ANTÓNIMO de discordia",
+  "opciones": {
+   "A": "extenso",
+   "B": "concordia",
+   "C": "benevolente",
+   "D": "hipótesis"
+  },
+  "clave": "B",
+  "respuesta": "concordia"
+ },
+ {
+  "n": 67,
+  "pregunta": "ANTÓNIMO de confiable",
+  "opciones": {
+   "A": "poco fiable",
+   "B": "asegurar",
+   "C": "sagaz",
+   "D": "deseo"
+  },
+  "clave": "A",
+  "respuesta": "poco fiable"
+ },
+ {
+  "n": 68,
+  "pregunta": "ANTÓNIMO de poco fiable",
+  "opciones": {
+   "A": "incesante",
+   "B": "inteligente",
+   "C": "alabar",
+   "D": "confiable"
+  },
+  "clave": "D",
+  "respuesta": "confiable"
+ },
+ {
+  "n": 69,
+  "pregunta": "ANTÓNIMO de consciente",
+  "opciones": {
+   "A": "sospecha",
+   "B": "terco",
+   "C": "detallado",
+   "D": "inconsciente"
+  },
+  "clave": "D",
+  "respuesta": "inconsciente"
+ },
+ {
+  "n": 70,
+  "pregunta": "ANTÓNIMO de inconsciente",
+  "opciones": {
+   "A": "asegurar",
+   "B": "aminorar",
+   "C": "ilustre",
+   "D": "consciente"
+  },
+  "clave": "D",
+  "respuesta": "consciente"
+ },
+ {
+  "n": 71,
+  "pregunta": "ANTÓNIMO de conservar",
+  "opciones": {
+   "A": "encomio",
+   "B": "destruir",
+   "C": "insociable",
+   "D": "cavilar"
+  },
+  "clave": "B",
+  "respuesta": "destruir"
+ },
+ {
+  "n": 72,
+  "pregunta": "ANTÓNIMO de destruir",
+  "opciones": {
+   "A": "benévolo",
+   "B": "conservar",
+   "C": "oculto",
+   "D": "generoso"
+  },
+  "clave": "B",
+  "respuesta": "conservar"
+ },
+ {
+  "n": 73,
+  "pregunta": "ANTÓNIMO de constructivo",
+  "opciones": {
+   "A": "fecundo",
+   "B": "destructivo",
+   "C": "mitigar",
+   "D": "deferencia"
+  },
+  "clave": "B",
+  "respuesta": "destructivo"
+ },
+ {
+  "n": 74,
+  "pregunta": "ANTÓNIMO de destructivo",
+  "opciones": {
+   "A": "arisco",
+   "B": "extraño",
+   "C": "costoso",
+   "D": "constructivo"
+  },
+  "clave": "D",
+  "respuesta": "constructivo"
+ },
+ {
+  "n": 75,
+  "pregunta": "ANTÓNIMO de contiguo",
+  "opciones": {
+   "A": "distante",
+   "B": "apremiante",
+   "C": "cumplir",
+   "D": "refrendar"
+  },
+  "clave": "A",
+  "respuesta": "distante"
+ },
+ {
+  "n": 76,
+  "pregunta": "ANTÓNIMO de distante",
+  "opciones": {
+   "A": "apetecer",
+   "B": "reacio",
+   "C": "audaz",
+   "D": "contiguo"
+  },
+  "clave": "D",
+  "respuesta": "contiguo"
+ },
+ {
+  "n": 77,
+  "pregunta": "ANTÓNIMO de continuo",
+  "opciones": {
+   "A": "acertado",
+   "B": "intermitente",
+   "C": "convencer",
+   "D": "breve"
+  },
+  "clave": "B",
+  "respuesta": "intermitente"
+ },
+ {
+  "n": 78,
+  "pregunta": "ANTÓNIMO de intermitente",
+  "opciones": {
+   "A": "especulación",
+   "B": "continuo",
+   "C": "investigar",
+   "D": "atenuar"
+  },
+  "clave": "B",
+  "respuesta": "continuo"
+ },
+ {
+  "n": 79,
+  "pregunta": "ANTÓNIMO de cordial",
+  "opciones": {
+   "A": "perturbación",
+   "B": "hostil",
+   "C": "atenuar",
+   "D": "quebrantar"
+  },
+  "clave": "B",
+  "respuesta": "hostil"
+ },
+ {
+  "n": 80,
+  "pregunta": "ANTÓNIMO de hostil",
+  "opciones": {
+   "A": "detallado",
+   "B": "cordial",
+   "C": "inmediato",
+   "D": "escrutar"
+  },
+  "clave": "B",
+  "respuesta": "cordial"
+ },
+ {
+  "n": 81,
+  "pregunta": "ANTÓNIMO de credulidad",
+  "opciones": {
+   "A": "abundante",
+   "B": "incredulidad",
+   "C": "diligente",
+   "D": "generoso"
+  },
+  "clave": "B",
+  "respuesta": "incredulidad"
+ },
+ {
+  "n": 82,
+  "pregunta": "ANTÓNIMO de incredulidad",
+  "opciones": {
+   "A": "encomio",
+   "B": "sostener",
+   "C": "credulidad",
+   "D": "escaso"
+  },
+  "clave": "C",
+  "respuesta": "credulidad"
+ },
+ {
+  "n": 83,
+  "pregunta": "ANTÓNIMO de cruel",
+  "opciones": {
+   "A": "cuantioso",
+   "B": "gentil",
+   "C": "competente",
+   "D": "compasivo"
+  },
+  "clave": "D",
+  "respuesta": "compasivo"
+ },
+ {
+  "n": 84,
+  "pregunta": "ANTÓNIMO de compasivo",
+  "opciones": {
+   "A": "cruel",
+   "B": "impetuoso",
+   "C": "extenso",
+   "D": "prescindir"
+  },
+  "clave": "A",
+  "respuesta": "cruel"
+ },
+ {
+  "n": 85,
+  "pregunta": "ANTÓNIMO de débil",
+  "opciones": {
+   "A": "gigantesco",
+   "B": "inmediato",
+   "C": "apto",
+   "D": "robusto"
+  },
+  "clave": "D",
+  "respuesta": "robusto"
+ },
+ {
+  "n": 86,
+  "pregunta": "ANTÓNIMO de robusto",
+  "opciones": {
+   "A": "débil",
+   "B": "cumplir",
+   "C": "fructífero",
+   "D": "vetusto"
+  },
+  "clave": "A",
+  "respuesta": "débil"
+ },
+ {
+  "n": 87,
+  "pregunta": "ANTÓNIMO de decadente",
+  "opciones": {
+   "A": "sagaz",
+   "B": "tenaz",
+   "C": "fidedigno",
+   "D": "floreciente"
+  },
+  "clave": "D",
+  "respuesta": "floreciente"
+ },
+ {
+  "n": 88,
+  "pregunta": "ANTÓNIMO de floreciente",
+  "opciones": {
+   "A": "apacible",
+   "B": "decadente",
+   "C": "apto",
+   "D": "refrendar"
+  },
+  "clave": "B",
+  "respuesta": "decadente"
+ },
+ {
+  "n": 89,
+  "pregunta": "ANTÓNIMO de decente",
+  "opciones": {
+   "A": "apacible",
+   "B": "indecente",
+   "C": "magnánimo",
+   "D": "insuficiente"
+  },
+  "clave": "B",
+  "respuesta": "indecente"
+ },
+ {
+  "n": 90,
+  "pregunta": "ANTÓNIMO de indecente",
+  "opciones": {
+   "A": "compasivo",
+   "B": "perspicaz",
+   "C": "decente",
+   "D": "deferencia"
+  },
+  "clave": "C",
+  "respuesta": "decente"
+ },
+ {
+  "n": 91,
+  "pregunta": "ANTÓNIMO de defender",
+  "opciones": {
+   "A": "atacar",
+   "B": "exaltación",
+   "C": "perseverancia",
+   "D": "regularidad"
+  },
+  "clave": "A",
+  "respuesta": "atacar"
+ },
+ {
+  "n": 92,
+  "pregunta": "ANTÓNIMO de atacar",
+  "opciones": {
+   "A": "respeto",
+   "B": "defender",
+   "C": "elocuente",
+   "D": "espacioso"
+  },
+  "clave": "B",
+  "respuesta": "defender"
+ },
+ {
+  "n": 93,
+  "pregunta": "ANTÓNIMO de deliberado",
+  "opciones": {
+   "A": "sospecha",
+   "B": "astuto",
+   "C": "involuntario",
+   "D": "inducir"
+  },
+  "clave": "C",
+  "respuesta": "involuntario"
+ },
+ {
+  "n": 94,
+  "pregunta": "ANTÓNIMO de involuntario",
+  "opciones": {
+   "A": "cumplir",
+   "B": "breve",
+   "C": "deliberado",
+   "D": "comedido"
+  },
+  "clave": "C",
+  "respuesta": "deliberado"
+ },
+ {
+  "n": 95,
+  "pregunta": "ANTÓNIMO de democrático",
+  "opciones": {
+   "A": "autoritario",
+   "B": "aplicado",
+   "C": "elogio",
+   "D": "precavido"
+  },
+  "clave": "A",
+  "respuesta": "autoritario"
+ },
+ {
+  "n": 96,
+  "pregunta": "ANTÓNIMO de autoritario",
+  "opciones": {
+   "A": "capaz",
+   "B": "democrático",
+   "C": "vulnerar",
+   "D": "discordar"
+  },
+  "clave": "B",
+  "respuesta": "democrático"
+ },
+ {
+  "n": 97,
+  "pregunta": "ANTÓNIMO de denegar",
+  "opciones": {
+   "A": "lógico",
+   "B": "conceder",
+   "C": "fiable",
+   "D": "clandestino"
+  },
+  "clave": "B",
+  "respuesta": "conceder"
+ },
+ {
+  "n": 98,
+  "pregunta": "ANTÓNIMO de conceder",
+  "opciones": {
+   "A": "duradero",
+   "B": "denegar",
+   "C": "meticuloso",
+   "D": "evitar"
+  },
+  "clave": "B",
+  "respuesta": "denegar"
+ },
+ {
+  "n": 99,
+  "pregunta": "ANTÓNIMO de dependiente",
+  "opciones": {
+   "A": "persuasivo",
+   "B": "profuso",
+   "C": "independiente",
+   "D": "infausto"
+  },
+  "clave": "C",
+  "respuesta": "independiente"
+ },
+ {
+  "n": 100,
+  "pregunta": "ANTÓNIMO de independiente",
+  "opciones": {
+   "A": "hosco",
+   "B": "dependiente",
+   "C": "desprecio",
+   "D": "vasto"
+  },
+  "clave": "B",
+  "respuesta": "dependiente"
+ },
+ {
+  "n": 101,
+  "pregunta": "ANTÓNIMO de desacierto",
+  "opciones": {
+   "A": "ofensa",
+   "B": "suavizar",
+   "C": "arrojado",
+   "D": "acierto"
+  },
+  "clave": "D",
+  "respuesta": "acierto"
+ },
+ {
+  "n": 102,
+  "pregunta": "ANTÓNIMO de acierto",
+  "opciones": {
+   "A": "infausto",
+   "B": "desaire",
+   "C": "desacierto",
+   "D": "copioso"
+  },
+  "clave": "C",
+  "respuesta": "desacierto"
+ },
+ {
+  "n": 103,
+  "pregunta": "ANTÓNIMO de desalentar",
+  "opciones": {
+   "A": "alentar",
+   "B": "hipótesis",
+   "C": "precavido",
+   "D": "equivocidad"
+  },
+  "clave": "A",
+  "respuesta": "alentar"
+ },
+ {
+  "n": 104,
+  "pregunta": "ANTÓNIMO de alentar",
+  "opciones": {
+   "A": "anhelar",
+   "B": "auténtico",
+   "C": "vasto",
+   "D": "desalentar"
+  },
+  "clave": "D",
+  "respuesta": "desalentar"
+ },
+ {
+  "n": 105,
+  "pregunta": "ANTÓNIMO de desamparado",
+  "opciones": {
+   "A": "indulgente",
+   "B": "taimado",
+   "C": "circunspecto",
+   "D": "protegido"
+  },
+  "clave": "D",
+  "respuesta": "protegido"
+ },
+ {
+  "n": 106,
+  "pregunta": "ANTÓNIMO de protegido",
+  "opciones": {
+   "A": "arisco",
+   "B": "cuantioso",
+   "C": "desamparado",
+   "D": "furtivo"
+  },
+  "clave": "C",
+  "respuesta": "desamparado"
+ },
+ {
+  "n": 107,
+  "pregunta": "ANTÓNIMO de desaparecer",
+  "opciones": {
+   "A": "escrupuloso",
+   "B": "humilde",
+   "C": "aparecer",
+   "D": "transgredir"
+  },
+  "clave": "C",
+  "respuesta": "aparecer"
+ },
+ {
+  "n": 108,
+  "pregunta": "ANTÓNIMO de aparecer",
+  "opciones": {
+   "A": "desaparecer",
+   "B": "impetuoso",
+   "C": "capaz",
+   "D": "cercano"
+  },
+  "clave": "A",
+  "respuesta": "desaparecer"
+ },
+ {
+  "n": 109,
+  "pregunta": "ANTÓNIMO de desarmar",
+  "opciones": {
+   "A": "concluyente",
+   "B": "recto",
+   "C": "próximo",
+   "D": "armar"
+  },
+  "clave": "D",
+  "respuesta": "armar"
+ },
+ {
+  "n": 110,
+  "pregunta": "ANTÓNIMO de armar",
+  "opciones": {
+   "A": "gigantesco",
+   "B": "fértil",
+   "C": "desarmar",
+   "D": "capaz"
+  },
+  "clave": "C",
+  "respuesta": "desarmar"
+ },
+ {
+  "n": 111,
+  "pregunta": "ANTÓNIMO de desavenencia",
+  "opciones": {
+   "A": "difícil",
+   "B": "acuerdo",
+   "C": "perturbación",
+   "D": "reacio"
+  },
+  "clave": "B",
+  "respuesta": "acuerdo"
+ },
+ {
+  "n": 112,
+  "pregunta": "ANTÓNIMO de acuerdo",
+  "opciones": {
+   "A": "desavenencia",
+   "B": "anómalo",
+   "C": "persuasivo",
+   "D": "complicado"
+  },
+  "clave": "A",
+  "respuesta": "desavenencia"
+ },
+ {
+  "n": 113,
+  "pregunta": "ANTÓNIMO de descortés",
+  "opciones": {
+   "A": "cortés",
+   "B": "deferencia",
+   "C": "encomiar",
+   "D": "ansia"
+  },
+  "clave": "A",
+  "respuesta": "cortés"
+ },
+ {
+  "n": 114,
+  "pregunta": "ANTÓNIMO de cortés",
+  "opciones": {
+   "A": "descortés",
+   "B": "razonar",
+   "C": "comedido",
+   "D": "aspiración"
+  },
+  "clave": "A",
+  "respuesta": "descortés"
+ },
+ {
+  "n": 115,
+  "pregunta": "ANTÓNIMO de desdicha",
+  "opciones": {
+   "A": "cuidadoso",
+   "B": "elogio",
+   "C": "gigantesco",
+   "D": "ventura"
+  },
+  "clave": "D",
+  "respuesta": "ventura"
+ },
+ {
+  "n": 116,
+  "pregunta": "ANTÓNIMO de ventura",
+  "opciones": {
+   "A": "deferencia",
+   "B": "desdicha",
+   "C": "discrepar",
+   "D": "eterno"
+  },
+  "clave": "B",
+  "respuesta": "desdicha"
+ },
+ {
+  "n": 117,
+  "pregunta": "ANTÓNIMO de deshonesto",
+  "opciones": {
+   "A": "confiable",
+   "B": "incitar",
+   "C": "honesto",
+   "D": "taimado"
+  },
+  "clave": "C",
+  "respuesta": "honesto"
+ },
+ {
+  "n": 118,
+  "pregunta": "ANTÓNIMO de honesto",
+  "opciones": {
+   "A": "eterno",
+   "B": "apremiante",
+   "C": "argumentar",
+   "D": "deshonesto"
+  },
+  "clave": "D",
+  "respuesta": "deshonesto"
+ },
+ {
+  "n": 119,
+  "pregunta": "ANTÓNIMO de desorden",
+  "opciones": {
+   "A": "arisco",
+   "B": "amable",
+   "C": "orden",
+   "D": "lacónico"
+  },
+  "clave": "C",
+  "respuesta": "orden"
+ },
+ {
+  "n": 120,
+  "pregunta": "ANTÓNIMO de orden",
+  "opciones": {
+   "A": "irregular",
+   "B": "cavilar",
+   "C": "intrépido",
+   "D": "desorden"
+  },
+  "clave": "D",
+  "respuesta": "desorden"
+ },
+ {
+  "n": 121,
+  "pregunta": "ANTÓNIMO de despreciar",
+  "opciones": {
+   "A": "suposición",
+   "B": "obstinado",
+   "C": "franco",
+   "D": "estimar"
+  },
+  "clave": "D",
+  "respuesta": "estimar"
+ },
+ {
+  "n": 122,
+  "pregunta": "ANTÓNIMO de estimar",
+  "opciones": {
+   "A": "despreciar",
+   "B": "ambigüedad",
+   "C": "conmoción",
+   "D": "competente"
+  },
+  "clave": "A",
+  "respuesta": "despreciar"
+ },
+ {
+  "n": 123,
+  "pregunta": "ANTÓNIMO de destreza",
+  "opciones": {
+   "A": "torpeza",
+   "B": "agravio",
+   "C": "asiduidad",
+   "D": "conciso"
+  },
+  "clave": "A",
+  "respuesta": "torpeza"
+ },
+ {
+  "n": 124,
+  "pregunta": "ANTÓNIMO de torpeza",
+  "opciones": {
+   "A": "validar",
+   "B": "desear",
+   "C": "humilde",
+   "D": "destreza"
+  },
+  "clave": "D",
+  "respuesta": "destreza"
+ },
+ {
+  "n": 125,
+  "pregunta": "ANTÓNIMO de deteriorar",
+  "opciones": {
+   "A": "mejorar",
+   "B": "vetusto",
+   "C": "irregular",
+   "D": "determinado"
+  },
+  "clave": "A",
+  "respuesta": "mejorar"
+ },
+ {
+  "n": 126,
+  "pregunta": "ANTÓNIMO de mejorar",
+  "opciones": {
+   "A": "menosprecio",
+   "B": "deteriorar",
+   "C": "templado",
+   "D": "gravoso"
+  },
+  "clave": "B",
+  "respuesta": "deteriorar"
+ },
+ {
+  "n": 127,
+  "pregunta": "ANTÓNIMO de difundir",
+  "opciones": {
+   "A": "restringir",
+   "B": "copioso",
+   "C": "perseverante",
+   "D": "vulnerar"
+  },
+  "clave": "A",
+  "respuesta": "restringir"
+ },
+ {
+  "n": 128,
+  "pregunta": "ANTÓNIMO de restringir",
+  "opciones": {
+   "A": "ratificar",
+   "B": "difundir",
+   "C": "respeto",
+   "D": "loor"
+  },
+  "clave": "B",
+  "respuesta": "difundir"
+ },
+ {
+  "n": 129,
+  "pregunta": "ANTÓNIMO de diligente",
+  "opciones": {
+   "A": "decidido",
+   "B": "numeroso",
+   "C": "quebrantar",
+   "D": "negligente"
+  },
+  "clave": "D",
+  "respuesta": "negligente"
+ },
+ {
+  "n": 130,
+  "pregunta": "ANTÓNIMO de negligente",
+  "opciones": {
+   "A": "deferencia",
+   "B": "afrenta",
+   "C": "diligente",
+   "D": "persuadir"
+  },
+  "clave": "C",
+  "respuesta": "diligente"
+ },
+ {
+  "n": 131,
+  "pregunta": "ANTÓNIMO de disminuir",
+  "opciones": {
+   "A": "sosegado",
+   "B": "resarcir",
+   "C": "persuadir",
+   "D": "incrementar"
+  },
+  "clave": "D",
+  "respuesta": "incrementar"
+ },
+ {
+  "n": 132,
+  "pregunta": "ANTÓNIMO de incrementar",
+  "opciones": {
+   "A": "meditar",
+   "B": "oculto",
+   "C": "perpetuo",
+   "D": "disminuir"
+  },
+  "clave": "D",
+  "respuesta": "disminuir"
+ },
+ {
+  "n": 133,
+  "pregunta": "ANTÓNIMO de disperso",
+  "opciones": {
+   "A": "concentrado",
+   "B": "idóneo",
+   "C": "convencer",
+   "D": "imparcial"
+  },
+  "clave": "A",
+  "respuesta": "concentrado"
+ },
+ {
+  "n": 134,
+  "pregunta": "ANTÓNIMO de concentrado",
+  "opciones": {
+   "A": "disperso",
+   "B": "ardoroso",
+   "C": "prudente",
+   "D": "probo"
+  },
+  "clave": "A",
+  "respuesta": "disperso"
+ },
+ {
+  "n": 135,
+  "pregunta": "ANTÓNIMO de distorsionar",
+  "opciones": {
+   "A": "argumentar",
+   "B": "circunspecto",
+   "C": "cuantioso",
+   "D": "aclarar"
+  },
+  "clave": "D",
+  "respuesta": "aclarar"
+ },
+ {
+  "n": 136,
+  "pregunta": "ANTÓNIMO de aclarar",
+  "opciones": {
+   "A": "distorsionar",
+   "B": "infausto",
+   "C": "sondear",
+   "D": "suposición"
+  },
+  "clave": "A",
+  "respuesta": "distorsionar"
+ },
+ {
+  "n": 137,
+  "pregunta": "ANTÓNIMO de divergente",
+  "opciones": {
+   "A": "excluir",
+   "B": "lúcido",
+   "C": "convergente",
+   "D": "abundante"
+  },
+  "clave": "C",
+  "respuesta": "convergente"
+ },
+ {
+  "n": 138,
+  "pregunta": "ANTÓNIMO de convergente",
+  "opciones": {
+   "A": "breve",
+   "B": "consecuente",
+   "C": "divergente",
+   "D": "ansia"
+  },
+  "clave": "C",
+  "respuesta": "divergente"
+ },
+ {
+  "n": 139,
+  "pregunta": "ANTÓNIMO de dócil",
+  "opciones": {
+   "A": "perspicaz",
+   "B": "extenso",
+   "C": "prevención",
+   "D": "rebelde"
+  },
+  "clave": "D",
+  "respuesta": "rebelde"
+ },
+ {
+  "n": 140,
+  "pregunta": "ANTÓNIMO de rebelde",
+  "opciones": {
+   "A": "imperioso",
+   "B": "evitar",
+   "C": "obedecer",
+   "D": "dócil"
+  },
+  "clave": "D",
+  "respuesta": "dócil"
+ },
+ {
+  "n": 141,
+  "pregunta": "ANTÓNIMO de duradero",
+  "opciones": {
+   "A": "ambigüedad",
+   "B": "perturbación",
+   "C": "templado",
+   "D": "efímero"
+  },
+  "clave": "D",
+  "respuesta": "efímero"
+ },
+ {
+  "n": 142,
+  "pregunta": "ANTÓNIMO de efímero",
+  "opciones": {
+   "A": "cercano",
+   "B": "perturbación",
+   "C": "duradero",
+   "D": "agravio"
+  },
+  "clave": "C",
+  "respuesta": "duradero"
+ },
+ {
+  "n": 143,
+  "pregunta": "ANTÓNIMO de eficaz",
+  "opciones": {
+   "A": "sacudida",
+   "B": "notable",
+   "C": "veraz",
+   "D": "ineficaz"
+  },
+  "clave": "D",
+  "respuesta": "ineficaz"
+ },
+ {
+  "n": 144,
+  "pregunta": "ANTÓNIMO de ineficaz",
+  "opciones": {
+   "A": "ansia",
+   "B": "persistente",
+   "C": "alegar",
+   "D": "eficaz"
+  },
+  "clave": "D",
+  "respuesta": "eficaz"
+ },
+ {
+  "n": 145,
+  "pregunta": "ANTÓNIMO de eficiente",
+  "opciones": {
+   "A": "violar",
+   "B": "ineficiente",
+   "C": "porfiado",
+   "D": "eludir"
+  },
+  "clave": "B",
+  "respuesta": "ineficiente"
+ },
+ {
+  "n": 146,
+  "pregunta": "ANTÓNIMO de ineficiente",
+  "opciones": {
+   "A": "perseverancia",
+   "B": "cavilar",
+   "C": "eficiente",
+   "D": "menosprecio"
+  },
+  "clave": "C",
+  "respuesta": "eficiente"
+ },
+ {
+  "n": 147,
+  "pregunta": "ANTÓNIMO de egregio",
+  "opciones": {
+   "A": "recatado",
+   "B": "recto",
+   "C": "vaguedad",
+   "D": "mediocre"
+  },
+  "clave": "D",
+  "respuesta": "mediocre"
+ },
+ {
+  "n": 148,
+  "pregunta": "ANTÓNIMO de mediocre",
+  "opciones": {
+   "A": "conmoción",
+   "B": "egregio",
+   "C": "reflexionar",
+   "D": "anhelar"
+  },
+  "clave": "B",
+  "respuesta": "egregio"
+ },
+ {
+  "n": 149,
+  "pregunta": "ANTÓNIMO de elevado",
+  "opciones": {
+   "A": "eludir",
+   "B": "lógico",
+   "C": "agravio",
+   "D": "ínfimo"
+  },
+  "clave": "D",
+  "respuesta": "ínfimo"
+ },
+ {
+  "n": 150,
+  "pregunta": "ANTÓNIMO de ínfimo",
+  "opciones": {
+   "A": "descomunal",
+   "B": "elevado",
+   "C": "consideración",
+   "D": "gigantesco"
+  },
+  "clave": "B",
+  "respuesta": "elevado"
+ },
+ {
+  "n": 151,
+  "pregunta": "ANTÓNIMO de elogiar",
+  "opciones": {
+   "A": "censurar",
+   "B": "coherente",
+   "C": "escrutar",
+   "D": "clandestino"
+  },
+  "clave": "A",
+  "respuesta": "censurar"
+ },
+ {
+  "n": 152,
+  "pregunta": "ANTÓNIMO de censurar",
+  "opciones": {
+   "A": "cauto",
+   "B": "imprecisión",
+   "C": "elogiar",
+   "D": "argumentar"
+  },
+  "clave": "C",
+  "respuesta": "elogiar"
+ },
+ {
+  "n": 153,
+  "pregunta": "ANTÓNIMO de emancipar",
+  "opciones": {
+   "A": "afrenta",
+   "B": "someter",
+   "C": "plácido",
+   "D": "apetecer"
+  },
+  "clave": "B",
+  "respuesta": "someter"
+ },
+ {
+  "n": 154,
+  "pregunta": "ANTÓNIMO de someter",
+  "opciones": {
+   "A": "emancipar",
+   "B": "fidedigno",
+   "C": "exaltar",
+   "D": "antiguo"
+  },
+  "clave": "A",
+  "respuesta": "emancipar"
+ },
+ {
+  "n": 155,
+  "pregunta": "ANTÓNIMO de eminente",
+  "opciones": {
+   "A": "investigar",
+   "B": "violar",
+   "C": "incitar",
+   "D": "insignificante"
+  },
+  "clave": "D",
+  "respuesta": "insignificante"
+ },
+ {
+  "n": 156,
+  "pregunta": "ANTÓNIMO de insignificante",
+  "opciones": {
+   "A": "deseo",
+   "B": "eminente",
+   "C": "compasivo",
+   "D": "circunspecto"
+  },
+  "clave": "B",
+  "respuesta": "eminente"
+ },
+ {
+  "n": 157,
+  "pregunta": "ANTÓNIMO de empeorar",
+  "opciones": {
+   "A": "apasionado",
+   "B": "mejorar",
+   "C": "amplio",
+   "D": "validar"
+  },
+  "clave": "B",
+  "respuesta": "mejorar"
+ },
+ {
+  "n": 158,
+  "pregunta": "ANTÓNIMO de mejorar",
+  "opciones": {
+   "A": "asiduidad",
+   "B": "encomiar",
+   "C": "empeorar",
+   "D": "ilustre"
+  },
+  "clave": "C",
+  "respuesta": "empeorar"
+ },
+ {
+  "n": 159,
+  "pregunta": "ANTÓNIMO de enriquecer",
+  "opciones": {
+   "A": "copioso",
+   "B": "fundamentar",
+   "C": "empobrecer",
+   "D": "perturbación"
+  },
+  "clave": "C",
+  "respuesta": "empobrecer"
+ },
+ {
+  "n": 160,
+  "pregunta": "ANTÓNIMO de empobrecer",
+  "opciones": {
+   "A": "taxativo",
+   "B": "afirmar",
+   "C": "incorruptible",
+   "D": "enriquecer"
+  },
+  "clave": "D",
+  "respuesta": "enriquecer"
+ },
+ {
+  "n": 161,
+  "pregunta": "ANTÓNIMO de escéptico",
+  "opciones": {
+   "A": "confiado",
+   "B": "claro",
+   "C": "vaguedad",
+   "D": "inminente"
+  },
+  "clave": "A",
+  "respuesta": "confiado"
+ },
+ {
+  "n": 162,
+  "pregunta": "ANTÓNIMO de confiado",
+  "opciones": {
+   "A": "escéptico",
+   "B": "frugal",
+   "C": "compasivo",
+   "D": "apremiante"
+  },
+  "clave": "A",
+  "respuesta": "escéptico"
+ },
+ {
+  "n": 163,
+  "pregunta": "ANTÓNIMO de esclarecer",
+  "opciones": {
+   "A": "validar",
+   "B": "excepcional",
+   "C": "confundir",
+   "D": "eludir"
+  },
+  "clave": "C",
+  "respuesta": "confundir"
+ },
+ {
+  "n": 164,
+  "pregunta": "ANTÓNIMO de confundir",
+  "opciones": {
+   "A": "esclarecer",
+   "B": "contienda",
+   "C": "agravio",
+   "D": "acatar"
+  },
+  "clave": "A",
+  "respuesta": "esclarecer"
+ },
+ {
+  "n": 165,
+  "pregunta": "ANTÓNIMO de estable",
+  "opciones": {
+   "A": "tenaz",
+   "B": "fecundo",
+   "C": "inestable",
+   "D": "divergir"
+  },
+  "clave": "C",
+  "respuesta": "inestable"
+ },
+ {
+  "n": 166,
+  "pregunta": "ANTÓNIMO de inestable",
+  "opciones": {
+   "A": "estable",
+   "B": "rumiar",
+   "C": "copioso",
+   "D": "cavilar"
+  },
+  "clave": "A",
+  "respuesta": "estable"
+ },
+ {
+  "n": 167,
+  "pregunta": "ANTÓNIMO de exacto",
+  "opciones": {
+   "A": "impreciso",
+   "B": "moderado",
+   "C": "ecuánime",
+   "D": "notable"
+  },
+  "clave": "A",
+  "respuesta": "impreciso"
+ },
+ {
+  "n": 168,
+  "pregunta": "ANTÓNIMO de impreciso",
+  "opciones": {
+   "A": "esquivar",
+   "B": "expresivo",
+   "C": "inminente",
+   "D": "exacto"
+  },
+  "clave": "D",
+  "respuesta": "exacto"
+ },
+ {
+  "n": 169,
+  "pregunta": "ANTÓNIMO de exhaustivo",
+  "opciones": {
+   "A": "decidido",
+   "B": "superficial",
+   "C": "sondear",
+   "D": "indeterminación"
+  },
+  "clave": "B",
+  "respuesta": "superficial"
+ },
+ {
+  "n": 170,
+  "pregunta": "ANTÓNIMO de superficial",
+  "opciones": {
+   "A": "aducir",
+   "B": "exhaustivo",
+   "C": "cercano",
+   "D": "anhelar"
+  },
+  "clave": "B",
+  "respuesta": "exhaustivo"
+ },
+ {
+  "n": 171,
+  "pregunta": "ANTÓNIMO de eximir",
+  "opciones": {
+   "A": "presunción",
+   "B": "constante",
+   "C": "obligar",
+   "D": "mitigar"
+  },
+  "clave": "C",
+  "respuesta": "obligar"
+ },
+ {
+  "n": 172,
+  "pregunta": "ANTÓNIMO de obligar",
+  "opciones": {
+   "A": "inminente",
+   "B": "divergir",
+   "C": "eximir",
+   "D": "suprimir"
+  },
+  "clave": "C",
+  "respuesta": "eximir"
+ },
+ {
+  "n": 173,
+  "pregunta": "ANTÓNIMO de expansión",
+  "opciones": {
+   "A": "argüir",
+   "B": "menosprecio",
+   "C": "contracción",
+   "D": "persuadir"
+  },
+  "clave": "C",
+  "respuesta": "contracción"
+ },
+ {
+  "n": 174,
+  "pregunta": "ANTÓNIMO de contracción",
+  "opciones": {
+   "A": "expansión",
+   "B": "disputa",
+   "C": "precavido",
+   "D": "obedecer"
+  },
+  "clave": "A",
+  "respuesta": "expansión"
+ },
+ {
+  "n": 175,
+  "pregunta": "ANTÓNIMO de explícito",
+  "opciones": {
+   "A": "tranquilo",
+   "B": "elocuente",
+   "C": "implícito",
+   "D": "frugal"
+  },
+  "clave": "C",
+  "respuesta": "implícito"
+ },
+ {
+  "n": 176,
+  "pregunta": "ANTÓNIMO de implícito",
+  "opciones": {
+   "A": "enfrentamiento",
+   "B": "explícito",
+   "C": "idóneo",
+   "D": "apto"
+  },
+  "clave": "B",
+  "respuesta": "explícito"
+ },
+ {
+  "n": 177,
+  "pregunta": "ANTÓNIMO de exterior",
+  "opciones": {
+   "A": "conmoción",
+   "B": "interior",
+   "C": "limitado",
+   "D": "injuria"
+  },
+  "clave": "B",
+  "respuesta": "interior"
+ },
+ {
+  "n": 178,
+  "pregunta": "ANTÓNIMO de interior",
+  "opciones": {
+   "A": "arrojado",
+   "B": "suprimir",
+   "C": "exterior",
+   "D": "perseverante"
+  },
+  "clave": "C",
+  "respuesta": "exterior"
+ },
+ {
+  "n": 179,
+  "pregunta": "ANTÓNIMO de extenso",
+  "opciones": {
+   "A": "indulgente",
+   "B": "taxativo",
+   "C": "eminente",
+   "D": "breve"
+  },
+  "clave": "D",
+  "respuesta": "breve"
+ },
+ {
+  "n": 180,
+  "pregunta": "ANTÓNIMO de breve",
+  "opciones": {
+   "A": "apremio",
+   "B": "exhortar",
+   "C": "extenso",
+   "D": "conjetura"
+  },
+  "clave": "C",
+  "respuesta": "extenso"
+ },
+ {
+  "n": 181,
+  "pregunta": "ANTÓNIMO de favorable",
+  "opciones": {
+   "A": "reparar",
+   "B": "prevención",
+   "C": "adverso",
+   "D": "violar"
+  },
+  "clave": "C",
+  "respuesta": "adverso"
+ },
+ {
+  "n": 182,
+  "pregunta": "ANTÓNIMO de adverso",
+  "opciones": {
+   "A": "inminente",
+   "B": "favorable",
+   "C": "consecuente",
+   "D": "parco"
+  },
+  "clave": "B",
+  "respuesta": "favorable"
+ },
+ {
+  "n": 183,
+  "pregunta": "ANTÓNIMO de fidedigno",
+  "opciones": {
+   "A": "meditar",
+   "B": "falso",
+   "C": "vehemente",
+   "D": "mitigar"
+  },
+  "clave": "B",
+  "respuesta": "falso"
+ },
+ {
+  "n": 184,
+  "pregunta": "ANTÓNIMO de falso",
+  "opciones": {
+   "A": "alteración",
+   "B": "fidedigno",
+   "C": "dilatado",
+   "D": "sosegado"
+  },
+  "clave": "B",
+  "respuesta": "fidedigno"
+ },
+ {
+  "n": 185,
+  "pregunta": "ANTÓNIMO de flexible",
+  "opciones": {
+   "A": "prolijo",
+   "B": "rígido",
+   "C": "taxativo",
+   "D": "parco"
+  },
+  "clave": "B",
+  "respuesta": "rígido"
+ },
+ {
+  "n": 186,
+  "pregunta": "ANTÓNIMO de rígido",
+  "opciones": {
+   "A": "hábil",
+   "B": "apremio",
+   "C": "aciago",
+   "D": "flexible"
+  },
+  "clave": "D",
+  "respuesta": "flexible"
+ },
+ {
+  "n": 187,
+  "pregunta": "ANTÓNIMO de frugal",
+  "opciones": {
+   "A": "regularidad",
+   "B": "respeto",
+   "C": "derrochador",
+   "D": "desear"
+  },
+  "clave": "C",
+  "respuesta": "derrochador"
+ },
+ {
+  "n": 188,
+  "pregunta": "ANTÓNIMO de derrochador",
+  "opciones": {
+   "A": "colosal",
+   "B": "alegar",
+   "C": "frugal",
+   "D": "remiso"
+  },
+  "clave": "C",
+  "respuesta": "frugal"
+ },
+ {
+  "n": 189,
+  "pregunta": "ANTÓNIMO de generoso",
+  "opciones": {
+   "A": "evitar",
+   "B": "indemnizar",
+   "C": "denodado",
+   "D": "avaro"
+  },
+  "clave": "D",
+  "respuesta": "avaro"
+ },
+ {
+  "n": 190,
+  "pregunta": "ANTÓNIMO de avaro",
+  "opciones": {
+   "A": "someterse",
+   "B": "generoso",
+   "C": "validar",
+   "D": "íntegro"
+  },
+  "clave": "B",
+  "respuesta": "generoso"
+ },
+ {
+  "n": 191,
+  "pregunta": "ANTÓNIMO de genuino",
+  "opciones": {
+   "A": "copioso",
+   "B": "apócrifo",
+   "C": "vaguedad",
+   "D": "convencer"
+  },
+  "clave": "B",
+  "respuesta": "apócrifo"
+ },
+ {
+  "n": 192,
+  "pregunta": "ANTÓNIMO de apócrifo",
+  "opciones": {
+   "A": "genuino",
+   "B": "minucioso",
+   "C": "añejo",
+   "D": "apremio"
+  },
+  "clave": "A",
+  "respuesta": "genuino"
+ },
+ {
+  "n": 193,
+  "pregunta": "ANTÓNIMO de gratuito",
+  "opciones": {
+   "A": "fogoso",
+   "B": "agudo",
+   "C": "obedecer",
+   "D": "oneroso"
+  },
+  "clave": "D",
+  "respuesta": "oneroso"
+ },
+ {
+  "n": 194,
+  "pregunta": "ANTÓNIMO de oneroso",
+  "opciones": {
+   "A": "tranquilo",
+   "B": "gratuito",
+   "C": "abundante",
+   "D": "frugal"
+  },
+  "clave": "B",
+  "respuesta": "gratuito"
+ },
+ {
+  "n": 195,
+  "pregunta": "ANTÓNIMO de habitual",
+  "opciones": {
+   "A": "lucha",
+   "B": "capaz",
+   "C": "enfrentamiento",
+   "D": "insólito"
+  },
+  "clave": "D",
+  "respuesta": "insólito"
+ },
+ {
+  "n": 196,
+  "pregunta": "ANTÓNIMO de insólito",
+  "opciones": {
+   "A": "detallado",
+   "B": "sincero",
+   "C": "esmerado",
+   "D": "habitual"
+  },
+  "clave": "D",
+  "respuesta": "habitual"
+ },
+ {
+  "n": 197,
+  "pregunta": "ANTÓNIMO de hermético",
+  "opciones": {
+   "A": "dispendioso",
+   "B": "acatar",
+   "C": "numeroso",
+   "D": "permeable"
+  },
+  "clave": "D",
+  "respuesta": "permeable"
+ },
+ {
+  "n": 198,
+  "pregunta": "ANTÓNIMO de permeable",
+  "opciones": {
+   "A": "astuto",
+   "B": "hermético",
+   "C": "auténtico",
+   "D": "duradero"
+  },
+  "clave": "B",
+  "respuesta": "hermético"
+ },
+ {
+  "n": 199,
+  "pregunta": "ANTÓNIMO de homogéneo",
+  "opciones": {
+   "A": "subrepticio",
+   "B": "anacrónico",
+   "C": "clandestino",
+   "D": "heterogéneo"
+  },
+  "clave": "D",
+  "respuesta": "heterogéneo"
+ },
+ {
+  "n": 200,
+  "pregunta": "ANTÓNIMO de heterogéneo",
+  "opciones": {
+   "A": "suprimir",
+   "B": "disputa",
+   "C": "homogéneo",
+   "D": "insociable"
+  },
+  "clave": "C",
+  "respuesta": "homogéneo"
+ },
+ {
+  "n": 201,
+  "pregunta": "ANTÓNIMO de honrado",
+  "opciones": {
+   "A": "desear",
+   "B": "prolijo",
+   "C": "audaz",
+   "D": "corrupto"
+  },
+  "clave": "D",
+  "respuesta": "corrupto"
+ },
+ {
+  "n": 202,
+  "pregunta": "ANTÓNIMO de corrupto",
+  "opciones": {
+   "A": "benevolente",
+   "B": "honrado",
+   "C": "resistente",
+   "D": "refrendar"
+  },
+  "clave": "B",
+  "respuesta": "honrado"
+ },
+ {
+  "n": 203,
+  "pregunta": "ANTÓNIMO de hostil",
+  "opciones": {
+   "A": "amistoso",
+   "B": "sereno",
+   "C": "enfrentamiento",
+   "D": "humilde"
+  },
+  "clave": "A",
+  "respuesta": "amistoso"
+ },
+ {
+  "n": 204,
+  "pregunta": "ANTÓNIMO de amistoso",
+  "opciones": {
+   "A": "elogiar",
+   "B": "benevolente",
+   "C": "imparcial",
+   "D": "hostil"
+  },
+  "clave": "D",
+  "respuesta": "hostil"
+ },
+ {
+  "n": 205,
+  "pregunta": "ANTÓNIMO de idéntico",
+  "opciones": {
+   "A": "determinado",
+   "B": "inminente",
+   "C": "sagaz",
+   "D": "distinto"
+  },
+  "clave": "D",
+  "respuesta": "distinto"
+ },
+ {
+  "n": 206,
+  "pregunta": "ANTÓNIMO de distinto",
+  "opciones": {
+   "A": "desconfianza",
+   "B": "gentil",
+   "C": "fértil",
+   "D": "idéntico"
+  },
+  "clave": "D",
+  "respuesta": "idéntico"
+ },
+ {
+  "n": 207,
+  "pregunta": "ANTÓNIMO de ilícito",
+  "opciones": {
+   "A": "pensar",
+   "B": "lícito",
+   "C": "oportuno",
+   "D": "solícito"
+  },
+  "clave": "B",
+  "respuesta": "lícito"
+ },
+ {
+  "n": 208,
+  "pregunta": "ANTÓNIMO de lícito",
+  "opciones": {
+   "A": "irregular",
+   "B": "reflexionar",
+   "C": "ilícito",
+   "D": "deseo"
+  },
+  "clave": "C",
+  "respuesta": "ilícito"
+ },
+ {
+  "n": 209,
+  "pregunta": "ANTÓNIMO de imparcial",
+  "opciones": {
+   "A": "exaltar",
+   "B": "frugal",
+   "C": "sencillo",
+   "D": "parcial"
+  },
+  "clave": "D",
+  "respuesta": "parcial"
+ },
+ {
+  "n": 210,
+  "pregunta": "ANTÓNIMO de parcial",
+  "opciones": {
+   "A": "altruista",
+   "B": "ambicionar",
+   "C": "imparcial",
+   "D": "deseo"
+  },
+  "clave": "C",
+  "respuesta": "imparcial"
+ },
+ {
+  "n": 211,
+  "pregunta": "ANTÓNIMO de impasible",
+  "opciones": {
+   "A": "alterado",
+   "B": "anhelo",
+   "C": "parco",
+   "D": "presión"
+  },
+  "clave": "A",
+  "respuesta": "alterado"
+ },
+ {
+  "n": 212,
+  "pregunta": "ANTÓNIMO de alterado",
+  "opciones": {
+   "A": "prevención",
+   "B": "congruente",
+   "C": "impasible",
+   "D": "neutral"
+  },
+  "clave": "C",
+  "respuesta": "impasible"
+ },
+ {
+  "n": 213,
+  "pregunta": "ANTÓNIMO de imprudente",
+  "opciones": {
+   "A": "excepcional",
+   "B": "abundante",
+   "C": "prudente",
+   "D": "ansiar"
+  },
+  "clave": "C",
+  "respuesta": "prudente"
+ },
+ {
+  "n": 214,
+  "pregunta": "ANTÓNIMO de prudente",
+  "opciones": {
+   "A": "diligente",
+   "B": "indeterminación",
+   "C": "imprudente",
+   "D": "desconfianza"
+  },
+  "clave": "C",
+  "respuesta": "imprudente"
+ },
+ {
+  "n": 215,
+  "pregunta": "ANTÓNIMO de incluir",
+  "opciones": {
+   "A": "duradero",
+   "B": "cercano",
+   "C": "estimular",
+   "D": "excluir"
+  },
+  "clave": "D",
+  "respuesta": "excluir"
+ },
+ {
+  "n": 216,
+  "pregunta": "ANTÓNIMO de excluir",
+  "opciones": {
+   "A": "notable",
+   "B": "resarcir",
+   "C": "valeroso",
+   "D": "incluir"
+  },
+  "clave": "D",
+  "respuesta": "incluir"
+ },
+ {
+  "n": 217,
+  "pregunta": "ANTÓNIMO de incrementar",
+  "opciones": {
+   "A": "cercano",
+   "B": "anacrónico",
+   "C": "reducir",
+   "D": "tenaz"
+  },
+  "clave": "C",
+  "respuesta": "reducir"
+ },
+ {
+  "n": 218,
+  "pregunta": "ANTÓNIMO de reducir",
+  "opciones": {
+   "A": "pensar",
+   "B": "incrementar",
+   "C": "afán",
+   "D": "elogiar"
+  },
+  "clave": "B",
+  "respuesta": "incrementar"
+ },
+ {
+  "n": 219,
+  "pregunta": "ANTÓNIMO de indulgente",
+  "opciones": {
+   "A": "severo",
+   "B": "amplio",
+   "C": "exaltación",
+   "D": "ratificar"
+  },
+  "clave": "A",
+  "respuesta": "severo"
+ },
+ {
+  "n": 220,
+  "pregunta": "ANTÓNIMO de severo",
+  "opciones": {
+   "A": "despejado",
+   "B": "indulgente",
+   "C": "diferir",
+   "D": "vasto"
+  },
+  "clave": "B",
+  "respuesta": "indulgente"
+ },
+ {
+  "n": 221,
+  "pregunta": "ANTÓNIMO de inequívoco",
+  "opciones": {
+   "A": "ultraje",
+   "B": "acertado",
+   "C": "ambiguo",
+   "D": "conciso"
+  },
+  "clave": "C",
+  "respuesta": "ambiguo"
+ },
+ {
+  "n": 222,
+  "pregunta": "ANTÓNIMO de ambiguo",
+  "opciones": {
+   "A": "perpetuo",
+   "B": "inequívoco",
+   "C": "reducido",
+   "D": "conciso"
+  },
+  "clave": "B",
+  "respuesta": "inequívoco"
+ },
+ {
+  "n": 223,
+  "pregunta": "ANTÓNIMO de inferior",
+  "opciones": {
+   "A": "escrupuloso",
+   "B": "complicado",
+   "C": "superior",
+   "D": "validar"
+  },
+  "clave": "C",
+  "respuesta": "superior"
+ },
+ {
+  "n": 224,
+  "pregunta": "ANTÓNIMO de superior",
+  "opciones": {
+   "A": "sincero",
+   "B": "inferior",
+   "C": "callar",
+   "D": "hábil"
+  },
+  "clave": "B",
+  "respuesta": "inferior"
+ },
+ {
+  "n": 225,
+  "pregunta": "ANTÓNIMO de inflexible",
+  "opciones": {
+   "A": "cuantioso",
+   "B": "cuidadoso",
+   "C": "descomunal",
+   "D": "flexible"
+  },
+  "clave": "D",
+  "respuesta": "flexible"
+ },
+ {
+  "n": 226,
+  "pregunta": "ANTÓNIMO de flexible",
+  "opciones": {
+   "A": "clandestino",
+   "B": "fogoso",
+   "C": "aminorar",
+   "D": "inflexible"
+  },
+  "clave": "D",
+  "respuesta": "inflexible"
+ },
+ {
+  "n": 227,
+  "pregunta": "ANTÓNIMO de infortunio",
+  "opciones": {
+   "A": "humilde",
+   "B": "circunspecto",
+   "C": "fortuna",
+   "D": "alteración"
+  },
+  "clave": "C",
+  "respuesta": "fortuna"
+ },
+ {
+  "n": 228,
+  "pregunta": "ANTÓNIMO de fortuna",
+  "opciones": {
+   "A": "reticente",
+   "B": "turbación",
+   "C": "infortunio",
+   "D": "expresivo"
+  },
+  "clave": "C",
+  "respuesta": "infortunio"
+ },
+ {
+  "n": 229,
+  "pregunta": "ANTÓNIMO de inherente",
+  "opciones": {
+   "A": "excluir",
+   "B": "elogio",
+   "C": "ajeno",
+   "D": "honrado"
+  },
+  "clave": "C",
+  "respuesta": "ajeno"
+ },
+ {
+  "n": 230,
+  "pregunta": "ANTÓNIMO de ajeno",
+  "opciones": {
+   "A": "resistente",
+   "B": "inherente",
+   "C": "benevolente",
+   "D": "dadivoso"
+  },
+  "clave": "B",
+  "respuesta": "inherente"
+ },
+ {
+  "n": 231,
+  "pregunta": "ANTÓNIMO de inmediato",
+  "opciones": {
+   "A": "remoto",
+   "B": "omitir",
+   "C": "cortesía",
+   "D": "cautela"
+  },
+  "clave": "A",
+  "respuesta": "remoto"
+ },
+ {
+  "n": 232,
+  "pregunta": "ANTÓNIMO de remoto",
+  "opciones": {
+   "A": "desprecio",
+   "B": "gigantesco",
+   "C": "imperturbable",
+   "D": "inmediato"
+  },
+  "clave": "D",
+  "respuesta": "inmediato"
+ },
+ {
+  "n": 233,
+  "pregunta": "ANTÓNIMO de innovador",
+  "opciones": {
+   "A": "denodado",
+   "B": "inteligente",
+   "C": "conservador",
+   "D": "menosprecio"
+  },
+  "clave": "C",
+  "respuesta": "conservador"
+ },
+ {
+  "n": 234,
+  "pregunta": "ANTÓNIMO de conservador",
+  "opciones": {
+   "A": "innovador",
+   "B": "duradero",
+   "C": "ansiar",
+   "D": "confirmar"
+  },
+  "clave": "A",
+  "respuesta": "innovador"
+ },
+ {
+  "n": 235,
+  "pregunta": "ANTÓNIMO de íntegro",
+  "opciones": {
+   "A": "anticuado",
+   "B": "corrupto",
+   "C": "ansia",
+   "D": "obedecer"
+  },
+  "clave": "B",
+  "respuesta": "corrupto"
+ },
+ {
+  "n": 236,
+  "pregunta": "ANTÓNIMO de corrupto",
+  "opciones": {
+   "A": "desconfianza",
+   "B": "íntegro",
+   "C": "empecinado",
+   "D": "porfiado"
+  },
+  "clave": "B",
+  "respuesta": "íntegro"
+ },
+ {
+  "n": 237,
+  "pregunta": "ANTÓNIMO de intenso",
+  "opciones": {
+   "A": "resarcir",
+   "B": "tenue",
+   "C": "turbación",
+   "D": "sosegado"
+  },
+  "clave": "B",
+  "respuesta": "tenue"
+ },
+ {
+  "n": 238,
+  "pregunta": "ANTÓNIMO de tenue",
+  "opciones": {
+   "A": "cortesía",
+   "B": "intenso",
+   "C": "exiguo",
+   "D": "aminorar"
+  },
+  "clave": "B",
+  "respuesta": "intenso"
+ },
+ {
+  "n": 239,
+  "pregunta": "ANTÓNIMO de intrépido",
+  "opciones": {
+   "A": "extraño",
+   "B": "inaplazable",
+   "C": "nefasto",
+   "D": "pusilánime"
+  },
+  "clave": "D",
+  "respuesta": "pusilánime"
+ },
+ {
+  "n": 240,
+  "pregunta": "ANTÓNIMO de pusilánime",
+  "opciones": {
+   "A": "perseverancia",
+   "B": "intrépido",
+   "C": "afán",
+   "D": "insociable"
+  },
+  "clave": "B",
+  "respuesta": "intrépido"
+ },
+ {
+  "n": 241,
+  "pregunta": "ANTÓNIMO de irrefutable",
+  "opciones": {
+   "A": "benevolente",
+   "B": "refutable",
+   "C": "humilde",
+   "D": "colosal"
+  },
+  "clave": "B",
+  "respuesta": "refutable"
+ },
+ {
+  "n": 242,
+  "pregunta": "ANTÓNIMO de refutable",
+  "opciones": {
+   "A": "abundante",
+   "B": "irrefutable",
+   "C": "alegar",
+   "D": "instar"
+  },
+  "clave": "B",
+  "respuesta": "irrefutable"
+ },
+ {
+  "n": 243,
+  "pregunta": "ANTÓNIMO de jovial",
+  "opciones": {
+   "A": "taciturno",
+   "B": "turbación",
+   "C": "lacónico",
+   "D": "pertinente"
+  },
+  "clave": "A",
+  "respuesta": "taciturno"
+ },
+ {
+  "n": 244,
+  "pregunta": "ANTÓNIMO de taciturno",
+  "opciones": {
+   "A": "escueto",
+   "B": "equivocidad",
+   "C": "respetar",
+   "D": "jovial"
+  },
+  "clave": "D",
+  "respuesta": "jovial"
+ },
+ {
+  "n": 245,
+  "pregunta": "ANTÓNIMO de justicia",
+  "opciones": {
+   "A": "injusticia",
+   "B": "valeroso",
+   "C": "menosprecio",
+   "D": "razonar"
+  },
+  "clave": "A",
+  "respuesta": "injusticia"
+ },
+ {
+  "n": 246,
+  "pregunta": "ANTÓNIMO de injusticia",
+  "opciones": {
+   "A": "justicia",
+   "B": "escaso",
+   "C": "transgredir",
+   "D": "colosal"
+  },
+  "clave": "A",
+  "respuesta": "justicia"
+ },
+ {
+  "n": 247,
+  "pregunta": "ANTÓNIMO de laborioso",
+  "opciones": {
+   "A": "callar",
+   "B": "taxativo",
+   "C": "anhelo",
+   "D": "holgazán"
+  },
+  "clave": "D",
+  "respuesta": "holgazán"
+ },
+ {
+  "n": 248,
+  "pregunta": "ANTÓNIMO de holgazán",
+  "opciones": {
+   "A": "magnánimo",
+   "B": "laborioso",
+   "C": "transgredir",
+   "D": "incorruptible"
+  },
+  "clave": "B",
+  "respuesta": "laborioso"
+ },
+ {
+  "n": 249,
+  "pregunta": "ANTÓNIMO de limitado",
+  "opciones": {
+   "A": "transgredir",
+   "B": "omitir",
+   "C": "ilimitado",
+   "D": "presunción"
+  },
+  "clave": "C",
+  "respuesta": "ilimitado"
+ },
+ {
+  "n": 250,
+  "pregunta": "ANTÓNIMO de ilimitado",
+  "opciones": {
+   "A": "obedecer",
+   "B": "limitado",
+   "C": "presión",
+   "D": "determinado"
+  },
+  "clave": "B",
+  "respuesta": "limitado"
+ },
+ {
+  "n": 251,
+  "pregunta": "ANTÓNIMO de lucidez",
+  "opciones": {
+   "A": "mover",
+   "B": "terminante",
+   "C": "terco",
+   "D": "confusión"
+  },
+  "clave": "D",
+  "respuesta": "confusión"
+ },
+ {
+  "n": 252,
+  "pregunta": "ANTÓNIMO de confusión",
+  "opciones": {
+   "A": "discrepar",
+   "B": "precavido",
+   "C": "difícil",
+   "D": "lucidez"
+  },
+  "clave": "D",
+  "respuesta": "lucidez"
+ },
+ {
+  "n": 253,
+  "pregunta": "ANTÓNIMO de magnánimo",
+  "opciones": {
+   "A": "reflexionar",
+   "B": "infringir",
+   "C": "aspiración",
+   "D": "mezquino"
+  },
+  "clave": "D",
+  "respuesta": "mezquino"
+ },
+ {
+  "n": 254,
+  "pregunta": "ANTÓNIMO de mezquino",
+  "opciones": {
+   "A": "magnánimo",
+   "B": "excepcional",
+   "C": "prudente",
+   "D": "oculto"
+  },
+  "clave": "A",
+  "respuesta": "magnánimo"
+ },
+ {
+  "n": 255,
+  "pregunta": "ANTÓNIMO de mayoría",
+  "opciones": {
+   "A": "resuelto",
+   "B": "minoría",
+   "C": "capaz",
+   "D": "audaz"
+  },
+  "clave": "B",
+  "respuesta": "minoría"
+ },
+ {
+  "n": 256,
+  "pregunta": "ANTÓNIMO de minoría",
+  "opciones": {
+   "A": "cortés",
+   "B": "excluir",
+   "C": "mayoría",
+   "D": "prescindir"
+  },
+  "clave": "C",
+  "respuesta": "mayoría"
+ },
+ {
+  "n": 257,
+  "pregunta": "ANTÓNIMO de meritorio",
+  "opciones": {
+   "A": "esquivar",
+   "B": "reprobable",
+   "C": "coherente",
+   "D": "alentar"
+  },
+  "clave": "B",
+  "respuesta": "reprobable"
+ },
+ {
+  "n": 258,
+  "pregunta": "ANTÓNIMO de reprobable",
+  "opciones": {
+   "A": "intimidación",
+   "B": "reticente",
+   "C": "meritorio",
+   "D": "arisco"
+  },
+  "clave": "C",
+  "respuesta": "meritorio"
+ },
+ {
+  "n": 259,
+  "pregunta": "ANTÓNIMO de meticuloso",
+  "opciones": {
+   "A": "descuidado",
+   "B": "injuria",
+   "C": "sobrio",
+   "D": "excluir"
+  },
+  "clave": "A",
+  "respuesta": "descuidado"
+ },
+ {
+  "n": 260,
+  "pregunta": "ANTÓNIMO de descuidado",
+  "opciones": {
+   "A": "especulación",
+   "B": "meticuloso",
+   "C": "suavizar",
+   "D": "persuadir"
+  },
+  "clave": "B",
+  "respuesta": "meticuloso"
+ },
+ {
+  "n": 261,
+  "pregunta": "ANTÓNIMO de misericordioso",
+  "opciones": {
+   "A": "impetuoso",
+   "B": "inteligente",
+   "C": "discrepar",
+   "D": "implacable"
+  },
+  "clave": "D",
+  "respuesta": "implacable"
+ },
+ {
+  "n": 262,
+  "pregunta": "ANTÓNIMO de implacable",
+  "opciones": {
+   "A": "vehemente",
+   "B": "misericordioso",
+   "C": "descomunal",
+   "D": "consideración"
+  },
+  "clave": "B",
+  "respuesta": "misericordioso"
+ },
+ {
+  "n": 263,
+  "pregunta": "ANTÓNIMO de modesto",
+  "opciones": {
+   "A": "dispendioso",
+   "B": "excluir",
+   "C": "vanidoso",
+   "D": "elocuente"
+  },
+  "clave": "C",
+  "respuesta": "vanidoso"
+ },
+ {
+  "n": 264,
+  "pregunta": "ANTÓNIMO de vanidoso",
+  "opciones": {
+   "A": "aplicado",
+   "B": "atinado",
+   "C": "modesto",
+   "D": "apetecer"
+  },
+  "clave": "C",
+  "respuesta": "modesto"
+ },
+ {
+  "n": 265,
+  "pregunta": "ANTÓNIMO de monótono",
+  "opciones": {
+   "A": "taxativo",
+   "B": "variado",
+   "C": "perspicaz",
+   "D": "enorme"
+  },
+  "clave": "B",
+  "respuesta": "variado"
+ },
+ {
+  "n": 266,
+  "pregunta": "ANTÓNIMO de variado",
+  "opciones": {
+   "A": "fogoso",
+   "B": "fiable",
+   "C": "hábil",
+   "D": "monótono"
+  },
+  "clave": "D",
+  "respuesta": "monótono"
+ },
+ {
+  "n": 267,
+  "pregunta": "ANTÓNIMO de nítido",
+  "opciones": {
+   "A": "borroso",
+   "B": "preclaro",
+   "C": "dadivoso",
+   "D": "frugal"
+  },
+  "clave": "A",
+  "respuesta": "borroso"
+ },
+ {
+  "n": 268,
+  "pregunta": "ANTÓNIMO de borroso",
+  "opciones": {
+   "A": "escueto",
+   "B": "obedecer",
+   "C": "suposición",
+   "D": "nítido"
+  },
+  "clave": "D",
+  "respuesta": "nítido"
+ },
+ {
+  "n": 269,
+  "pregunta": "ANTÓNIMO de noble",
+  "opciones": {
+   "A": "vil",
+   "B": "limitado",
+   "C": "complicado",
+   "D": "penetrante"
+  },
+  "clave": "A",
+  "respuesta": "vil"
+ },
+ {
+  "n": 270,
+  "pregunta": "ANTÓNIMO de vil",
+  "opciones": {
+   "A": "noble",
+   "B": "incitar",
+   "C": "insociable",
+   "D": "terco"
+  },
+  "clave": "A",
+  "respuesta": "noble"
+ },
+ {
+  "n": 271,
+  "pregunta": "ANTÓNIMO de nocivo",
+  "opciones": {
+   "A": "extenso",
+   "B": "lógico",
+   "C": "ardoroso",
+   "D": "inofensivo"
+  },
+  "clave": "D",
+  "respuesta": "inofensivo"
+ },
+ {
+  "n": 272,
+  "pregunta": "ANTÓNIMO de inofensivo",
+  "opciones": {
+   "A": "meditar",
+   "B": "imperturbable",
+   "C": "gentil",
+   "D": "nocivo"
+  },
+  "clave": "D",
+  "respuesta": "nocivo"
+ },
+ {
+  "n": 273,
+  "pregunta": "ANTÓNIMO de objetivo",
+  "opciones": {
+   "A": "escueto",
+   "B": "disputa",
+   "C": "subjetivo",
+   "D": "exaltación"
+  },
+  "clave": "C",
+  "respuesta": "subjetivo"
+ },
+ {
+  "n": 274,
+  "pregunta": "ANTÓNIMO de subjetivo",
+  "opciones": {
+   "A": "afán",
+   "B": "vaguedad",
+   "C": "objetivo",
+   "D": "verídico"
+  },
+  "clave": "C",
+  "respuesta": "objetivo"
+ },
+ {
+  "n": 275,
+  "pregunta": "ANTÓNIMO de obsoleto",
+  "opciones": {
+   "A": "especulación",
+   "B": "categórico",
+   "C": "vigente",
+   "D": "prevención"
+  },
+  "clave": "C",
+  "respuesta": "vigente"
+ },
+ {
+  "n": 276,
+  "pregunta": "ANTÓNIMO de vigente",
+  "opciones": {
+   "A": "minucioso",
+   "B": "deferencia",
+   "C": "obsoleto",
+   "D": "mitigar"
+  },
+  "clave": "C",
+  "respuesta": "obsoleto"
+ },
+ {
+  "n": 277,
+  "pregunta": "ANTÓNIMO de optimismo",
+  "opciones": {
+   "A": "reacio",
+   "B": "objetivo",
+   "C": "pesimismo",
+   "D": "costoso"
+  },
+  "clave": "C",
+  "respuesta": "pesimismo"
+ },
+ {
+  "n": 278,
+  "pregunta": "ANTÓNIMO de pesimismo",
+  "opciones": {
+   "A": "resistente",
+   "B": "optimismo",
+   "C": "aseverar",
+   "D": "afán"
+  },
+  "clave": "B",
+  "respuesta": "optimismo"
+ },
+ {
+  "n": 279,
+  "pregunta": "ANTÓNIMO de ordenado",
+  "opciones": {
+   "A": "objetivo",
+   "B": "caótico",
+   "C": "apto",
+   "D": "callar"
+  },
+  "clave": "B",
+  "respuesta": "caótico"
+ },
+ {
+  "n": 280,
+  "pregunta": "ANTÓNIMO de caótico",
+  "opciones": {
+   "A": "prudente",
+   "B": "dispendioso",
+   "C": "fogoso",
+   "D": "ordenado"
+  },
+  "clave": "D",
+  "respuesta": "ordenado"
+ },
+ {
+  "n": 281,
+  "pregunta": "ANTÓNIMO de paciente",
+  "opciones": {
+   "A": "resuelto",
+   "B": "menosprecio",
+   "C": "impaciente",
+   "D": "benévolo"
+  },
+  "clave": "C",
+  "respuesta": "impaciente"
+ },
+ {
+  "n": 282,
+  "pregunta": "ANTÓNIMO de impaciente",
+  "opciones": {
+   "A": "paciente",
+   "B": "insociable",
+   "C": "discrepar",
+   "D": "deferencia"
+  },
+  "clave": "A",
+  "respuesta": "paciente"
+ },
+ {
+  "n": 283,
+  "pregunta": "ANTÓNIMO de perenne",
+  "opciones": {
+   "A": "prolijo",
+   "B": "persistente",
+   "C": "argumentar",
+   "D": "transitorio"
+  },
+  "clave": "D",
+  "respuesta": "transitorio"
+ },
+ {
+  "n": 284,
+  "pregunta": "ANTÓNIMO de transitorio",
+  "opciones": {
+   "A": "perenne",
+   "B": "persuasivo",
+   "C": "perseverante",
+   "D": "agravio"
+  },
+  "clave": "A",
+  "respuesta": "perenne"
+ },
+ {
+  "n": 285,
+  "pregunta": "ANTÓNIMO de permisivo",
+  "opciones": {
+   "A": "declarar",
+   "B": "atípico",
+   "C": "restrictivo",
+   "D": "afirmar"
+  },
+  "clave": "C",
+  "respuesta": "restrictivo"
+ },
+ {
+  "n": 286,
+  "pregunta": "ANTÓNIMO de restrictivo",
+  "opciones": {
+   "A": "permisivo",
+   "B": "coacción",
+   "C": "denodado",
+   "D": "agravio"
+  },
+  "clave": "A",
+  "respuesta": "permisivo"
+ },
+ {
+  "n": 287,
+  "pregunta": "ANTÓNIMO de persuadir",
+  "opciones": {
+   "A": "inmediato",
+   "B": "suposición",
+   "C": "compendioso",
+   "D": "disuadir"
+  },
+  "clave": "D",
+  "respuesta": "disuadir"
+ },
+ {
+  "n": 288,
+  "pregunta": "ANTÓNIMO de disuadir",
+  "opciones": {
+   "A": "sempiterno",
+   "B": "exhortar",
+   "C": "persuadir",
+   "D": "ansia"
+  },
+  "clave": "C",
+  "respuesta": "persuadir"
+ },
+ {
+  "n": 289,
+  "pregunta": "ANTÓNIMO de pertinente",
+  "opciones": {
+   "A": "impertinente",
+   "B": "meditar",
+   "C": "renuente",
+   "D": "recatado"
+  },
+  "clave": "A",
+  "respuesta": "impertinente"
+ },
+ {
+  "n": 290,
+  "pregunta": "ANTÓNIMO de impertinente",
+  "opciones": {
+   "A": "obsoleto",
+   "B": "ecuánime",
+   "C": "pertinente",
+   "D": "sobrio"
+  },
+  "clave": "C",
+  "respuesta": "pertinente"
+ },
+ {
+  "n": 291,
+  "pregunta": "ANTÓNIMO de pesado",
+  "opciones": {
+   "A": "ligero",
+   "B": "inmediato",
+   "C": "anacrónico",
+   "D": "terminante"
+  },
+  "clave": "A",
+  "respuesta": "ligero"
+ },
+ {
+  "n": 292,
+  "pregunta": "ANTÓNIMO de ligero",
+  "opciones": {
+   "A": "pertinente",
+   "B": "pesado",
+   "C": "perseverante",
+   "D": "atinado"
+  },
+  "clave": "B",
+  "respuesta": "pesado"
+ },
+ {
+  "n": 293,
+  "pregunta": "ANTÓNIMO de plausible",
+  "opciones": {
+   "A": "anticuado",
+   "B": "incesante",
+   "C": "sostener",
+   "D": "inverosímil"
+  },
+  "clave": "D",
+  "respuesta": "inverosímil"
+ },
+ {
+  "n": 294,
+  "pregunta": "ANTÓNIMO de inverosímil",
+  "opciones": {
+   "A": "diligente",
+   "B": "duradero",
+   "C": "franco",
+   "D": "plausible"
+  },
+  "clave": "D",
+  "respuesta": "plausible"
+ },
+ {
+  "n": 295,
+  "pregunta": "ANTÓNIMO de precario",
+  "opciones": {
+   "A": "persuasivo",
+   "B": "sólido",
+   "C": "compensar",
+   "D": "transgredir"
+  },
+  "clave": "B",
+  "respuesta": "sólido"
+ },
+ {
+  "n": 296,
+  "pregunta": "ANTÓNIMO de sólido",
+  "opciones": {
+   "A": "lúcido",
+   "B": "idóneo",
+   "C": "precario",
+   "D": "escueto"
+  },
+  "clave": "C",
+  "respuesta": "precario"
+ },
+ {
+  "n": 297,
+  "pregunta": "ANTÓNIMO de precoz",
+  "opciones": {
+   "A": "productivo",
+   "B": "tardío",
+   "C": "forzamiento",
+   "D": "turbación"
+  },
+  "clave": "B",
+  "respuesta": "tardío"
+ },
+ {
+  "n": 298,
+  "pregunta": "ANTÓNIMO de tardío",
+  "opciones": {
+   "A": "precoz",
+   "B": "austero",
+   "C": "elogiar",
+   "D": "coacción"
+  },
+  "clave": "A",
+  "respuesta": "precoz"
+ },
+ {
+  "n": 299,
+  "pregunta": "ANTÓNIMO de previsible",
+  "opciones": {
+   "A": "imprevisible",
+   "B": "persistente",
+   "C": "investigar",
+   "D": "modesto"
+  },
+  "clave": "A",
+  "respuesta": "imprevisible"
+ },
+ {
+  "n": 300,
+  "pregunta": "ANTÓNIMO de imprevisible",
+  "opciones": {
+   "A": "detallado",
+   "B": "previsible",
+   "C": "comedido",
+   "D": "aducir"
+  },
+  "clave": "B",
+  "respuesta": "previsible"
+ },
+ {
+  "n": 301,
+  "pregunta": "ANTÓNIMO de progreso",
+  "opciones": {
+   "A": "gigantesco",
+   "B": "retroceso",
+   "C": "detallado",
+   "D": "regularidad"
+  },
+  "clave": "B",
+  "respuesta": "retroceso"
+ },
+ {
+  "n": 302,
+  "pregunta": "ANTÓNIMO de retroceso",
+  "opciones": {
+   "A": "oneroso",
+   "B": "esquivo",
+   "C": "ansia",
+   "D": "progreso"
+  },
+  "clave": "D",
+  "respuesta": "progreso"
+ },
+ {
+  "n": 303,
+  "pregunta": "ANTÓNIMO de prolijo",
+  "opciones": {
+   "A": "conciso",
+   "B": "desdeño",
+   "C": "neutral",
+   "D": "ambicionar"
+  },
+  "clave": "A",
+  "respuesta": "conciso"
+ },
+ {
+  "n": 304,
+  "pregunta": "ANTÓNIMO de conciso",
+  "opciones": {
+   "A": "aminorar",
+   "B": "contienda",
+   "C": "congruente",
+   "D": "prolijo"
+  },
+  "clave": "D",
+  "respuesta": "prolijo"
+ },
+ {
+  "n": 305,
+  "pregunta": "ANTÓNIMO de próspero",
+  "opciones": {
+   "A": "magnánimo",
+   "B": "lúcido",
+   "C": "desdichado",
+   "D": "terminante"
+  },
+  "clave": "C",
+  "respuesta": "desdichado"
+ },
+ {
+  "n": 306,
+  "pregunta": "ANTÓNIMO de desdichado",
+  "opciones": {
+   "A": "argumentar",
+   "B": "probo",
+   "C": "próspero",
+   "D": "compendioso"
+  },
+  "clave": "C",
+  "respuesta": "próspero"
+ },
+ {
+  "n": 307,
+  "pregunta": "ANTÓNIMO de prudente",
+  "opciones": {
+   "A": "adecuado",
+   "B": "intrépido",
+   "C": "hosco",
+   "D": "temerario"
+  },
+  "clave": "D",
+  "respuesta": "temerario"
+ },
+ {
+  "n": 308,
+  "pregunta": "ANTÓNIMO de temerario",
+  "opciones": {
+   "A": "desaire",
+   "B": "prudente",
+   "C": "complicado",
+   "D": "plácido"
+  },
+  "clave": "B",
+  "respuesta": "prudente"
+ },
+ {
+  "n": 309,
+  "pregunta": "ANTÓNIMO de público",
+  "opciones": {
+   "A": "privado",
+   "B": "desdén",
+   "C": "alabar",
+   "D": "razonar"
+  },
+  "clave": "A",
+  "respuesta": "privado"
+ },
+ {
+  "n": 310,
+  "pregunta": "ANTÓNIMO de privado",
+  "opciones": {
+   "A": "indemnizar",
+   "B": "desprecio",
+   "C": "apasionado",
+   "D": "público"
+  },
+  "clave": "D",
+  "respuesta": "público"
+ },
+ {
+  "n": 311,
+  "pregunta": "ANTÓNIMO de pulcro",
+  "opciones": {
+   "A": "constancia",
+   "B": "desaseado",
+   "C": "notable",
+   "D": "desaire"
+  },
+  "clave": "B",
+  "respuesta": "desaseado"
+ },
+ {
+  "n": 312,
+  "pregunta": "ANTÓNIMO de desaseado",
+  "opciones": {
+   "A": "generoso",
+   "B": "pulcro",
+   "C": "fogoso",
+   "D": "costoso"
+  },
+  "clave": "B",
+  "respuesta": "pulcro"
+ },
+ {
+  "n": 313,
+  "pregunta": "ANTÓNIMO de puntual",
+  "opciones": {
+   "A": "intimidación",
+   "B": "impuntual",
+   "C": "vulnerar",
+   "D": "dadivoso"
+  },
+  "clave": "B",
+  "respuesta": "impuntual"
+ },
+ {
+  "n": 314,
+  "pregunta": "ANTÓNIMO de impuntual",
+  "opciones": {
+   "A": "decidido",
+   "B": "puntual",
+   "C": "preclaro",
+   "D": "contienda"
+  },
+  "clave": "B",
+  "respuesta": "puntual"
+ },
+ {
+  "n": 315,
+  "pregunta": "ANTÓNIMO de racional",
+  "opciones": {
+   "A": "dadivoso",
+   "B": "cavilar",
+   "C": "alteración",
+   "D": "irracional"
+  },
+  "clave": "D",
+  "respuesta": "irracional"
+ },
+ {
+  "n": 316,
+  "pregunta": "ANTÓNIMO de irracional",
+  "opciones": {
+   "A": "reducido",
+   "B": "racional",
+   "C": "disputa",
+   "D": "esquivar"
+  },
+  "clave": "B",
+  "respuesta": "racional"
+ },
+ {
+  "n": 317,
+  "pregunta": "ANTÓNIMO de reacio",
+  "opciones": {
+   "A": "agravio",
+   "B": "dispuesto",
+   "C": "plácido",
+   "D": "tranquilo"
+  },
+  "clave": "B",
+  "respuesta": "dispuesto"
+ },
+ {
+  "n": 318,
+  "pregunta": "ANTÓNIMO de dispuesto",
+  "opciones": {
+   "A": "colosal",
+   "B": "reacio",
+   "C": "equitativo",
+   "D": "ansiar"
+  },
+  "clave": "B",
+  "respuesta": "reacio"
+ },
+ {
+  "n": 319,
+  "pregunta": "ANTÓNIMO de real",
+  "opciones": {
+   "A": "inminente",
+   "B": "presunción",
+   "C": "ficticio",
+   "D": "anhelo"
+  },
+  "clave": "C",
+  "respuesta": "ficticio"
+ },
+ {
+  "n": 320,
+  "pregunta": "ANTÓNIMO de ficticio",
+  "opciones": {
+   "A": "gravoso",
+   "B": "elogiar",
+   "C": "real",
+   "D": "reducido"
+  },
+  "clave": "C",
+  "respuesta": "real"
+ },
+ {
+  "n": 321,
+  "pregunta": "ANTÓNIMO de receptivo",
+  "opciones": {
+   "A": "altruista",
+   "B": "perturbación",
+   "C": "pensar",
+   "D": "reacio"
+  },
+  "clave": "D",
+  "respuesta": "reacio"
+ },
+ {
+  "n": 322,
+  "pregunta": "ANTÓNIMO de reacio",
+  "opciones": {
+   "A": "modesto",
+   "B": "receptivo",
+   "C": "congruente",
+   "D": "divergir"
+  },
+  "clave": "B",
+  "respuesta": "receptivo"
+ },
+ {
+  "n": 323,
+  "pregunta": "ANTÓNIMO de rectificar",
+  "opciones": {
+   "A": "ratificar",
+   "B": "encomiar",
+   "C": "circunspecto",
+   "D": "detallado"
+  },
+  "clave": "A",
+  "respuesta": "ratificar"
+ },
+ {
+  "n": 324,
+  "pregunta": "ANTÓNIMO de ratificar",
+  "opciones": {
+   "A": "rectificar",
+   "B": "agravio",
+   "C": "deferencia",
+   "D": "persistente"
+  },
+  "clave": "A",
+  "respuesta": "rectificar"
+ },
+ {
+  "n": 325,
+  "pregunta": "ANTÓNIMO de reducir",
+  "opciones": {
+   "A": "sincero",
+   "B": "inducir",
+   "C": "indagar",
+   "D": "ampliar"
+  },
+  "clave": "D",
+  "respuesta": "ampliar"
+ },
+ {
+  "n": 326,
+  "pregunta": "ANTÓNIMO de ampliar",
+  "opciones": {
+   "A": "reducir",
+   "B": "corroborar",
+   "C": "resistente",
+   "D": "agravio"
+  },
+  "clave": "A",
+  "respuesta": "reducir"
+ },
+ {
+  "n": 327,
+  "pregunta": "ANTÓNIMO de reforzar",
+  "opciones": {
+   "A": "debilitar",
+   "B": "categórico",
+   "C": "incesante",
+   "D": "obsoleto"
+  },
+  "clave": "A",
+  "respuesta": "debilitar"
+ },
+ {
+  "n": 328,
+  "pregunta": "ANTÓNIMO de debilitar",
+  "opciones": {
+   "A": "oneroso",
+   "B": "consecuente",
+   "C": "fluido",
+   "D": "reforzar"
+  },
+  "clave": "D",
+  "respuesta": "reforzar"
+ },
+ {
+  "n": 329,
+  "pregunta": "ANTÓNIMO de regular",
+  "opciones": {
+   "A": "irregular",
+   "B": "probo",
+   "C": "desaire",
+   "D": "cuidadoso"
+  },
+  "clave": "A",
+  "respuesta": "irregular"
+ },
+ {
+  "n": 330,
+  "pregunta": "ANTÓNIMO de irregular",
+  "opciones": {
+   "A": "regular",
+   "B": "infausto",
+   "C": "atinado",
+   "D": "colosal"
+  },
+  "clave": "A",
+  "respuesta": "regular"
+ },
+ {
+  "n": 331,
+  "pregunta": "ANTÓNIMO de relativo",
+  "opciones": {
+   "A": "próximo",
+   "B": "duradero",
+   "C": "veraz",
+   "D": "absoluto"
+  },
+  "clave": "D",
+  "respuesta": "absoluto"
+ },
+ {
+  "n": 332,
+  "pregunta": "ANTÓNIMO de absoluto",
+  "opciones": {
+   "A": "lógico",
+   "B": "aplicado",
+   "C": "abundante",
+   "D": "relativo"
+  },
+  "clave": "D",
+  "respuesta": "relativo"
+ },
+ {
+  "n": 333,
+  "pregunta": "ANTÓNIMO de remoto",
+  "opciones": {
+   "A": "persuasivo",
+   "B": "dilatado",
+   "C": "cercano",
+   "D": "atenuar"
+  },
+  "clave": "C",
+  "respuesta": "cercano"
+ },
+ {
+  "n": 334,
+  "pregunta": "ANTÓNIMO de cercano",
+  "opciones": {
+   "A": "expresivo",
+   "B": "apacible",
+   "C": "remoto",
+   "D": "deseo"
+  },
+  "clave": "C",
+  "respuesta": "remoto"
+ },
+ {
+  "n": 335,
+  "pregunta": "ANTÓNIMO de resistente",
+  "opciones": {
+   "A": "templado",
+   "B": "restituir",
+   "C": "callar",
+   "D": "frágil"
+  },
+  "clave": "D",
+  "respuesta": "frágil"
+ },
+ {
+  "n": 336,
+  "pregunta": "ANTÓNIMO de frágil",
+  "opciones": {
+   "A": "soslayar",
+   "B": "resistente",
+   "C": "taimado",
+   "D": "honesto"
+  },
+  "clave": "B",
+  "respuesta": "resistente"
+ },
+ {
+  "n": 337,
+  "pregunta": "ANTÓNIMO de responsable",
+  "opciones": {
+   "A": "magnánimo",
+   "B": "persistente",
+   "C": "cauto",
+   "D": "irresponsable"
+  },
+  "clave": "D",
+  "respuesta": "irresponsable"
+ },
+ {
+  "n": 338,
+  "pregunta": "ANTÓNIMO de irresponsable",
+  "opciones": {
+   "A": "responsable",
+   "B": "prescindir",
+   "C": "plácido",
+   "D": "afán"
+  },
+  "clave": "A",
+  "respuesta": "responsable"
+ },
+ {
+  "n": 339,
+  "pregunta": "ANTÓNIMO de restringir",
+  "opciones": {
+   "A": "perseverancia",
+   "B": "evitar",
+   "C": "conjetura",
+   "D": "ampliar"
+  },
+  "clave": "D",
+  "respuesta": "ampliar"
+ },
+ {
+  "n": 340,
+  "pregunta": "ANTÓNIMO de ampliar",
+  "opciones": {
+   "A": "restringir",
+   "B": "afable",
+   "C": "adecuado",
+   "D": "oculto"
+  },
+  "clave": "A",
+  "respuesta": "restringir"
+ },
+ {
+  "n": 341,
+  "pregunta": "ANTÓNIMO de revelar",
+  "opciones": {
+   "A": "desdén",
+   "B": "cortés",
+   "C": "regularidad",
+   "D": "ocultar"
+  },
+  "clave": "D",
+  "respuesta": "ocultar"
+ },
+ {
+  "n": 342,
+  "pregunta": "ANTÓNIMO de ocultar",
+  "opciones": {
+   "A": "circunspecto",
+   "B": "revelar",
+   "C": "menosprecio",
+   "D": "encomiar"
+  },
+  "clave": "B",
+  "respuesta": "revelar"
+ },
+ {
+  "n": 343,
+  "pregunta": "ANTÓNIMO de rural",
+  "opciones": {
+   "A": "atinado",
+   "B": "indemnizar",
+   "C": "urbano",
+   "D": "escueto"
+  },
+  "clave": "C",
+  "respuesta": "urbano"
+ },
+ {
+  "n": 344,
+  "pregunta": "ANTÓNIMO de urbano",
+  "opciones": {
+   "A": "imperturbable",
+   "B": "rural",
+   "C": "insigne",
+   "D": "continuidad"
+  },
+  "clave": "B",
+  "respuesta": "rural"
+ },
+ {
+  "n": 345,
+  "pregunta": "ANTÓNIMO de sagaz",
+  "opciones": {
+   "A": "aliviar",
+   "B": "refrendar",
+   "C": "remiso",
+   "D": "ingenuo"
+  },
+  "clave": "D",
+  "respuesta": "ingenuo"
+ },
+ {
+  "n": 346,
+  "pregunta": "ANTÓNIMO de ingenuo",
+  "opciones": {
+   "A": "morigerado",
+   "B": "anhelo",
+   "C": "sagaz",
+   "D": "afán"
+  },
+  "clave": "C",
+  "respuesta": "sagaz"
+ },
+ {
+  "n": 347,
+  "pregunta": "ANTÓNIMO de salubre",
+  "opciones": {
+   "A": "fructífero",
+   "B": "insalubre",
+   "C": "renuente",
+   "D": "adecuado"
+  },
+  "clave": "B",
+  "respuesta": "insalubre"
+ },
+ {
+  "n": 348,
+  "pregunta": "ANTÓNIMO de insalubre",
+  "opciones": {
+   "A": "salubre",
+   "B": "cumplir",
+   "C": "fluido",
+   "D": "perpetuo"
+  },
+  "clave": "A",
+  "respuesta": "salubre"
+ },
+ {
+  "n": 349,
+  "pregunta": "ANTÓNIMO de sensato",
+  "opciones": {
+   "A": "vehemente",
+   "B": "insensato",
+   "C": "declarar",
+   "D": "probo"
+  },
+  "clave": "B",
+  "respuesta": "insensato"
+ },
+ {
+  "n": 350,
+  "pregunta": "ANTÓNIMO de insensato",
+  "opciones": {
+   "A": "caro",
+   "B": "categórico",
+   "C": "vaguedad",
+   "D": "sensato"
+  },
+  "clave": "D",
+  "respuesta": "sensato"
+ },
+ {
+  "n": 351,
+  "pregunta": "ANTÓNIMO de severo",
+  "opciones": {
+   "A": "anhelo",
+   "B": "precavido",
+   "C": "benévolo",
+   "D": "fructífero"
+  },
+  "clave": "C",
+  "respuesta": "benévolo"
+ },
+ {
+  "n": 352,
+  "pregunta": "ANTÓNIMO de benévolo",
+  "opciones": {
+   "A": "forzamiento",
+   "B": "deseo",
+   "C": "veraz",
+   "D": "severo"
+  },
+  "clave": "D",
+  "respuesta": "severo"
+ },
+ {
+  "n": 353,
+  "pregunta": "ANTÓNIMO de simultáneo",
+  "opciones": {
+   "A": "anhelo",
+   "B": "cuidadoso",
+   "C": "sucesivo",
+   "D": "concluyente"
+  },
+  "clave": "C",
+  "respuesta": "sucesivo"
+ },
+ {
+  "n": 354,
+  "pregunta": "ANTÓNIMO de sucesivo",
+  "opciones": {
+   "A": "simultáneo",
+   "B": "inminente",
+   "C": "atípico",
+   "D": "altruista"
+  },
+  "clave": "A",
+  "respuesta": "simultáneo"
+ },
+ {
+  "n": 355,
+  "pregunta": "ANTÓNIMO de sincero",
+  "opciones": {
+   "A": "insuficiente",
+   "B": "consecuente",
+   "C": "excepcional",
+   "D": "hipócrita"
+  },
+  "clave": "D",
+  "respuesta": "hipócrita"
+ },
+ {
+  "n": 356,
+  "pregunta": "ANTÓNIMO de hipócrita",
+  "opciones": {
+   "A": "alabanza",
+   "B": "sincero",
+   "C": "confirmar",
+   "D": "notable"
+  },
+  "clave": "B",
+  "respuesta": "sincero"
+ },
+ {
+  "n": 357,
+  "pregunta": "ANTÓNIMO de singular",
+  "opciones": {
+   "A": "exhortar",
+   "B": "alentar",
+   "C": "antiguo",
+   "D": "plural"
+  },
+  "clave": "D",
+  "respuesta": "plural"
+ },
+ {
+  "n": 358,
+  "pregunta": "ANTÓNIMO de plural",
+  "opciones": {
+   "A": "aseverar",
+   "B": "minucioso",
+   "C": "imparcial",
+   "D": "singular"
+  },
+  "clave": "D",
+  "respuesta": "singular"
+ },
+ {
+  "n": 359,
+  "pregunta": "ANTÓNIMO de sobrio",
+  "opciones": {
+   "A": "inaplazable",
+   "B": "clandestino",
+   "C": "excesivo",
+   "D": "insigne"
+  },
+  "clave": "C",
+  "respuesta": "excesivo"
+ },
+ {
+  "n": 360,
+  "pregunta": "ANTÓNIMO de excesivo",
+  "opciones": {
+   "A": "anacrónico",
+   "B": "menosprecio",
+   "C": "sobrio",
+   "D": "audaz"
+  },
+  "clave": "C",
+  "respuesta": "sobrio"
+ },
+ {
+  "n": 361,
+  "pregunta": "ANTÓNIMO de sólido",
+  "opciones": {
+   "A": "nefasto",
+   "B": "escaso",
+   "C": "indemnizar",
+   "D": "frágil"
+  },
+  "clave": "D",
+  "respuesta": "frágil"
+ },
+ {
+  "n": 362,
+  "pregunta": "ANTÓNIMO de frágil",
+  "opciones": {
+   "A": "presunción",
+   "B": "inminente",
+   "C": "sólido",
+   "D": "dilatado"
+  },
+  "clave": "C",
+  "respuesta": "sólido"
+ },
+ {
+  "n": 363,
+  "pregunta": "ANTÓNIMO de somero",
+  "opciones": {
+   "A": "persistente",
+   "B": "copioso",
+   "C": "arrojado",
+   "D": "profundo"
+  },
+  "clave": "D",
+  "respuesta": "profundo"
+ },
+ {
+  "n": 364,
+  "pregunta": "ANTÓNIMO de profundo",
+  "opciones": {
+   "A": "fiable",
+   "B": "somero",
+   "C": "anhelo",
+   "D": "benevolente"
+  },
+  "clave": "B",
+  "respuesta": "somero"
+ },
+ {
+  "n": 365,
+  "pregunta": "ANTÓNIMO de sosiego",
+  "opciones": {
+   "A": "despejado",
+   "B": "inquietud",
+   "C": "parco",
+   "D": "disuadir"
+  },
+  "clave": "B",
+  "respuesta": "inquietud"
+ },
+ {
+  "n": 366,
+  "pregunta": "ANTÓNIMO de inquietud",
+  "opciones": {
+   "A": "meticuloso",
+   "B": "confirmar",
+   "C": "ratificar",
+   "D": "sosiego"
+  },
+  "clave": "D",
+  "respuesta": "sosiego"
+ },
+ {
+  "n": 367,
+  "pregunta": "ANTÓNIMO de subestimar",
+  "opciones": {
+   "A": "sostener",
+   "B": "sobreestimar",
+   "C": "denodado",
+   "D": "descomunal"
+  },
+  "clave": "B",
+  "respuesta": "sobreestimar"
+ },
+ {
+  "n": 368,
+  "pregunta": "ANTÓNIMO de sobreestimar",
+  "opciones": {
+   "A": "anticuado",
+   "B": "respeto",
+   "C": "fecundo",
+   "D": "subestimar"
+  },
+  "clave": "D",
+  "respuesta": "subestimar"
+ },
+ {
+  "n": 369,
+  "pregunta": "ANTÓNIMO de suficiente",
+  "opciones": {
+   "A": "escrutar",
+   "B": "insuficiente",
+   "C": "íntegro",
+   "D": "costoso"
+  },
+  "clave": "B",
+  "respuesta": "insuficiente"
+ },
+ {
+  "n": 370,
+  "pregunta": "ANTÓNIMO de insuficiente",
+  "opciones": {
+   "A": "insigne",
+   "B": "taimado",
+   "C": "suficiente",
+   "D": "incorruptible"
+  },
+  "clave": "C",
+  "respuesta": "suficiente"
+ },
+ {
+  "n": 371,
+  "pregunta": "ANTÓNIMO de superficial",
+  "opciones": {
+   "A": "coacción",
+   "B": "perspicaz",
+   "C": "hosco",
+   "D": "profundo"
+  },
+  "clave": "D",
+  "respuesta": "profundo"
+ },
+ {
+  "n": 372,
+  "pregunta": "ANTÓNIMO de profundo",
+  "opciones": {
+   "A": "superficial",
+   "B": "nefasto",
+   "C": "denodado",
+   "D": "recto"
+  },
+  "clave": "A",
+  "respuesta": "superficial"
+ },
+ {
+  "n": 373,
+  "pregunta": "ANTÓNIMO de tácito",
+  "opciones": {
+   "A": "discrepar",
+   "B": "sencillo",
+   "C": "subrepticio",
+   "D": "expreso"
+  },
+  "clave": "D",
+  "respuesta": "expreso"
+ },
+ {
+  "n": 374,
+  "pregunta": "ANTÓNIMO de expreso",
+  "opciones": {
+   "A": "noble",
+   "B": "ensalzar",
+   "C": "tácito",
+   "D": "aliviar"
+  },
+  "clave": "C",
+  "respuesta": "tácito"
+ },
+ {
+  "n": 375,
+  "pregunta": "ANTÓNIMO de temporal",
+  "opciones": {
+   "A": "alteración",
+   "B": "cavilar",
+   "C": "arduo",
+   "D": "permanente"
+  },
+  "clave": "D",
+  "respuesta": "permanente"
+ },
+ {
+  "n": 376,
+  "pregunta": "ANTÓNIMO de permanente",
+  "opciones": {
+   "A": "temporal",
+   "B": "argumentar",
+   "C": "honesto",
+   "D": "elogiar"
+  },
+  "clave": "A",
+  "respuesta": "temporal"
+ },
+ {
+  "n": 377,
+  "pregunta": "ANTÓNIMO de tenaz",
+  "opciones": {
+   "A": "fluido",
+   "B": "capaz",
+   "C": "funesto",
+   "D": "inconstante"
+  },
+  "clave": "D",
+  "respuesta": "inconstante"
+ },
+ {
+  "n": 378,
+  "pregunta": "ANTÓNIMO de inconstante",
+  "opciones": {
+   "A": "tenaz",
+   "B": "perpetuo",
+   "C": "vulnerar",
+   "D": "amable"
+  },
+  "clave": "A",
+  "respuesta": "tenaz"
+ },
+ {
+  "n": 379,
+  "pregunta": "ANTÓNIMO de tolerante",
+  "opciones": {
+   "A": "callar",
+   "B": "desaire",
+   "C": "equivocidad",
+   "D": "intolerante"
+  },
+  "clave": "D",
+  "respuesta": "intolerante"
+ },
+ {
+  "n": 380,
+  "pregunta": "ANTÓNIMO de intolerante",
+  "opciones": {
+   "A": "tolerante",
+   "B": "fructífero",
+   "C": "indeterminación",
+   "D": "ubérrimo"
+  },
+  "clave": "A",
+  "respuesta": "tolerante"
+ },
+ {
+  "n": 381,
+  "pregunta": "ANTÓNIMO de transparente",
+  "opciones": {
+   "A": "pugna",
+   "B": "opaco",
+   "C": "facundo",
+   "D": "fecundo"
+  },
+  "clave": "B",
+  "respuesta": "opaco"
+ },
+ {
+  "n": 382,
+  "pregunta": "ANTÓNIMO de opaco",
+  "opciones": {
+   "A": "agudo",
+   "B": "modesto",
+   "C": "transparente",
+   "D": "equitativo"
+  },
+  "clave": "C",
+  "respuesta": "transparente"
+ },
+ {
+  "n": 383,
+  "pregunta": "ANTÓNIMO de triunfo",
+  "opciones": {
+   "A": "categórico",
+   "B": "austero",
+   "C": "fracaso",
+   "D": "preclaro"
+  },
+  "clave": "C",
+  "respuesta": "fracaso"
+ },
+ {
+  "n": 384,
+  "pregunta": "ANTÓNIMO de fracaso",
+  "opciones": {
+   "A": "pugna",
+   "B": "eterno",
+   "C": "arcaico",
+   "D": "triunfo"
+  },
+  "clave": "D",
+  "respuesta": "triunfo"
+ },
+ {
+  "n": 385,
+  "pregunta": "ANTÓNIMO de unánime",
+  "opciones": {
+   "A": "resuelto",
+   "B": "eminente",
+   "C": "secreto",
+   "D": "dividido"
+  },
+  "clave": "D",
+  "respuesta": "dividido"
+ },
+ {
+  "n": 386,
+  "pregunta": "ANTÓNIMO de dividido",
+  "opciones": {
+   "A": "coherente",
+   "B": "ubérrimo",
+   "C": "unánime",
+   "D": "imprecisión"
+  },
+  "clave": "C",
+  "respuesta": "unánime"
+ },
+ {
+  "n": 387,
+  "pregunta": "ANTÓNIMO de útil",
+  "opciones": {
+   "A": "firme",
+   "B": "taxativo",
+   "C": "irregular",
+   "D": "inútil"
+  },
+  "clave": "D",
+  "respuesta": "inútil"
+ },
+ {
+  "n": 388,
+  "pregunta": "ANTÓNIMO de inútil",
+  "opciones": {
+   "A": "elogio",
+   "B": "útil",
+   "C": "prudente",
+   "D": "preclaro"
+  },
+  "clave": "B",
+  "respuesta": "útil"
+ },
+ {
+  "n": 389,
+  "pregunta": "ANTÓNIMO de vacilar",
+  "opciones": {
+   "A": "anticuado",
+   "B": "decidir",
+   "C": "diferir",
+   "D": "desconfianza"
+  },
+  "clave": "B",
+  "respuesta": "decidir"
+ },
+ {
+  "n": 390,
+  "pregunta": "ANTÓNIMO de decidir",
+  "opciones": {
+   "A": "quebrantar",
+   "B": "enorme",
+   "C": "consecuente",
+   "D": "vacilar"
+  },
+  "clave": "D",
+  "respuesta": "vacilar"
+ },
+ {
+  "n": 391,
+  "pregunta": "ANTÓNIMO de valiente",
+  "opciones": {
+   "A": "cobarde",
+   "B": "reducido",
+   "C": "monumental",
+   "D": "loor"
+  },
+  "clave": "A",
+  "respuesta": "cobarde"
+ },
+ {
+  "n": 392,
+  "pregunta": "ANTÓNIMO de cobarde",
+  "opciones": {
+   "A": "oculto",
+   "B": "valiente",
+   "C": "argüir",
+   "D": "coherente"
+  },
+  "clave": "B",
+  "respuesta": "valiente"
+ },
+ {
+  "n": 393,
+  "pregunta": "ANTÓNIMO de veraz",
+  "opciones": {
+   "A": "moderado",
+   "B": "detallista",
+   "C": "insuficiente",
+   "D": "mentiroso"
+  },
+  "clave": "D",
+  "respuesta": "mentiroso"
+ },
+ {
+  "n": 394,
+  "pregunta": "ANTÓNIMO de mentiroso",
+  "opciones": {
+   "A": "meticuloso",
+   "B": "veraz",
+   "C": "argumentar",
+   "D": "incesante"
+  },
+  "clave": "B",
+  "respuesta": "veraz"
+ },
+ {
+  "n": 395,
+  "pregunta": "ANTÓNIMO de vigoroso",
+  "opciones": {
+   "A": "débil",
+   "B": "expresivo",
+   "C": "apasionado",
+   "D": "constante"
+  },
+  "clave": "A",
+  "respuesta": "débil"
+ },
+ {
+  "n": 396,
+  "pregunta": "ANTÓNIMO de débil",
+  "opciones": {
+   "A": "vigoroso",
+   "B": "terco",
+   "C": "probo",
+   "D": "austero"
+  },
+  "clave": "A",
+  "respuesta": "vigoroso"
+ },
+ {
+  "n": 397,
+  "pregunta": "ANTÓNIMO de visible",
+  "opciones": {
+   "A": "invisible",
+   "B": "turbación",
+   "C": "claro",
+   "D": "intrépido"
+  },
+  "clave": "A",
+  "respuesta": "invisible"
+ },
+ {
+  "n": 398,
+  "pregunta": "ANTÓNIMO de invisible",
+  "opciones": {
+   "A": "íntegro",
+   "B": "compasivo",
+   "C": "visible",
+   "D": "breve"
+  },
+  "clave": "C",
+  "respuesta": "visible"
+ },
+ {
+  "n": 399,
+  "pregunta": "ANTÓNIMO de voluntario",
+  "opciones": {
+   "A": "menosprecio",
+   "B": "restituir",
+   "C": "obligatorio",
+   "D": "urgente"
+  },
+  "clave": "C",
+  "respuesta": "obligatorio"
+ },
+ {
+  "n": 400,
+  "pregunta": "ANTÓNIMO de obligatorio",
+  "opciones": {
+   "A": "voluntario",
+   "B": "taxativo",
+   "C": "incesante",
+   "D": "eterno"
+  },
+  "clave": "A",
+  "respuesta": "voluntario"
+ },
+ {
+  "n": 401,
+  "pregunta": "ANTÓNIMO de vulnerable",
+  "opciones": {
+   "A": "invulnerable",
+   "B": "evitar",
+   "C": "congruente",
+   "D": "noble"
+  },
+  "clave": "A",
+  "respuesta": "invulnerable"
+ },
+ {
+  "n": 402,
+  "pregunta": "ANTÓNIMO de invulnerable",
+  "opciones": {
+   "A": "fiable",
+   "B": "vulnerable",
+   "C": "sacudida",
+   "D": "miramiento"
+  },
+  "clave": "B",
+  "respuesta": "vulnerable"
+ },
+ {
+  "n": 403,
+  "pregunta": "ANTÓNIMO de yermo",
+  "opciones": {
+   "A": "monumental",
+   "B": "fértil",
+   "C": "oportuno",
+   "D": "sospecha"
+  },
+  "clave": "B",
+  "respuesta": "fértil"
+ },
+ {
+  "n": 404,
+  "pregunta": "ANTÓNIMO de fértil",
+  "opciones": {
+   "A": "someterse",
+   "B": "breve",
+   "C": "yermo",
+   "D": "furtivo"
+  },
+  "clave": "C",
+  "respuesta": "yermo"
+ },
+ {
+  "n": 405,
+  "pregunta": "ANTÓNIMO de zafio",
+  "opciones": {
+   "A": "mitigar",
+   "B": "tranquilo",
+   "C": "lógico",
+   "D": "refinado"
+  },
+  "clave": "D",
+  "respuesta": "refinado"
+ },
+ {
+  "n": 406,
+  "pregunta": "ANTÓNIMO de refinado",
+  "opciones": {
+   "A": "instar",
+   "B": "detallado",
+   "C": "cortés",
+   "D": "zafio"
+  },
+  "clave": "D",
+  "respuesta": "zafio"
+ },
+ {
+  "n": 407,
+  "pregunta": "ANTÓNIMO de abundante",
+  "opciones": {
+   "A": "escaso",
+   "B": "constante",
+   "C": "evitar",
+   "D": "refrendar"
+  },
+  "clave": "A",
+  "respuesta": "escaso"
+ },
+ {
+  "n": 408,
+  "pregunta": "ANTÓNIMO de escaso",
+  "opciones": {
+   "A": "incorruptible",
+   "B": "abundante",
+   "C": "elogio",
+   "D": "ubérrimo"
+  },
+  "clave": "B",
+  "respuesta": "abundante"
+ },
+ {
+  "n": 409,
+  "pregunta": "ANTÓNIMO de accesible",
+  "opciones": {
+   "A": "constancia",
+   "B": "compensar",
+   "C": "inaccesible",
+   "D": "despejado"
+  },
+  "clave": "C",
+  "respuesta": "inaccesible"
+ },
+ {
+  "n": 410,
+  "pregunta": "ANTÓNIMO de inaccesible",
+  "opciones": {
+   "A": "aspiración",
+   "B": "accesible",
+   "C": "disputa",
+   "D": "turbación"
+  },
+  "clave": "B",
+  "respuesta": "accesible"
+ },
+ {
+  "n": 411,
+  "pregunta": "ANTÓNIMO de acertado",
+  "opciones": {
+   "A": "erróneo",
+   "B": "furtivo",
+   "C": "contienda",
+   "D": "copioso"
+  },
+  "clave": "A",
+  "respuesta": "erróneo"
+ },
+ {
+  "n": 412,
+  "pregunta": "ANTÓNIMO de erróneo",
+  "opciones": {
+   "A": "anhelo",
+   "B": "denodado",
+   "C": "persistente",
+   "D": "acertado"
+  },
+  "clave": "D",
+  "respuesta": "acertado"
+ },
+ {
+  "n": 413,
+  "pregunta": "ANTÓNIMO de activo",
+  "opciones": {
+   "A": "valeroso",
+   "B": "inactivo",
+   "C": "reticente",
+   "D": "imparcial"
+  },
+  "clave": "B",
+  "respuesta": "inactivo"
+ },
+ {
+  "n": 414,
+  "pregunta": "ANTÓNIMO de inactivo",
+  "opciones": {
+   "A": "acertado",
+   "B": "escrupuloso",
+   "C": "gentil",
+   "D": "activo"
+  },
+  "clave": "D",
+  "respuesta": "activo"
+ },
+ {
+  "n": 415,
+  "pregunta": "ANTÓNIMO de afable",
+  "opciones": {
+   "A": "añejo",
+   "B": "ensalzar",
+   "C": "huraño",
+   "D": "miramiento"
+  },
+  "clave": "C",
+  "respuesta": "huraño"
+ },
+ {
+  "n": 416,
+  "pregunta": "ANTÓNIMO de huraño",
+  "opciones": {
+   "A": "vulnerar",
+   "B": "afable",
+   "C": "confiable",
+   "D": "deferencia"
+  },
+  "clave": "B",
+  "respuesta": "afable"
+ },
+ {
+  "n": 417,
+  "pregunta": "ANTÓNIMO de afirmar",
+  "opciones": {
+   "A": "aspiración",
+   "B": "negar",
+   "C": "objetivo",
+   "D": "imperturbable"
+  },
+  "clave": "B",
+  "respuesta": "negar"
+ },
+ {
+  "n": 418,
+  "pregunta": "ANTÓNIMO de negar",
+  "opciones": {
+   "A": "afirmar",
+   "B": "cumplir",
+   "C": "incorruptible",
+   "D": "especulación"
+  },
+  "clave": "A",
+  "respuesta": "afirmar"
+ },
+ {
+  "n": 419,
+  "pregunta": "ANTÓNIMO de agitado",
+  "opciones": {
+   "A": "investigar",
+   "B": "reticente",
+   "C": "despejado",
+   "D": "sereno"
+  },
+  "clave": "D",
+  "respuesta": "sereno"
+ },
+ {
+  "n": 420,
+  "pregunta": "ANTÓNIMO de sereno",
+  "opciones": {
+   "A": "agitado",
+   "B": "persistente",
+   "C": "cavilar",
+   "D": "incesante"
+  },
+  "clave": "A",
+  "respuesta": "agitado"
+ },
+ {
+  "n": 421,
+  "pregunta": "ANTÓNIMO de alegría",
+  "opciones": {
+   "A": "tristeza",
+   "B": "eminente",
+   "C": "amplio",
+   "D": "sondear"
+  },
+  "clave": "A",
+  "respuesta": "tristeza"
+ },
+ {
+  "n": 422,
+  "pregunta": "ANTÓNIMO de tristeza",
+  "opciones": {
+   "A": "próximo",
+   "B": "pugna",
+   "C": "alegría",
+   "D": "fundamentar"
+  },
+  "clave": "C",
+  "respuesta": "alegría"
+ },
+ {
+  "n": 423,
+  "pregunta": "ANTÓNIMO de altruista",
+  "opciones": {
+   "A": "desdén",
+   "B": "egoísta",
+   "C": "loor",
+   "D": "vasto"
+  },
+  "clave": "B",
+  "respuesta": "egoísta"
+ },
+ {
+  "n": 424,
+  "pregunta": "ANTÓNIMO de egoísta",
+  "opciones": {
+   "A": "persuasivo",
+   "B": "altruista",
+   "C": "reparar",
+   "D": "cuidadoso"
+  },
+  "clave": "B",
+  "respuesta": "altruista"
+ },
+ {
+  "n": 425,
+  "pregunta": "ANTÓNIMO de amplio",
+  "opciones": {
+   "A": "dispendioso",
+   "B": "magnánimo",
+   "C": "contienda",
+   "D": "estrecho"
+  },
+  "clave": "D",
+  "respuesta": "estrecho"
+ },
+ {
+  "n": 426,
+  "pregunta": "ANTÓNIMO de estrecho",
+  "opciones": {
+   "A": "amplio",
+   "B": "copioso",
+   "C": "minucioso",
+   "D": "laborioso"
+  },
+  "clave": "A",
+  "respuesta": "amplio"
+ },
+ {
+  "n": 427,
+  "pregunta": "ANTÓNIMO de análogo",
+  "opciones": {
+   "A": "diferente",
+   "B": "agravio",
+   "C": "encomio",
+   "D": "disentir"
+  },
+  "clave": "A",
+  "respuesta": "diferente"
+ },
+ {
+  "n": 428,
+  "pregunta": "ANTÓNIMO de diferente",
+  "opciones": {
+   "A": "coherente",
+   "B": "análogo",
+   "C": "indulgente",
+   "D": "exponer"
+  },
+  "clave": "B",
+  "respuesta": "análogo"
+ },
+ {
+  "n": 429,
+  "pregunta": "ANTÓNIMO de anterior",
+  "opciones": {
+   "A": "argumentar",
+   "B": "exponer",
+   "C": "posterior",
+   "D": "indagar"
+  },
+  "clave": "C",
+  "respuesta": "posterior"
+ },
+ {
+  "n": 430,
+  "pregunta": "ANTÓNIMO de posterior",
+  "opciones": {
+   "A": "amable",
+   "B": "inmediato",
+   "C": "vulnerar",
+   "D": "anterior"
+  },
+  "clave": "D",
+  "respuesta": "anterior"
+ },
+ {
+  "n": 431,
+  "pregunta": "ANTÓNIMO de apacible",
+  "opciones": {
+   "A": "turbulento",
+   "B": "apetecer",
+   "C": "tenaz",
+   "D": "apto"
+  },
+  "clave": "A",
+  "respuesta": "turbulento"
+ },
+ {
+  "n": 432,
+  "pregunta": "ANTÓNIMO de turbulento",
+  "opciones": {
+   "A": "contienda",
+   "B": "apacible",
+   "C": "sondear",
+   "D": "vulnerar"
+  },
+  "clave": "B",
+  "respuesta": "apacible"
+ },
+ {
+  "n": 433,
+  "pregunta": "ANTÓNIMO de apogeo",
+  "opciones": {
+   "A": "neutral",
+   "B": "congruente",
+   "C": "continuidad",
+   "D": "decadencia"
+  },
+  "clave": "D",
+  "respuesta": "decadencia"
+ },
+ {
+  "n": 434,
+  "pregunta": "ANTÓNIMO de decadencia",
+  "opciones": {
+   "A": "apogeo",
+   "B": "anhelar",
+   "C": "desconfianza",
+   "D": "exiguo"
+  },
+  "clave": "A",
+  "respuesta": "apogeo"
+ },
+ {
+  "n": 435,
+  "pregunta": "ANTÓNIMO de aprobación",
+  "opciones": {
+   "A": "colosal",
+   "B": "excluir",
+   "C": "íntegro",
+   "D": "reprobación"
+  },
+  "clave": "D",
+  "respuesta": "reprobación"
+ },
+ {
+  "n": 436,
+  "pregunta": "ANTÓNIMO de reprobación",
+  "opciones": {
+   "A": "exaltación",
+   "B": "aprobación",
+   "C": "deferencia",
+   "D": "aplicado"
+  },
+  "clave": "B",
+  "respuesta": "aprobación"
+ },
+ {
+  "n": 437,
+  "pregunta": "ANTÓNIMO de arduo",
+  "opciones": {
+   "A": "despejado",
+   "B": "empecinado",
+   "C": "sencillo",
+   "D": "aminorar"
+  },
+  "clave": "C",
+  "respuesta": "sencillo"
+ },
+ {
+  "n": 438,
+  "pregunta": "ANTÓNIMO de sencillo",
+  "opciones": {
+   "A": "terminante",
+   "B": "porfiado",
+   "C": "arduo",
+   "D": "ansiar"
+  },
+  "clave": "C",
+  "respuesta": "arduo"
+ },
+ {
+  "n": 439,
+  "pregunta": "ANTÓNIMO de arrogante",
+  "opciones": {
+   "A": "benévolo",
+   "B": "inducir",
+   "C": "alegar",
+   "D": "humilde"
+  },
+  "clave": "D",
+  "respuesta": "humilde"
+ },
+ {
+  "n": 440,
+  "pregunta": "ANTÓNIMO de humilde",
+  "opciones": {
+   "A": "hosco",
+   "B": "detallista",
+   "C": "arrogante",
+   "D": "desaire"
+  },
+  "clave": "C",
+  "respuesta": "arrogante"
+ },
+ {
+  "n": 441,
+  "pregunta": "ANTÓNIMO de ascender",
+  "opciones": {
+   "A": "vehemente",
+   "B": "descender",
+   "C": "preclaro",
+   "D": "reparar"
+  },
+  "clave": "B",
+  "respuesta": "descender"
+ },
+ {
+  "n": 442,
+  "pregunta": "ANTÓNIMO de descender",
+  "opciones": {
+   "A": "ensalzar",
+   "B": "ascender",
+   "C": "agudo",
+   "D": "atípico"
+  },
+  "clave": "B",
+  "respuesta": "ascender"
+ },
+ {
+  "n": 443,
+  "pregunta": "ANTÓNIMO de asentir",
+  "opciones": {
+   "A": "afable",
+   "B": "encomiar",
+   "C": "atenuar",
+   "D": "disentir"
+  },
+  "clave": "D",
+  "respuesta": "disentir"
+ },
+ {
+  "n": 444,
+  "pregunta": "ANTÓNIMO de disentir",
+  "opciones": {
+   "A": "asentir",
+   "B": "comedido",
+   "C": "prescindir",
+   "D": "productivo"
+  },
+  "clave": "A",
+  "respuesta": "asentir"
+ },
+ {
+  "n": 445,
+  "pregunta": "ANTÓNIMO de asiduidad",
+  "opciones": {
+   "A": "terco",
+   "B": "alteración",
+   "C": "inconstancia",
+   "D": "reflexionar"
+  },
+  "clave": "C",
+  "respuesta": "inconstancia"
+ },
+ {
+  "n": 446,
+  "pregunta": "ANTÓNIMO de inconstancia",
+  "opciones": {
+   "A": "audaz",
+   "B": "asiduidad",
+   "C": "inminente",
+   "D": "oportuno"
+  },
+  "clave": "B",
+  "respuesta": "asiduidad"
+ },
+ {
+  "n": 447,
+  "pregunta": "ANTÓNIMO de audaz",
+  "opciones": {
+   "A": "temeroso",
+   "B": "detallado",
+   "C": "gravoso",
+   "D": "fogoso"
+  },
+  "clave": "A",
+  "respuesta": "temeroso"
+ },
+ {
+  "n": 448,
+  "pregunta": "ANTÓNIMO de temeroso",
+  "opciones": {
+   "A": "fogoso",
+   "B": "audaz",
+   "C": "afrenta",
+   "D": "complicado"
+  },
+  "clave": "B",
+  "respuesta": "audaz"
+ },
+ {
+  "n": 449,
+  "pregunta": "ANTÓNIMO de aumentar",
+  "opciones": {
+   "A": "disminuir",
+   "B": "secreto",
+   "C": "anacrónico",
+   "D": "atípico"
+  },
+  "clave": "A",
+  "respuesta": "disminuir"
+ },
+ {
+  "n": 450,
+  "pregunta": "ANTÓNIMO de disminuir",
+  "opciones": {
+   "A": "aumentar",
+   "B": "prudente",
+   "C": "extraño",
+   "D": "sempiterno"
+  },
+  "clave": "A",
+  "respuesta": "aumentar"
+ },
+ {
+  "n": 451,
+  "pregunta": "ANTÓNIMO de auténtico",
+  "opciones": {
+   "A": "agudo",
+   "B": "vehemente",
+   "C": "falso",
+   "D": "sospecha"
+  },
+  "clave": "C",
+  "respuesta": "falso"
+ },
+ {
+  "n": 452,
+  "pregunta": "ANTÓNIMO de falso",
+  "opciones": {
+   "A": "veraz",
+   "B": "auténtico",
+   "C": "confirmar",
+   "D": "magnánimo"
+  },
+  "clave": "B",
+  "respuesta": "auténtico"
+ },
+ {
+  "n": 453,
+  "pregunta": "ANTÓNIMO de beneficioso",
+  "opciones": {
+   "A": "perjudicial",
+   "B": "reacio",
+   "C": "escrupuloso",
+   "D": "benevolente"
+  },
+  "clave": "A",
+  "respuesta": "perjudicial"
+ },
+ {
+  "n": 454,
+  "pregunta": "ANTÓNIMO de perjudicial",
+  "opciones": {
+   "A": "gentil",
+   "B": "atípico",
+   "C": "beneficioso",
+   "D": "íntegro"
+  },
+  "clave": "C",
+  "respuesta": "beneficioso"
+ },
+ {
+  "n": 455,
+  "pregunta": "ANTÓNIMO de benevolente",
+  "opciones": {
+   "A": "competente",
+   "B": "terco",
+   "C": "menosprecio",
+   "D": "malévolo"
+  },
+  "clave": "D",
+  "respuesta": "malévolo"
+ },
+ {
+  "n": 456,
+  "pregunta": "ANTÓNIMO de malévolo",
+  "opciones": {
+   "A": "benevolente",
+   "B": "deseo",
+   "C": "acertado",
+   "D": "prescindir"
+  },
+  "clave": "A",
+  "respuesta": "benevolente"
+ },
+ {
+  "n": 457,
+  "pregunta": "ANTÓNIMO de brillante",
+  "opciones": {
+   "A": "probo",
+   "B": "dispendioso",
+   "C": "opaco",
+   "D": "extraño"
+  },
+  "clave": "C",
+  "respuesta": "opaco"
+ },
+ {
+  "n": 458,
+  "pregunta": "ANTÓNIMO de opaco",
+  "opciones": {
+   "A": "brillante",
+   "B": "continuidad",
+   "C": "denodado",
+   "D": "argumentar"
+  },
+  "clave": "A",
+  "respuesta": "brillante"
+ },
+ {
+  "n": 459,
+  "pregunta": "ANTÓNIMO de calma",
+  "opciones": {
+   "A": "notable",
+   "B": "eludir",
+   "C": "modesto",
+   "D": "agitación"
+  },
+  "clave": "D",
+  "respuesta": "agitación"
+ },
+ {
+  "n": 460,
+  "pregunta": "ANTÓNIMO de agitación",
+  "opciones": {
+   "A": "lucha",
+   "B": "evitar",
+   "C": "enorme",
+   "D": "calma"
+  },
+  "clave": "D",
+  "respuesta": "calma"
+ },
+ {
+  "n": 461,
+  "pregunta": "ANTÓNIMO de capaz",
+  "opciones": {
+   "A": "presunción",
+   "B": "inepto",
+   "C": "caro",
+   "D": "gentil"
+  },
+  "clave": "B",
+  "respuesta": "inepto"
+ },
+ {
+  "n": 462,
+  "pregunta": "ANTÓNIMO de inepto",
+  "opciones": {
+   "A": "excepcional",
+   "B": "sacudida",
+   "C": "solícito",
+   "D": "capaz"
+  },
+  "clave": "D",
+  "respuesta": "capaz"
+ },
+ {
+  "n": 463,
+  "pregunta": "ANTÓNIMO de cercano",
+  "opciones": {
+   "A": "alegar",
+   "B": "anómalo",
+   "C": "lejano",
+   "D": "atinado"
+  },
+  "clave": "C",
+  "respuesta": "lejano"
+ },
+ {
+  "n": 464,
+  "pregunta": "ANTÓNIMO de lejano",
+  "opciones": {
+   "A": "sagaz",
+   "B": "cercano",
+   "C": "renuente",
+   "D": "lacónico"
+  },
+  "clave": "B",
+  "respuesta": "cercano"
+ },
+ {
+  "n": 465,
+  "pregunta": "ANTÓNIMO de claridad",
+  "opciones": {
+   "A": "próximo",
+   "B": "oscuridad",
+   "C": "cumplir",
+   "D": "aseverar"
+  },
+  "clave": "B",
+  "respuesta": "oscuridad"
+ },
+ {
+  "n": 466,
+  "pregunta": "ANTÓNIMO de oscuridad",
+  "opciones": {
+   "A": "atenuar",
+   "B": "aducir",
+   "C": "claridad",
+   "D": "acatar"
+  },
+  "clave": "C",
+  "respuesta": "claridad"
+ },
+ {
+  "n": 467,
+  "pregunta": "ANTÓNIMO de coherente",
+  "opciones": {
+   "A": "disentir",
+   "B": "laborioso",
+   "C": "benévolo",
+   "D": "incoherente"
+  },
+  "clave": "D",
+  "respuesta": "incoherente"
+ },
+ {
+  "n": 468,
+  "pregunta": "ANTÓNIMO de incoherente",
+  "opciones": {
+   "A": "coherente",
+   "B": "validar",
+   "C": "limitado",
+   "D": "neutral"
+  },
+  "clave": "A",
+  "respuesta": "coherente"
+ },
+ {
+  "n": 469,
+  "pregunta": "ANTÓNIMO de complejo",
+  "opciones": {
+   "A": "simple",
+   "B": "restituir",
+   "C": "loor",
+   "D": "transgredir"
+  },
+  "clave": "A",
+  "respuesta": "simple"
+ },
+ {
+  "n": 470,
+  "pregunta": "ANTÓNIMO de simple",
+  "opciones": {
+   "A": "fogoso",
+   "B": "transgredir",
+   "C": "complejo",
+   "D": "reacio"
+  },
+  "clave": "C",
+  "respuesta": "complejo"
+ },
+ {
+  "n": 471,
+  "pregunta": "ANTÓNIMO de concordia",
+  "opciones": {
+   "A": "inmediato",
+   "B": "apto",
+   "C": "discordia",
+   "D": "facundo"
+  },
+  "clave": "C",
+  "respuesta": "discordia"
+ },
+ {
+  "n": 472,
+  "pregunta": "ANTÓNIMO de discordia",
+  "opciones": {
+   "A": "encomio",
+   "B": "cordial",
+   "C": "concordia",
+   "D": "dispendioso"
+  },
+  "clave": "C",
+  "respuesta": "concordia"
+ },
+ {
+  "n": 473,
+  "pregunta": "ANTÓNIMO de confiable",
+  "opciones": {
+   "A": "objetivo",
+   "B": "afable",
+   "C": "poco fiable",
+   "D": "huraño"
+  },
+  "clave": "C",
+  "respuesta": "poco fiable"
+ },
+ {
+  "n": 474,
+  "pregunta": "ANTÓNIMO de poco fiable",
+  "opciones": {
+   "A": "perpetuo",
+   "B": "perspicaz",
+   "C": "confiable",
+   "D": "congruente"
+  },
+  "clave": "C",
+  "respuesta": "confiable"
+ },
+ {
+  "n": 475,
+  "pregunta": "ANTÓNIMO de consciente",
+  "opciones": {
+   "A": "cortés",
+   "B": "corroborar",
+   "C": "inconsciente",
+   "D": "confiable"
+  },
+  "clave": "C",
+  "respuesta": "inconsciente"
+ },
+ {
+  "n": 476,
+  "pregunta": "ANTÓNIMO de inconsciente",
+  "opciones": {
+   "A": "consciente",
+   "B": "coherente",
+   "C": "respetar",
+   "D": "caro"
+  },
+  "clave": "A",
+  "respuesta": "consciente"
+ },
+ {
+  "n": 477,
+  "pregunta": "ANTÓNIMO de conservar",
+  "opciones": {
+   "A": "fiable",
+   "B": "escrutar",
+   "C": "destruir",
+   "D": "empecinado"
+  },
+  "clave": "C",
+  "respuesta": "destruir"
+ },
+ {
+  "n": 478,
+  "pregunta": "ANTÓNIMO de destruir",
+  "opciones": {
+   "A": "intrépido",
+   "B": "funesto",
+   "C": "argüir",
+   "D": "conservar"
+  },
+  "clave": "D",
+  "respuesta": "conservar"
+ },
+ {
+  "n": 479,
+  "pregunta": "ANTÓNIMO de constructivo",
+  "opciones": {
+   "A": "modesto",
+   "B": "desdeño",
+   "C": "destructivo",
+   "D": "imparcial"
+  },
+  "clave": "C",
+  "respuesta": "destructivo"
+ },
+ {
+  "n": 480,
+  "pregunta": "ANTÓNIMO de destructivo",
+  "opciones": {
+   "A": "caduco",
+   "B": "conjetura",
+   "C": "constructivo",
+   "D": "vehemente"
+  },
+  "clave": "C",
+  "respuesta": "constructivo"
+ },
+ {
+  "n": 481,
+  "pregunta": "ANTÓNIMO de contiguo",
+  "opciones": {
+   "A": "miramiento",
+   "B": "disputa",
+   "C": "distante",
+   "D": "modesto"
+  },
+  "clave": "C",
+  "respuesta": "distante"
+ },
+ {
+  "n": 482,
+  "pregunta": "ANTÓNIMO de distante",
+  "opciones": {
+   "A": "contiguo",
+   "B": "competente",
+   "C": "persistente",
+   "D": "amplio"
+  },
+  "clave": "A",
+  "respuesta": "contiguo"
+ },
+ {
+  "n": 483,
+  "pregunta": "ANTÓNIMO de continuo",
+  "opciones": {
+   "A": "incesante",
+   "B": "intermitente",
+   "C": "impetuoso",
+   "D": "indulgente"
+  },
+  "clave": "B",
+  "respuesta": "intermitente"
+ },
+ {
+  "n": 484,
+  "pregunta": "ANTÓNIMO de intermitente",
+  "opciones": {
+   "A": "apremiante",
+   "B": "continuo",
+   "C": "resuelto",
+   "D": "elogiar"
+  },
+  "clave": "B",
+  "respuesta": "continuo"
+ },
+ {
+  "n": 485,
+  "pregunta": "ANTÓNIMO de cordial",
+  "opciones": {
+   "A": "escaso",
+   "B": "hostil",
+   "C": "cercano",
+   "D": "razonar"
+  },
+  "clave": "B",
+  "respuesta": "hostil"
+ },
+ {
+  "n": 486,
+  "pregunta": "ANTÓNIMO de hostil",
+  "opciones": {
+   "A": "cordial",
+   "B": "sosegado",
+   "C": "preclaro",
+   "D": "elogiar"
+  },
+  "clave": "A",
+  "respuesta": "cordial"
+ },
+ {
+  "n": 487,
+  "pregunta": "ANTÓNIMO de credulidad",
+  "opciones": {
+   "A": "conciso",
+   "B": "apasionado",
+   "C": "cumplir",
+   "D": "incredulidad"
+  },
+  "clave": "D",
+  "respuesta": "incredulidad"
+ },
+ {
+  "n": 488,
+  "pregunta": "ANTÓNIMO de incredulidad",
+  "opciones": {
+   "A": "preclaro",
+   "B": "decidido",
+   "C": "credulidad",
+   "D": "obstinado"
+  },
+  "clave": "C",
+  "respuesta": "credulidad"
+ },
+ {
+  "n": 489,
+  "pregunta": "ANTÓNIMO de cruel",
+  "opciones": {
+   "A": "valeroso",
+   "B": "compasivo",
+   "C": "honesto",
+   "D": "colosal"
+  },
+  "clave": "B",
+  "respuesta": "compasivo"
+ },
+ {
+  "n": 490,
+  "pregunta": "ANTÓNIMO de compasivo",
+  "opciones": {
+   "A": "indemnizar",
+   "B": "cruel",
+   "C": "menosprecio",
+   "D": "difícil"
+  },
+  "clave": "B",
+  "respuesta": "cruel"
+ },
+ {
+  "n": 491,
+  "pregunta": "ANTÓNIMO de débil",
+  "opciones": {
+   "A": "ambigüedad",
+   "B": "robusto",
+   "C": "arcaico",
+   "D": "atenuar"
+  },
+  "clave": "B",
+  "respuesta": "robusto"
+ },
+ {
+  "n": 492,
+  "pregunta": "ANTÓNIMO de robusto",
+  "opciones": {
+   "A": "débil",
+   "B": "suposición",
+   "C": "sostener",
+   "D": "rumiar"
+  },
+  "clave": "A",
+  "respuesta": "débil"
+ },
+ {
+  "n": 493,
+  "pregunta": "ANTÓNIMO de decadente",
+  "opciones": {
+   "A": "incesante",
+   "B": "dilatado",
+   "C": "floreciente",
+   "D": "meditar"
+  },
+  "clave": "C",
+  "respuesta": "floreciente"
+ },
+ {
+  "n": 494,
+  "pregunta": "ANTÓNIMO de floreciente",
+  "opciones": {
+   "A": "perturbación",
+   "B": "cauto",
+   "C": "decadente",
+   "D": "forzamiento"
+  },
+  "clave": "C",
+  "respuesta": "decadente"
+ },
+ {
+  "n": 495,
+  "pregunta": "ANTÓNIMO de decente",
+  "opciones": {
+   "A": "someterse",
+   "B": "refrendar",
+   "C": "indecente",
+   "D": "omitir"
+  },
+  "clave": "C",
+  "respuesta": "indecente"
+ },
+ {
+  "n": 496,
+  "pregunta": "ANTÓNIMO de indecente",
+  "opciones": {
+   "A": "cordial",
+   "B": "decente",
+   "C": "afirmar",
+   "D": "decidido"
+  },
+  "clave": "B",
+  "respuesta": "decente"
+ },
+ {
+  "n": 497,
+  "pregunta": "ANTÓNIMO de defender",
+  "opciones": {
+   "A": "atacar",
+   "B": "prevención",
+   "C": "franco",
+   "D": "disuadir"
+  },
+  "clave": "A",
+  "respuesta": "atacar"
+ },
+ {
+  "n": 498,
+  "pregunta": "ANTÓNIMO de atacar",
+  "opciones": {
+   "A": "corroborar",
+   "B": "circunspecto",
+   "C": "inteligente",
+   "D": "defender"
+  },
+  "clave": "D",
+  "respuesta": "defender"
+ },
+ {
+  "n": 499,
+  "pregunta": "ANTÓNIMO de deliberado",
+  "opciones": {
+   "A": "involuntario",
+   "B": "inteligente",
+   "C": "disentir",
+   "D": "persuadir"
+  },
+  "clave": "A",
+  "respuesta": "involuntario"
+ },
+ {
+  "n": 500,
+  "pregunta": "ANTÓNIMO de involuntario",
+  "opciones": {
+   "A": "apremio",
+   "B": "deliberado",
+   "C": "sucinto",
+   "D": "limitado"
+  },
+  "clave": "B",
+  "respuesta": "deliberado"
+ }
+]

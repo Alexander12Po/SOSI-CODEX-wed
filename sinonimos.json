@@ -1,0 +1,6002 @@
+[
+ {
+  "n": 1,
+  "pregunta": "SINÓNIMO de abundante",
+  "opciones": {
+   "A": "copioso",
+   "B": "transitorio",
+   "C": "débil",
+   "D": "salubre"
+  },
+  "clave": "A",
+  "respuesta": "copioso"
+ },
+ {
+  "n": 2,
+  "pregunta": "SINÓNIMO de copioso",
+  "opciones": {
+   "A": "disuadir",
+   "B": "afirmar",
+   "C": "abundante",
+   "D": "tácito"
+  },
+  "clave": "C",
+  "respuesta": "abundante"
+ },
+ {
+  "n": 3,
+  "pregunta": "SINÓNIMO de copioso",
+  "opciones": {
+   "A": "eficiente",
+   "B": "aparecer",
+   "C": "breve",
+   "D": "cuantioso"
+  },
+  "clave": "D",
+  "respuesta": "cuantioso"
+ },
+ {
+  "n": 4,
+  "pregunta": "SINÓNIMO de cuantioso",
+  "opciones": {
+   "A": "intermitente",
+   "B": "copioso",
+   "C": "excesivo",
+   "D": "coherente"
+  },
+  "clave": "B",
+  "respuesta": "copioso"
+ },
+ {
+  "n": 5,
+  "pregunta": "SINÓNIMO de cuantioso",
+  "opciones": {
+   "A": "tenaz",
+   "B": "mediocre",
+   "C": "unánime",
+   "D": "profuso"
+  },
+  "clave": "D",
+  "respuesta": "profuso"
+ },
+ {
+  "n": 6,
+  "pregunta": "SINÓNIMO de profuso",
+  "opciones": {
+   "A": "confiado",
+   "B": "cuantioso",
+   "C": "expansión",
+   "D": "elogiar"
+  },
+  "clave": "B",
+  "respuesta": "cuantioso"
+ },
+ {
+  "n": 7,
+  "pregunta": "SINÓNIMO de profuso",
+  "opciones": {
+   "A": "simultáneo",
+   "B": "numeroso",
+   "C": "involuntario",
+   "D": "diligente"
+  },
+  "clave": "B",
+  "respuesta": "numeroso"
+ },
+ {
+  "n": 8,
+  "pregunta": "SINÓNIMO de numeroso",
+  "opciones": {
+   "A": "profuso",
+   "B": "vigente",
+   "C": "obsoleto",
+   "D": "ambiguo"
+  },
+  "clave": "A",
+  "respuesta": "profuso"
+ },
+ {
+  "n": 9,
+  "pregunta": "SINÓNIMO de acatar",
+  "opciones": {
+   "A": "permisivo",
+   "B": "sólido",
+   "C": "racional",
+   "D": "obedecer"
+  },
+  "clave": "D",
+  "respuesta": "obedecer"
+ },
+ {
+  "n": 10,
+  "pregunta": "SINÓNIMO de obedecer",
+  "opciones": {
+   "A": "fidedigno",
+   "B": "acatar",
+   "C": "dócil",
+   "D": "insignificante"
+  },
+  "clave": "B",
+  "respuesta": "acatar"
+ },
+ {
+  "n": 11,
+  "pregunta": "SINÓNIMO de obedecer",
+  "opciones": {
+   "A": "expansión",
+   "B": "cumplir",
+   "C": "concordia",
+   "D": "laborioso"
+  },
+  "clave": "B",
+  "respuesta": "cumplir"
+ },
+ {
+  "n": 12,
+  "pregunta": "SINÓNIMO de cumplir",
+  "opciones": {
+   "A": "descender",
+   "B": "subestimar",
+   "C": "obedecer",
+   "D": "jovial"
+  },
+  "clave": "C",
+  "respuesta": "obedecer"
+ },
+ {
+  "n": 13,
+  "pregunta": "SINÓNIMO de cumplir",
+  "opciones": {
+   "A": "perjudicial",
+   "B": "respetar",
+   "C": "democrático",
+   "D": "transparente"
+  },
+  "clave": "B",
+  "respuesta": "respetar"
+ },
+ {
+  "n": 14,
+  "pregunta": "SINÓNIMO de respetar",
+  "opciones": {
+   "A": "inmediato",
+   "B": "acertado",
+   "C": "cumplir",
+   "D": "sosiego"
+  },
+  "clave": "C",
+  "respuesta": "cumplir"
+ },
+ {
+  "n": 15,
+  "pregunta": "SINÓNIMO de respetar",
+  "opciones": {
+   "A": "someterse",
+   "B": "prolijo",
+   "C": "corrupto",
+   "D": "habitual"
+  },
+  "clave": "A",
+  "respuesta": "someterse"
+ },
+ {
+  "n": 16,
+  "pregunta": "SINÓNIMO de someterse",
+  "opciones": {
+   "A": "continuo",
+   "B": "egregio",
+   "C": "fracaso",
+   "D": "respetar"
+  },
+  "clave": "D",
+  "respuesta": "respetar"
+ },
+ {
+  "n": 17,
+  "pregunta": "SINÓNIMO de acertado",
+  "opciones": {
+   "A": "atinado",
+   "B": "monótono",
+   "C": "negligente",
+   "D": "justicia"
+  },
+  "clave": "A",
+  "respuesta": "atinado"
+ },
+ {
+  "n": 18,
+  "pregunta": "SINÓNIMO de atinado",
+  "opciones": {
+   "A": "acertado",
+   "B": "desdicha",
+   "C": "implícito",
+   "D": "inepto"
+  },
+  "clave": "A",
+  "respuesta": "acertado"
+ },
+ {
+  "n": 19,
+  "pregunta": "SINÓNIMO de atinado",
+  "opciones": {
+   "A": "reprobable",
+   "B": "opaco",
+   "C": "idéntico",
+   "D": "adecuado"
+  },
+  "clave": "D",
+  "respuesta": "adecuado"
+ },
+ {
+  "n": 20,
+  "pregunta": "SINÓNIMO de adecuado",
+  "opciones": {
+   "A": "atinado",
+   "B": "robusto",
+   "C": "estimar",
+   "D": "armar"
+  },
+  "clave": "A",
+  "respuesta": "atinado"
+ },
+ {
+  "n": 21,
+  "pregunta": "SINÓNIMO de adecuado",
+  "opciones": {
+   "A": "interior",
+   "B": "aumentar",
+   "C": "impasible",
+   "D": "pertinente"
+  },
+  "clave": "D",
+  "respuesta": "pertinente"
+ },
+ {
+  "n": 22,
+  "pregunta": "SINÓNIMO de pertinente",
+  "opciones": {
+   "A": "alterado",
+   "B": "adecuado",
+   "C": "meticuloso",
+   "D": "borroso"
+  },
+  "clave": "B",
+  "respuesta": "adecuado"
+ },
+ {
+  "n": 23,
+  "pregunta": "SINÓNIMO de pertinente",
+  "opciones": {
+   "A": "oportuno",
+   "B": "eximir",
+   "C": "fértil",
+   "D": "desacierto"
+  },
+  "clave": "A",
+  "respuesta": "oportuno"
+ },
+ {
+  "n": 24,
+  "pregunta": "SINÓNIMO de oportuno",
+  "opciones": {
+   "A": "disentir",
+   "B": "pertinente",
+   "C": "duradero",
+   "D": "meritorio"
+  },
+  "clave": "B",
+  "respuesta": "pertinente"
+ },
+ {
+  "n": 25,
+  "pregunta": "SINÓNIMO de afable",
+  "opciones": {
+   "A": "confundir",
+   "B": "amable",
+   "C": "insensato",
+   "D": "afirmar"
+  },
+  "clave": "B",
+  "respuesta": "amable"
+ },
+ {
+  "n": 26,
+  "pregunta": "SINÓNIMO de amable",
+  "opciones": {
+   "A": "afable",
+   "B": "arrogante",
+   "C": "tolerante",
+   "D": "censurar"
+  },
+  "clave": "A",
+  "respuesta": "afable"
+ },
+ {
+  "n": 27,
+  "pregunta": "SINÓNIMO de amable",
+  "opciones": {
+   "A": "cordial",
+   "B": "pesado",
+   "C": "arrogante",
+   "D": "calma"
+  },
+  "clave": "A",
+  "respuesta": "cordial"
+ },
+ {
+  "n": 28,
+  "pregunta": "SINÓNIMO de cordial",
+  "opciones": {
+   "A": "audaz",
+   "B": "asiduidad",
+   "C": "honrado",
+   "D": "amable"
+  },
+  "clave": "D",
+  "respuesta": "amable"
+ },
+ {
+  "n": 29,
+  "pregunta": "SINÓNIMO de cordial",
+  "opciones": {
+   "A": "cortés",
+   "B": "vanidoso",
+   "C": "sólido",
+   "D": "confiado"
+  },
+  "clave": "A",
+  "respuesta": "cortés"
+ },
+ {
+  "n": 30,
+  "pregunta": "SINÓNIMO de cortés",
+  "opciones": {
+   "A": "tenaz",
+   "B": "perjudicial",
+   "C": "cordial",
+   "D": "temeroso"
+  },
+  "clave": "C",
+  "respuesta": "cordial"
+ },
+ {
+  "n": 31,
+  "pregunta": "SINÓNIMO de cortés",
+  "opciones": {
+   "A": "gentil",
+   "B": "impaciente",
+   "C": "sincero",
+   "D": "exterior"
+  },
+  "clave": "A",
+  "respuesta": "gentil"
+ },
+ {
+  "n": 32,
+  "pregunta": "SINÓNIMO de gentil",
+  "opciones": {
+   "A": "contiguo",
+   "B": "cortés",
+   "C": "inferior",
+   "D": "escaso"
+  },
+  "clave": "B",
+  "respuesta": "cortés"
+ },
+ {
+  "n": 33,
+  "pregunta": "SINÓNIMO de afán",
+  "opciones": {
+   "A": "parcial",
+   "B": "exacto",
+   "C": "previsible",
+   "D": "anhelo"
+  },
+  "clave": "D",
+  "respuesta": "anhelo"
+ },
+ {
+  "n": 34,
+  "pregunta": "SINÓNIMO de anhelo",
+  "opciones": {
+   "A": "yermo",
+   "B": "perjudicial",
+   "C": "sensato",
+   "D": "afán"
+  },
+  "clave": "D",
+  "respuesta": "afán"
+ },
+ {
+  "n": 35,
+  "pregunta": "SINÓNIMO de anhelo",
+  "opciones": {
+   "A": "vil",
+   "B": "heterogéneo",
+   "C": "deseo",
+   "D": "justicia"
+  },
+  "clave": "C",
+  "respuesta": "deseo"
+ },
+ {
+  "n": 36,
+  "pregunta": "SINÓNIMO de deseo",
+  "opciones": {
+   "A": "distinto",
+   "B": "anhelo",
+   "C": "asentir",
+   "D": "inherente"
+  },
+  "clave": "B",
+  "respuesta": "anhelo"
+ },
+ {
+  "n": 37,
+  "pregunta": "SINÓNIMO de deseo",
+  "opciones": {
+   "A": "dispuesto",
+   "B": "inflexible",
+   "C": "aspiración",
+   "D": "reforzar"
+  },
+  "clave": "C",
+  "respuesta": "aspiración"
+ },
+ {
+  "n": 38,
+  "pregunta": "SINÓNIMO de aspiración",
+  "opciones": {
+   "A": "obsoleto",
+   "B": "unánime",
+   "C": "deseo",
+   "D": "aumentar"
+  },
+  "clave": "C",
+  "respuesta": "deseo"
+ },
+ {
+  "n": 39,
+  "pregunta": "SINÓNIMO de aspiración",
+  "opciones": {
+   "A": "ansia",
+   "B": "pesado",
+   "C": "explícito",
+   "D": "confiado"
+  },
+  "clave": "A",
+  "respuesta": "ansia"
+ },
+ {
+  "n": 40,
+  "pregunta": "SINÓNIMO de ansia",
+  "opciones": {
+   "A": "conciso",
+   "B": "próspero",
+   "C": "regular",
+   "D": "aspiración"
+  },
+  "clave": "D",
+  "respuesta": "aspiración"
+ },
+ {
+  "n": 41,
+  "pregunta": "SINÓNIMO de agravio",
+  "opciones": {
+   "A": "tácito",
+   "B": "ofensa",
+   "C": "eminente",
+   "D": "acierto"
+  },
+  "clave": "B",
+  "respuesta": "ofensa"
+ },
+ {
+  "n": 42,
+  "pregunta": "SINÓNIMO de ofensa",
+  "opciones": {
+   "A": "impreciso",
+   "B": "conservar",
+   "C": "acierto",
+   "D": "agravio"
+  },
+  "clave": "D",
+  "respuesta": "agravio"
+ },
+ {
+  "n": 43,
+  "pregunta": "SINÓNIMO de ofensa",
+  "opciones": {
+   "A": "tácito",
+   "B": "injuria",
+   "C": "parcial",
+   "D": "distante"
+  },
+  "clave": "B",
+  "respuesta": "injuria"
+ },
+ {
+  "n": 44,
+  "pregunta": "SINÓNIMO de injuria",
+  "opciones": {
+   "A": "destruir",
+   "B": "temerario",
+   "C": "ofensa",
+   "D": "apacible"
+  },
+  "clave": "C",
+  "respuesta": "ofensa"
+ },
+ {
+  "n": 45,
+  "pregunta": "SINÓNIMO de injuria",
+  "opciones": {
+   "A": "borroso",
+   "B": "ultraje",
+   "C": "ineficaz",
+   "D": "obligatorio"
+  },
+  "clave": "B",
+  "respuesta": "ultraje"
+ },
+ {
+  "n": 46,
+  "pregunta": "SINÓNIMO de ultraje",
+  "opciones": {
+   "A": "injuria",
+   "B": "divergente",
+   "C": "deshonesto",
+   "D": "insensato"
+  },
+  "clave": "A",
+  "respuesta": "injuria"
+ },
+ {
+  "n": 47,
+  "pregunta": "SINÓNIMO de ultraje",
+  "opciones": {
+   "A": "pesado",
+   "B": "inestable",
+   "C": "afrenta",
+   "D": "ordenado"
+  },
+  "clave": "C",
+  "respuesta": "afrenta"
+ },
+ {
+  "n": 48,
+  "pregunta": "SINÓNIMO de afrenta",
+  "opciones": {
+   "A": "ultraje",
+   "B": "flexible",
+   "C": "posterior",
+   "D": "disuadir"
+  },
+  "clave": "A",
+  "respuesta": "ultraje"
+ },
+ {
+  "n": 49,
+  "pregunta": "SINÓNIMO de alabanza",
+  "opciones": {
+   "A": "relativo",
+   "B": "desacierto",
+   "C": "elogio",
+   "D": "incluir"
+  },
+  "clave": "C",
+  "respuesta": "elogio"
+ },
+ {
+  "n": 50,
+  "pregunta": "SINÓNIMO de elogio",
+  "opciones": {
+   "A": "imprevisible",
+   "B": "sagaz",
+   "C": "íntegro",
+   "D": "alabanza"
+  },
+  "clave": "D",
+  "respuesta": "alabanza"
+ },
+ {
+  "n": 51,
+  "pregunta": "SINÓNIMO de elogio",
+  "opciones": {
+   "A": "frágil",
+   "B": "encomio",
+   "C": "receptivo",
+   "D": "reacio"
+  },
+  "clave": "B",
+  "respuesta": "encomio"
+ },
+ {
+  "n": 52,
+  "pregunta": "SINÓNIMO de encomio",
+  "opciones": {
+   "A": "revelar",
+   "B": "análogo",
+   "C": "elogio",
+   "D": "desaparecer"
+  },
+  "clave": "C",
+  "respuesta": "elogio"
+ },
+ {
+  "n": 53,
+  "pregunta": "SINÓNIMO de encomio",
+  "opciones": {
+   "A": "cordial",
+   "B": "diligente",
+   "C": "huraño",
+   "D": "loor"
+  },
+  "clave": "D",
+  "respuesta": "loor"
+ },
+ {
+  "n": 54,
+  "pregunta": "SINÓNIMO de loor",
+  "opciones": {
+   "A": "conceder",
+   "B": "favorable",
+   "C": "encomio",
+   "D": "estimar"
+  },
+  "clave": "C",
+  "respuesta": "encomio"
+ },
+ {
+  "n": 55,
+  "pregunta": "SINÓNIMO de loor",
+  "opciones": {
+   "A": "exaltación",
+   "B": "apócrifo",
+   "C": "misericordioso",
+   "D": "hermético"
+  },
+  "clave": "A",
+  "respuesta": "exaltación"
+ },
+ {
+  "n": 56,
+  "pregunta": "SINÓNIMO de exaltación",
+  "opciones": {
+   "A": "constructivo",
+   "B": "retroceso",
+   "C": "loor",
+   "D": "íntegro"
+  },
+  "clave": "C",
+  "respuesta": "loor"
+ },
+ {
+  "n": 57,
+  "pregunta": "SINÓNIMO de alegar",
+  "opciones": {
+   "A": "yermo",
+   "B": "desaseado",
+   "C": "expreso",
+   "D": "aducir"
+  },
+  "clave": "D",
+  "respuesta": "aducir"
+ },
+ {
+  "n": 58,
+  "pregunta": "SINÓNIMO de aducir",
+  "opciones": {
+   "A": "alegar",
+   "B": "irresponsable",
+   "C": "robusto",
+   "D": "infortunio"
+  },
+  "clave": "A",
+  "respuesta": "alegar"
+ },
+ {
+  "n": 59,
+  "pregunta": "SINÓNIMO de aducir",
+  "opciones": {
+   "A": "insuficiente",
+   "B": "obligar",
+   "C": "argumentar",
+   "D": "humilde"
+  },
+  "clave": "C",
+  "respuesta": "argumentar"
+ },
+ {
+  "n": 60,
+  "pregunta": "SINÓNIMO de argumentar",
+  "opciones": {
+   "A": "mejorar",
+   "B": "coherente",
+   "C": "temerario",
+   "D": "aducir"
+  },
+  "clave": "D",
+  "respuesta": "aducir"
+ },
+ {
+  "n": 61,
+  "pregunta": "SINÓNIMO de argumentar",
+  "opciones": {
+   "A": "exponer",
+   "B": "estimar",
+   "C": "receptivo",
+   "D": "decidir"
+  },
+  "clave": "A",
+  "respuesta": "exponer"
+ },
+ {
+  "n": 62,
+  "pregunta": "SINÓNIMO de exponer",
+  "opciones": {
+   "A": "estimar",
+   "B": "extenso",
+   "C": "argumentar",
+   "D": "impreciso"
+  },
+  "clave": "C",
+  "respuesta": "argumentar"
+ },
+ {
+  "n": 63,
+  "pregunta": "SINÓNIMO de exponer",
+  "opciones": {
+   "A": "temporal",
+   "B": "simple",
+   "C": "acierto",
+   "D": "sostener"
+  },
+  "clave": "D",
+  "respuesta": "sostener"
+ },
+ {
+  "n": 64,
+  "pregunta": "SINÓNIMO de sostener",
+  "opciones": {
+   "A": "remoto",
+   "B": "exponer",
+   "C": "compasivo",
+   "D": "descender"
+  },
+  "clave": "B",
+  "respuesta": "exponer"
+ },
+ {
+  "n": 65,
+  "pregunta": "SINÓNIMO de aliviar",
+  "opciones": {
+   "A": "público",
+   "B": "mitigar",
+   "C": "insuficiente",
+   "D": "imprevisible"
+  },
+  "clave": "B",
+  "respuesta": "mitigar"
+ },
+ {
+  "n": 66,
+  "pregunta": "SINÓNIMO de mitigar",
+  "opciones": {
+   "A": "poco fiable",
+   "B": "aliviar",
+   "C": "oscuridad",
+   "D": "obsoleto"
+  },
+  "clave": "B",
+  "respuesta": "aliviar"
+ },
+ {
+  "n": 67,
+  "pregunta": "SINÓNIMO de mitigar",
+  "opciones": {
+   "A": "precoz",
+   "B": "resistente",
+   "C": "paliar",
+   "D": "tardío"
+  },
+  "clave": "C",
+  "respuesta": "paliar"
+ },
+ {
+  "n": 68,
+  "pregunta": "SINÓNIMO de paliar",
+  "opciones": {
+   "A": "sosiego",
+   "B": "yermo",
+   "C": "mitigar",
+   "D": "intrépido"
+  },
+  "clave": "C",
+  "respuesta": "mitigar"
+ },
+ {
+  "n": 69,
+  "pregunta": "SINÓNIMO de paliar",
+  "opciones": {
+   "A": "egregio",
+   "B": "atenuar",
+   "C": "desacierto",
+   "D": "generoso"
+  },
+  "clave": "B",
+  "respuesta": "atenuar"
+ },
+ {
+  "n": 70,
+  "pregunta": "SINÓNIMO de atenuar",
+  "opciones": {
+   "A": "refinado",
+   "B": "paliar",
+   "C": "inestable",
+   "D": "incredulidad"
+  },
+  "clave": "B",
+  "respuesta": "paliar"
+ },
+ {
+  "n": 71,
+  "pregunta": "SINÓNIMO de atenuar",
+  "opciones": {
+   "A": "incluir",
+   "B": "aminorar",
+   "C": "conciso",
+   "D": "concordia"
+  },
+  "clave": "B",
+  "respuesta": "aminorar"
+ },
+ {
+  "n": 72,
+  "pregunta": "SINÓNIMO de aminorar",
+  "opciones": {
+   "A": "inverosímil",
+   "B": "atenuar",
+   "C": "tristeza",
+   "D": "lejano"
+  },
+  "clave": "B",
+  "respuesta": "atenuar"
+ },
+ {
+  "n": 73,
+  "pregunta": "SINÓNIMO de ambigüedad",
+  "opciones": {
+   "A": "obsoleto",
+   "B": "íntegro",
+   "C": "simple",
+   "D": "imprecisión"
+  },
+  "clave": "D",
+  "respuesta": "imprecisión"
+ },
+ {
+  "n": 74,
+  "pregunta": "SINÓNIMO de imprecisión",
+  "opciones": {
+   "A": "ambigüedad",
+   "B": "desdicha",
+   "C": "censurar",
+   "D": "tristeza"
+  },
+  "clave": "A",
+  "respuesta": "ambigüedad"
+ },
+ {
+  "n": 75,
+  "pregunta": "SINÓNIMO de imprecisión",
+  "opciones": {
+   "A": "suficiente",
+   "B": "valiente",
+   "C": "vaguedad",
+   "D": "descuidado"
+  },
+  "clave": "C",
+  "respuesta": "vaguedad"
+ },
+ {
+  "n": 76,
+  "pregunta": "SINÓNIMO de vaguedad",
+  "opciones": {
+   "A": "huraño",
+   "B": "justicia",
+   "C": "imprecisión",
+   "D": "meticuloso"
+  },
+  "clave": "C",
+  "respuesta": "imprecisión"
+ },
+ {
+  "n": 77,
+  "pregunta": "SINÓNIMO de vaguedad",
+  "opciones": {
+   "A": "indeterminación",
+   "B": "sincero",
+   "C": "perenne",
+   "D": "benevolente"
+  },
+  "clave": "A",
+  "respuesta": "indeterminación"
+ },
+ {
+  "n": 78,
+  "pregunta": "SINÓNIMO de indeterminación",
+  "opciones": {
+   "A": "reprobación",
+   "B": "vaguedad",
+   "C": "disuadir",
+   "D": "aparecer"
+  },
+  "clave": "B",
+  "respuesta": "vaguedad"
+ },
+ {
+  "n": 79,
+  "pregunta": "SINÓNIMO de indeterminación",
+  "opciones": {
+   "A": "disminuir",
+   "B": "equivocidad",
+   "C": "cortés",
+   "D": "derrochador"
+  },
+  "clave": "B",
+  "respuesta": "equivocidad"
+ },
+ {
+  "n": 80,
+  "pregunta": "SINÓNIMO de equivocidad",
+  "opciones": {
+   "A": "confiable",
+   "B": "obligar",
+   "C": "indeterminación",
+   "D": "innovador"
+  },
+  "clave": "C",
+  "respuesta": "indeterminación"
+ },
+ {
+  "n": 81,
+  "pregunta": "SINÓNIMO de amplio",
+  "opciones": {
+   "A": "extenso",
+   "B": "posterior",
+   "C": "inflexible",
+   "D": "modesto"
+  },
+  "clave": "A",
+  "respuesta": "extenso"
+ },
+ {
+  "n": 82,
+  "pregunta": "SINÓNIMO de extenso",
+  "opciones": {
+   "A": "previsible",
+   "B": "impaciente",
+   "C": "amplio",
+   "D": "destruir"
+  },
+  "clave": "C",
+  "respuesta": "amplio"
+ },
+ {
+  "n": 83,
+  "pregunta": "SINÓNIMO de extenso",
+  "opciones": {
+   "A": "tácito",
+   "B": "vasto",
+   "C": "relativo",
+   "D": "perenne"
+  },
+  "clave": "B",
+  "respuesta": "vasto"
+ },
+ {
+  "n": 84,
+  "pregunta": "SINÓNIMO de vasto",
+  "opciones": {
+   "A": "independiente",
+   "B": "extenso",
+   "C": "democrático",
+   "D": "opaco"
+  },
+  "clave": "B",
+  "respuesta": "extenso"
+ },
+ {
+  "n": 85,
+  "pregunta": "SINÓNIMO de vasto",
+  "opciones": {
+   "A": "dilatado",
+   "B": "independiente",
+   "C": "inconsciente",
+   "D": "descortés"
+  },
+  "clave": "A",
+  "respuesta": "dilatado"
+ },
+ {
+  "n": 86,
+  "pregunta": "SINÓNIMO de dilatado",
+  "opciones": {
+   "A": "inactivo",
+   "B": "vasto",
+   "C": "tácito",
+   "D": "racional"
+  },
+  "clave": "B",
+  "respuesta": "vasto"
+ },
+ {
+  "n": 87,
+  "pregunta": "SINÓNIMO de dilatado",
+  "opciones": {
+   "A": "arrogante",
+   "B": "insignificante",
+   "C": "espacioso",
+   "D": "impasible"
+  },
+  "clave": "C",
+  "respuesta": "espacioso"
+ },
+ {
+  "n": 88,
+  "pregunta": "SINÓNIMO de espacioso",
+  "opciones": {
+   "A": "inflexible",
+   "B": "dispuesto",
+   "C": "útil",
+   "D": "dilatado"
+  },
+  "clave": "D",
+  "respuesta": "dilatado"
+ },
+ {
+  "n": 89,
+  "pregunta": "SINÓNIMO de anhelar",
+  "opciones": {
+   "A": "desear",
+   "B": "indecente",
+   "C": "noble",
+   "D": "modesto"
+  },
+  "clave": "A",
+  "respuesta": "desear"
+ },
+ {
+  "n": 90,
+  "pregunta": "SINÓNIMO de desear",
+  "opciones": {
+   "A": "transparente",
+   "B": "ratificar",
+   "C": "anhelar",
+   "D": "ingenuo"
+  },
+  "clave": "C",
+  "respuesta": "anhelar"
+ },
+ {
+  "n": 91,
+  "pregunta": "SINÓNIMO de desear",
+  "opciones": {
+   "A": "sagaz",
+   "B": "asentir",
+   "C": "ansiar",
+   "D": "compasivo"
+  },
+  "clave": "C",
+  "respuesta": "ansiar"
+ },
+ {
+  "n": 92,
+  "pregunta": "SINÓNIMO de ansiar",
+  "opciones": {
+   "A": "aprobación",
+   "B": "censurar",
+   "C": "desear",
+   "D": "decadencia"
+  },
+  "clave": "C",
+  "respuesta": "desear"
+ },
+ {
+  "n": 93,
+  "pregunta": "SINÓNIMO de ansiar",
+  "opciones": {
+   "A": "borroso",
+   "B": "apetecer",
+   "C": "accesible",
+   "D": "simple"
+  },
+  "clave": "B",
+  "respuesta": "apetecer"
+ },
+ {
+  "n": 94,
+  "pregunta": "SINÓNIMO de apetecer",
+  "opciones": {
+   "A": "inofensivo",
+   "B": "ansiar",
+   "C": "profundo",
+   "D": "rebelde"
+  },
+  "clave": "B",
+  "respuesta": "ansiar"
+ },
+ {
+  "n": 95,
+  "pregunta": "SINÓNIMO de apetecer",
+  "opciones": {
+   "A": "sencillo",
+   "B": "elevado",
+   "C": "ambicionar",
+   "D": "transparente"
+  },
+  "clave": "C",
+  "respuesta": "ambicionar"
+ },
+ {
+  "n": 96,
+  "pregunta": "SINÓNIMO de ambicionar",
+  "opciones": {
+   "A": "censurar",
+   "B": "apetecer",
+   "C": "frugal",
+   "D": "conciso"
+  },
+  "clave": "B",
+  "respuesta": "apetecer"
+ },
+ {
+  "n": 97,
+  "pregunta": "SINÓNIMO de anómalo",
+  "opciones": {
+   "A": "irregular",
+   "B": "indulgente",
+   "C": "temeroso",
+   "D": "hostil"
+  },
+  "clave": "A",
+  "respuesta": "irregular"
+ },
+ {
+  "n": 98,
+  "pregunta": "SINÓNIMO de irregular",
+  "opciones": {
+   "A": "infortunio",
+   "B": "alterado",
+   "C": "anómalo",
+   "D": "elogiar"
+  },
+  "clave": "C",
+  "respuesta": "anómalo"
+ },
+ {
+  "n": 99,
+  "pregunta": "SINÓNIMO de irregular",
+  "opciones": {
+   "A": "emancipar",
+   "B": "defender",
+   "C": "sencillo",
+   "D": "atípico"
+  },
+  "clave": "D",
+  "respuesta": "atípico"
+ },
+ {
+  "n": 100,
+  "pregunta": "SINÓNIMO de atípico",
+  "opciones": {
+   "A": "minoría",
+   "B": "voluntario",
+   "C": "irregular",
+   "D": "privado"
+  },
+  "clave": "C",
+  "respuesta": "irregular"
+ },
+ {
+  "n": 101,
+  "pregunta": "SINÓNIMO de atípico",
+  "opciones": {
+   "A": "extraño",
+   "B": "tardío",
+   "C": "confiable",
+   "D": "honesto"
+  },
+  "clave": "A",
+  "respuesta": "extraño"
+ },
+ {
+  "n": 102,
+  "pregunta": "SINÓNIMO de extraño",
+  "opciones": {
+   "A": "atípico",
+   "B": "regular",
+   "C": "amplio",
+   "D": "taciturno"
+  },
+  "clave": "A",
+  "respuesta": "atípico"
+ },
+ {
+  "n": 103,
+  "pregunta": "SINÓNIMO de extraño",
+  "opciones": {
+   "A": "obsoleto",
+   "B": "excepcional",
+   "C": "acuerdo",
+   "D": "revelar"
+  },
+  "clave": "B",
+  "respuesta": "excepcional"
+ },
+ {
+  "n": 104,
+  "pregunta": "SINÓNIMO de excepcional",
+  "opciones": {
+   "A": "ligero",
+   "B": "irrefutable",
+   "C": "extraño",
+   "D": "reforzar"
+  },
+  "clave": "C",
+  "respuesta": "extraño"
+ },
+ {
+  "n": 105,
+  "pregunta": "SINÓNIMO de apacible",
+  "opciones": {
+   "A": "oneroso",
+   "B": "sereno",
+   "C": "involuntario",
+   "D": "afable"
+  },
+  "clave": "B",
+  "respuesta": "sereno"
+ },
+ {
+  "n": 106,
+  "pregunta": "SINÓNIMO de sereno",
+  "opciones": {
+   "A": "apacible",
+   "B": "expansión",
+   "C": "protegido",
+   "D": "inepto"
+  },
+  "clave": "A",
+  "respuesta": "apacible"
+ },
+ {
+  "n": 107,
+  "pregunta": "SINÓNIMO de sereno",
+  "opciones": {
+   "A": "ilícito",
+   "B": "ilimitado",
+   "C": "restringir",
+   "D": "tranquilo"
+  },
+  "clave": "D",
+  "respuesta": "tranquilo"
+ },
+ {
+  "n": 108,
+  "pregunta": "SINÓNIMO de tranquilo",
+  "opciones": {
+   "A": "adverso",
+   "B": "sereno",
+   "C": "ocultar",
+   "D": "denegar"
+  },
+  "clave": "B",
+  "respuesta": "sereno"
+ },
+ {
+  "n": 109,
+  "pregunta": "SINÓNIMO de tranquilo",
+  "opciones": {
+   "A": "acuerdo",
+   "B": "sosegado",
+   "C": "modesto",
+   "D": "impasible"
+  },
+  "clave": "B",
+  "respuesta": "sosegado"
+ },
+ {
+  "n": 110,
+  "pregunta": "SINÓNIMO de sosegado",
+  "opciones": {
+   "A": "nítido",
+   "B": "tranquilo",
+   "C": "severo",
+   "D": "generoso"
+  },
+  "clave": "B",
+  "respuesta": "tranquilo"
+ },
+ {
+  "n": 111,
+  "pregunta": "SINÓNIMO de sosegado",
+  "opciones": {
+   "A": "idéntico",
+   "B": "plácido",
+   "C": "revelar",
+   "D": "audaz"
+  },
+  "clave": "B",
+  "respuesta": "plácido"
+ },
+ {
+  "n": 112,
+  "pregunta": "SINÓNIMO de plácido",
+  "opciones": {
+   "A": "descender",
+   "B": "sosegado",
+   "C": "robusto",
+   "D": "privado"
+  },
+  "clave": "B",
+  "respuesta": "sosegado"
+ },
+ {
+  "n": 113,
+  "pregunta": "SINÓNIMO de apremiante",
+  "opciones": {
+   "A": "urgente",
+   "B": "efímero",
+   "C": "distinto",
+   "D": "minoría"
+  },
+  "clave": "A",
+  "respuesta": "urgente"
+ },
+ {
+  "n": 114,
+  "pregunta": "SINÓNIMO de urgente",
+  "opciones": {
+   "A": "constructivo",
+   "B": "apremiante",
+   "C": "sagaz",
+   "D": "holgazán"
+  },
+  "clave": "B",
+  "respuesta": "apremiante"
+ },
+ {
+  "n": 115,
+  "pregunta": "SINÓNIMO de urgente",
+  "opciones": {
+   "A": "disentir",
+   "B": "inaplazable",
+   "C": "ordenado",
+   "D": "confiado"
+  },
+  "clave": "B",
+  "respuesta": "inaplazable"
+ },
+ {
+  "n": 116,
+  "pregunta": "SINÓNIMO de inaplazable",
+  "opciones": {
+   "A": "urgente",
+   "B": "ilimitado",
+   "C": "inquietud",
+   "D": "complejo"
+  },
+  "clave": "A",
+  "respuesta": "urgente"
+ },
+ {
+  "n": 117,
+  "pregunta": "SINÓNIMO de inaplazable",
+  "opciones": {
+   "A": "armar",
+   "B": "perentorio",
+   "C": "beneficioso",
+   "D": "acertado"
+  },
+  "clave": "B",
+  "respuesta": "perentorio"
+ },
+ {
+  "n": 118,
+  "pregunta": "SINÓNIMO de perentorio",
+  "opciones": {
+   "A": "frágil",
+   "B": "íntegro",
+   "C": "inaplazable",
+   "D": "eminente"
+  },
+  "clave": "C",
+  "respuesta": "inaplazable"
+ },
+ {
+  "n": 119,
+  "pregunta": "SINÓNIMO de perentorio",
+  "opciones": {
+   "A": "destructivo",
+   "B": "inofensivo",
+   "C": "imperioso",
+   "D": "decadente"
+  },
+  "clave": "C",
+  "respuesta": "imperioso"
+ },
+ {
+  "n": 120,
+  "pregunta": "SINÓNIMO de imperioso",
+  "opciones": {
+   "A": "habitual",
+   "B": "adverso",
+   "C": "perentorio",
+   "D": "mayoría"
+  },
+  "clave": "C",
+  "respuesta": "perentorio"
+ },
+ {
+  "n": 121,
+  "pregunta": "SINÓNIMO de arduo",
+  "opciones": {
+   "A": "complejo",
+   "B": "difícil",
+   "C": "decadente",
+   "D": "dispuesto"
+  },
+  "clave": "B",
+  "respuesta": "difícil"
+ },
+ {
+  "n": 122,
+  "pregunta": "SINÓNIMO de difícil",
+  "opciones": {
+   "A": "lícito",
+   "B": "fortuna",
+   "C": "honrado",
+   "D": "arduo"
+  },
+  "clave": "D",
+  "respuesta": "arduo"
+ },
+ {
+  "n": 123,
+  "pregunta": "SINÓNIMO de difícil",
+  "opciones": {
+   "A": "amplio",
+   "B": "ilícito",
+   "C": "laborioso",
+   "D": "complejo"
+  },
+  "clave": "C",
+  "respuesta": "laborioso"
+ },
+ {
+  "n": 124,
+  "pregunta": "SINÓNIMO de laborioso",
+  "opciones": {
+   "A": "tenue",
+   "B": "contracción",
+   "C": "decadencia",
+   "D": "difícil"
+  },
+  "clave": "D",
+  "respuesta": "difícil"
+ },
+ {
+  "n": 125,
+  "pregunta": "SINÓNIMO de laborioso",
+  "opciones": {
+   "A": "permanente",
+   "B": "previsible",
+   "C": "penoso",
+   "D": "alegría"
+  },
+  "clave": "C",
+  "respuesta": "penoso"
+ },
+ {
+  "n": 126,
+  "pregunta": "SINÓNIMO de penoso",
+  "opciones": {
+   "A": "desacierto",
+   "B": "expansión",
+   "C": "excesivo",
+   "D": "laborioso"
+  },
+  "clave": "D",
+  "respuesta": "laborioso"
+ },
+ {
+  "n": 127,
+  "pregunta": "SINÓNIMO de penoso",
+  "opciones": {
+   "A": "complicado",
+   "B": "invisible",
+   "C": "obsoleto",
+   "D": "ampliar"
+  },
+  "clave": "A",
+  "respuesta": "complicado"
+ },
+ {
+  "n": 128,
+  "pregunta": "SINÓNIMO de complicado",
+  "opciones": {
+   "A": "penoso",
+   "B": "audaz",
+   "C": "ocultar",
+   "D": "unánime"
+  },
+  "clave": "A",
+  "respuesta": "penoso"
+ },
+ {
+  "n": 129,
+  "pregunta": "SINÓNIMO de argüir",
+  "opciones": {
+   "A": "impertinente",
+   "B": "razonar",
+   "C": "divergente",
+   "D": "difundir"
+  },
+  "clave": "B",
+  "respuesta": "razonar"
+ },
+ {
+  "n": 130,
+  "pregunta": "SINÓNIMO de razonar",
+  "opciones": {
+   "A": "argüir",
+   "B": "meticuloso",
+   "C": "generoso",
+   "D": "eficiente"
+  },
+  "clave": "A",
+  "respuesta": "argüir"
+ },
+ {
+  "n": 131,
+  "pregunta": "SINÓNIMO de razonar",
+  "opciones": {
+   "A": "modesto",
+   "B": "ligero",
+   "C": "alegar",
+   "D": "cobarde"
+  },
+  "clave": "C",
+  "respuesta": "alegar"
+ },
+ {
+  "n": 132,
+  "pregunta": "SINÓNIMO de alegar",
+  "opciones": {
+   "A": "torpeza",
+   "B": "salubre",
+   "C": "razonar",
+   "D": "distorsionar"
+  },
+  "clave": "C",
+  "respuesta": "razonar"
+ },
+ {
+  "n": 133,
+  "pregunta": "SINÓNIMO de aducir",
+  "opciones": {
+   "A": "sencillo",
+   "B": "fundamentar",
+   "C": "regular",
+   "D": "anterior"
+  },
+  "clave": "B",
+  "respuesta": "fundamentar"
+ },
+ {
+  "n": 134,
+  "pregunta": "SINÓNIMO de fundamentar",
+  "opciones": {
+   "A": "desaseado",
+   "B": "aducir",
+   "C": "refinado",
+   "D": "genuino"
+  },
+  "clave": "B",
+  "respuesta": "aducir"
+ },
+ {
+  "n": 135,
+  "pregunta": "SINÓNIMO de aseverar",
+  "opciones": {
+   "A": "asiduidad",
+   "B": "afirmar",
+   "C": "inútil",
+   "D": "sosiego"
+  },
+  "clave": "B",
+  "respuesta": "afirmar"
+ },
+ {
+  "n": 136,
+  "pregunta": "SINÓNIMO de afirmar",
+  "opciones": {
+   "A": "aseverar",
+   "B": "revelar",
+   "C": "decadencia",
+   "D": "destreza"
+  },
+  "clave": "A",
+  "respuesta": "aseverar"
+ },
+ {
+  "n": 137,
+  "pregunta": "SINÓNIMO de afirmar",
+  "opciones": {
+   "A": "próspero",
+   "B": "caótico",
+   "C": "extenso",
+   "D": "declarar"
+  },
+  "clave": "D",
+  "respuesta": "declarar"
+ },
+ {
+  "n": 138,
+  "pregunta": "SINÓNIMO de declarar",
+  "opciones": {
+   "A": "desavenencia",
+   "B": "afirmar",
+   "C": "racional",
+   "D": "perenne"
+  },
+  "clave": "B",
+  "respuesta": "afirmar"
+ },
+ {
+  "n": 139,
+  "pregunta": "SINÓNIMO de declarar",
+  "opciones": {
+   "A": "descender",
+   "B": "suficiente",
+   "C": "previsible",
+   "D": "sostener"
+  },
+  "clave": "D",
+  "respuesta": "sostener"
+ },
+ {
+  "n": 140,
+  "pregunta": "SINÓNIMO de sostener",
+  "opciones": {
+   "A": "mezquino",
+   "B": "capaz",
+   "C": "arrogante",
+   "D": "declarar"
+  },
+  "clave": "D",
+  "respuesta": "declarar"
+ },
+ {
+  "n": 141,
+  "pregunta": "SINÓNIMO de sostener",
+  "opciones": {
+   "A": "insalubre",
+   "B": "asegurar",
+   "C": "reforzar",
+   "D": "puntual"
+  },
+  "clave": "B",
+  "respuesta": "asegurar"
+ },
+ {
+  "n": 142,
+  "pregunta": "SINÓNIMO de asegurar",
+  "opciones": {
+   "A": "sobreestimar",
+   "B": "sostener",
+   "C": "tolerante",
+   "D": "mentiroso"
+  },
+  "clave": "B",
+  "respuesta": "sostener"
+ },
+ {
+  "n": 143,
+  "pregunta": "SINÓNIMO de asiduidad",
+  "opciones": {
+   "A": "insólito",
+   "B": "flexible",
+   "C": "descortés",
+   "D": "constancia"
+  },
+  "clave": "D",
+  "respuesta": "constancia"
+ },
+ {
+  "n": 144,
+  "pregunta": "SINÓNIMO de constancia",
+  "opciones": {
+   "A": "asiduidad",
+   "B": "confiado",
+   "C": "reacio",
+   "D": "esclarecer"
+  },
+  "clave": "A",
+  "respuesta": "asiduidad"
+ },
+ {
+  "n": 145,
+  "pregunta": "SINÓNIMO de constancia",
+  "opciones": {
+   "A": "imparcial",
+   "B": "pusilánime",
+   "C": "interior",
+   "D": "perseverancia"
+  },
+  "clave": "D",
+  "respuesta": "perseverancia"
+ },
+ {
+  "n": 146,
+  "pregunta": "SINÓNIMO de perseverancia",
+  "opciones": {
+   "A": "pulcro",
+   "B": "constancia",
+   "C": "ratificar",
+   "D": "conceder"
+  },
+  "clave": "B",
+  "respuesta": "constancia"
+ },
+ {
+  "n": 147,
+  "pregunta": "SINÓNIMO de perseverancia",
+  "opciones": {
+   "A": "refutable",
+   "B": "empeorar",
+   "C": "refinado",
+   "D": "regularidad"
+  },
+  "clave": "D",
+  "respuesta": "regularidad"
+ },
+ {
+  "n": 148,
+  "pregunta": "SINÓNIMO de regularidad",
+  "opciones": {
+   "A": "rectificar",
+   "B": "perseverancia",
+   "C": "aclarar",
+   "D": "exterior"
+  },
+  "clave": "B",
+  "respuesta": "perseverancia"
+ },
+ {
+  "n": 149,
+  "pregunta": "SINÓNIMO de regularidad",
+  "opciones": {
+   "A": "limitado",
+   "B": "ambiguo",
+   "C": "continuidad",
+   "D": "turbulento"
+  },
+  "clave": "C",
+  "respuesta": "continuidad"
+ },
+ {
+  "n": 150,
+  "pregunta": "SINÓNIMO de continuidad",
+  "opciones": {
+   "A": "defender",
+   "B": "regularidad",
+   "C": "duradero",
+   "D": "despreciar"
+  },
+  "clave": "B",
+  "respuesta": "regularidad"
+ },
+ {
+  "n": 151,
+  "pregunta": "SINÓNIMO de astuto",
+  "opciones": {
+   "A": "sagaz",
+   "B": "ligero",
+   "C": "indulgente",
+   "D": "anterior"
+  },
+  "clave": "A",
+  "respuesta": "sagaz"
+ },
+ {
+  "n": 152,
+  "pregunta": "SINÓNIMO de sagaz",
+  "opciones": {
+   "A": "imprevisible",
+   "B": "abundante",
+   "C": "astuto",
+   "D": "lucidez"
+  },
+  "clave": "C",
+  "respuesta": "astuto"
+ },
+ {
+  "n": 153,
+  "pregunta": "SINÓNIMO de sagaz",
+  "opciones": {
+   "A": "involuntario",
+   "B": "inofensivo",
+   "C": "claridad",
+   "D": "perspicaz"
+  },
+  "clave": "D",
+  "respuesta": "perspicaz"
+ },
+ {
+  "n": 154,
+  "pregunta": "SINÓNIMO de perspicaz",
+  "opciones": {
+   "A": "destreza",
+   "B": "sagaz",
+   "C": "injusticia",
+   "D": "sólido"
+  },
+  "clave": "B",
+  "respuesta": "sagaz"
+ },
+ {
+  "n": 155,
+  "pregunta": "SINÓNIMO de perspicaz",
+  "opciones": {
+   "A": "urbano",
+   "B": "hábil",
+   "C": "aprobación",
+   "D": "enriquecer"
+  },
+  "clave": "B",
+  "respuesta": "hábil"
+ },
+ {
+  "n": 156,
+  "pregunta": "SINÓNIMO de hábil",
+  "opciones": {
+   "A": "confiable",
+   "B": "implacable",
+   "C": "gratuito",
+   "D": "perspicaz"
+  },
+  "clave": "D",
+  "respuesta": "perspicaz"
+ },
+ {
+  "n": 157,
+  "pregunta": "SINÓNIMO de hábil",
+  "opciones": {
+   "A": "taimado",
+   "B": "expreso",
+   "C": "transparente",
+   "D": "excesivo"
+  },
+  "clave": "A",
+  "respuesta": "taimado"
+ },
+ {
+  "n": 158,
+  "pregunta": "SINÓNIMO de taimado",
+  "opciones": {
+   "A": "ilícito",
+   "B": "hábil",
+   "C": "tácito",
+   "D": "arrogante"
+  },
+  "clave": "B",
+  "respuesta": "hábil"
+ },
+ {
+  "n": 159,
+  "pregunta": "SINÓNIMO de austero",
+  "opciones": {
+   "A": "apócrifo",
+   "B": "destruir",
+   "C": "sobrio",
+   "D": "ligero"
+  },
+  "clave": "C",
+  "respuesta": "sobrio"
+ },
+ {
+  "n": 160,
+  "pregunta": "SINÓNIMO de sobrio",
+  "opciones": {
+   "A": "responsable",
+   "B": "austero",
+   "C": "perenne",
+   "D": "yermo"
+  },
+  "clave": "B",
+  "respuesta": "austero"
+ },
+ {
+  "n": 161,
+  "pregunta": "SINÓNIMO de sobrio",
+  "opciones": {
+   "A": "justicia",
+   "B": "moderado",
+   "C": "vacilar",
+   "D": "mezquino"
+  },
+  "clave": "B",
+  "respuesta": "moderado"
+ },
+ {
+  "n": 162,
+  "pregunta": "SINÓNIMO de moderado",
+  "opciones": {
+   "A": "inaccesible",
+   "B": "sobrio",
+   "C": "desamparado",
+   "D": "aprobación"
+  },
+  "clave": "B",
+  "respuesta": "sobrio"
+ },
+ {
+  "n": 163,
+  "pregunta": "SINÓNIMO de moderado",
+  "opciones": {
+   "A": "frugal",
+   "B": "cordial",
+   "C": "lícito",
+   "D": "oneroso"
+  },
+  "clave": "A",
+  "respuesta": "frugal"
+ },
+ {
+  "n": 164,
+  "pregunta": "SINÓNIMO de frugal",
+  "opciones": {
+   "A": "moderado",
+   "B": "humilde",
+   "C": "urbano",
+   "D": "auténtico"
+  },
+  "clave": "A",
+  "respuesta": "moderado"
+ },
+ {
+  "n": 165,
+  "pregunta": "SINÓNIMO de frugal",
+  "opciones": {
+   "A": "frágil",
+   "B": "sencillo",
+   "C": "restringir",
+   "D": "monótono"
+  },
+  "clave": "B",
+  "respuesta": "sencillo"
+ },
+ {
+  "n": 166,
+  "pregunta": "SINÓNIMO de sencillo",
+  "opciones": {
+   "A": "frugal",
+   "B": "impuntual",
+   "C": "misericordioso",
+   "D": "hostil"
+  },
+  "clave": "A",
+  "respuesta": "frugal"
+ },
+ {
+  "n": 167,
+  "pregunta": "SINÓNIMO de benevolente",
+  "opciones": {
+   "A": "impertinente",
+   "B": "insensato",
+   "C": "censurar",
+   "D": "benévolo"
+  },
+  "clave": "D",
+  "respuesta": "benévolo"
+ },
+ {
+  "n": 168,
+  "pregunta": "SINÓNIMO de benévolo",
+  "opciones": {
+   "A": "conservador",
+   "B": "destructivo",
+   "C": "insalubre",
+   "D": "benevolente"
+  },
+  "clave": "D",
+  "respuesta": "benevolente"
+ },
+ {
+  "n": 169,
+  "pregunta": "SINÓNIMO de benévolo",
+  "opciones": {
+   "A": "insalubre",
+   "B": "involuntario",
+   "C": "indulgente",
+   "D": "diferente"
+  },
+  "clave": "C",
+  "respuesta": "indulgente"
+ },
+ {
+  "n": 170,
+  "pregunta": "SINÓNIMO de indulgente",
+  "opciones": {
+   "A": "prudente",
+   "B": "temeroso",
+   "C": "benévolo",
+   "D": "concordia"
+  },
+  "clave": "C",
+  "respuesta": "benévolo"
+ },
+ {
+  "n": 171,
+  "pregunta": "SINÓNIMO de indulgente",
+  "opciones": {
+   "A": "magnánimo",
+   "B": "despreciar",
+   "C": "avaro",
+   "D": "acuerdo"
+  },
+  "clave": "A",
+  "respuesta": "magnánimo"
+ },
+ {
+  "n": 172,
+  "pregunta": "SINÓNIMO de magnánimo",
+  "opciones": {
+   "A": "indulgente",
+   "B": "irregular",
+   "C": "subestimar",
+   "D": "conservador"
+  },
+  "clave": "A",
+  "respuesta": "indulgente"
+ },
+ {
+  "n": 173,
+  "pregunta": "SINÓNIMO de magnánimo",
+  "opciones": {
+   "A": "estable",
+   "B": "favorable",
+   "C": "compasivo",
+   "D": "permanente"
+  },
+  "clave": "C",
+  "respuesta": "compasivo"
+ },
+ {
+  "n": 174,
+  "pregunta": "SINÓNIMO de compasivo",
+  "opciones": {
+   "A": "insólito",
+   "B": "inquietud",
+   "C": "magnánimo",
+   "D": "sencillo"
+  },
+  "clave": "C",
+  "respuesta": "magnánimo"
+ },
+ {
+  "n": 175,
+  "pregunta": "SINÓNIMO de cauto",
+  "opciones": {
+   "A": "visible",
+   "B": "obsoleto",
+   "C": "impertinente",
+   "D": "prudente"
+  },
+  "clave": "D",
+  "respuesta": "prudente"
+ },
+ {
+  "n": 176,
+  "pregunta": "SINÓNIMO de prudente",
+  "opciones": {
+   "A": "alegría",
+   "B": "afirmar",
+   "C": "floreciente",
+   "D": "cauto"
+  },
+  "clave": "D",
+  "respuesta": "cauto"
+ },
+ {
+  "n": 177,
+  "pregunta": "SINÓNIMO de prudente",
+  "opciones": {
+   "A": "capaz",
+   "B": "superior",
+   "C": "descender",
+   "D": "precavido"
+  },
+  "clave": "D",
+  "respuesta": "precavido"
+ },
+ {
+  "n": 178,
+  "pregunta": "SINÓNIMO de precavido",
+  "opciones": {
+   "A": "descortés",
+   "B": "perjudicial",
+   "C": "involuntario",
+   "D": "prudente"
+  },
+  "clave": "D",
+  "respuesta": "prudente"
+ },
+ {
+  "n": 179,
+  "pregunta": "SINÓNIMO de precavido",
+  "opciones": {
+   "A": "inactivo",
+   "B": "circunspecto",
+   "C": "esclarecer",
+   "D": "impasible"
+  },
+  "clave": "B",
+  "respuesta": "circunspecto"
+ },
+ {
+  "n": 180,
+  "pregunta": "SINÓNIMO de circunspecto",
+  "opciones": {
+   "A": "posterior",
+   "B": "hostil",
+   "C": "insensato",
+   "D": "precavido"
+  },
+  "clave": "D",
+  "respuesta": "precavido"
+ },
+ {
+  "n": 181,
+  "pregunta": "SINÓNIMO de circunspecto",
+  "opciones": {
+   "A": "difundir",
+   "B": "tristeza",
+   "C": "cuidadoso",
+   "D": "confiado"
+  },
+  "clave": "C",
+  "respuesta": "cuidadoso"
+ },
+ {
+  "n": 182,
+  "pregunta": "SINÓNIMO de cuidadoso",
+  "opciones": {
+   "A": "benevolente",
+   "B": "asiduidad",
+   "C": "circunspecto",
+   "D": "activo"
+  },
+  "clave": "C",
+  "respuesta": "circunspecto"
+ },
+ {
+  "n": 183,
+  "pregunta": "SINÓNIMO de cavilar",
+  "opciones": {
+   "A": "modesto",
+   "B": "denegar",
+   "C": "imprevisible",
+   "D": "meditar"
+  },
+  "clave": "D",
+  "respuesta": "meditar"
+ },
+ {
+  "n": 184,
+  "pregunta": "SINÓNIMO de meditar",
+  "opciones": {
+   "A": "cavilar",
+   "B": "nocivo",
+   "C": "noble",
+   "D": "estrecho"
+  },
+  "clave": "A",
+  "respuesta": "cavilar"
+ },
+ {
+  "n": 185,
+  "pregunta": "SINÓNIMO de meditar",
+  "opciones": {
+   "A": "reflexionar",
+   "B": "adverso",
+   "C": "protegido",
+   "D": "generoso"
+  },
+  "clave": "A",
+  "respuesta": "reflexionar"
+ },
+ {
+  "n": 186,
+  "pregunta": "SINÓNIMO de reflexionar",
+  "opciones": {
+   "A": "protegido",
+   "B": "meditar",
+   "C": "constructivo",
+   "D": "negar"
+  },
+  "clave": "B",
+  "respuesta": "meditar"
+ },
+ {
+  "n": 187,
+  "pregunta": "SINÓNIMO de reflexionar",
+  "opciones": {
+   "A": "confundir",
+   "B": "desavenencia",
+   "C": "rumiar",
+   "D": "acertado"
+  },
+  "clave": "C",
+  "respuesta": "rumiar"
+ },
+ {
+  "n": 188,
+  "pregunta": "SINÓNIMO de rumiar",
+  "opciones": {
+   "A": "cercano",
+   "B": "intermitente",
+   "C": "reflexionar",
+   "D": "exterior"
+  },
+  "clave": "C",
+  "respuesta": "reflexionar"
+ },
+ {
+  "n": 189,
+  "pregunta": "SINÓNIMO de rumiar",
+  "opciones": {
+   "A": "acierto",
+   "B": "obligatorio",
+   "C": "robusto",
+   "D": "pensar"
+  },
+  "clave": "D",
+  "respuesta": "pensar"
+ },
+ {
+  "n": 190,
+  "pregunta": "SINÓNIMO de pensar",
+  "opciones": {
+   "A": "rígido",
+   "B": "sincero",
+   "C": "anterior",
+   "D": "rumiar"
+  },
+  "clave": "D",
+  "respuesta": "rumiar"
+ },
+ {
+  "n": 191,
+  "pregunta": "SINÓNIMO de coacción",
+  "opciones": {
+   "A": "descuidado",
+   "B": "insólito",
+   "C": "sincero",
+   "D": "presión"
+  },
+  "clave": "D",
+  "respuesta": "presión"
+ },
+ {
+  "n": 192,
+  "pregunta": "SINÓNIMO de presión",
+  "opciones": {
+   "A": "claridad",
+   "B": "refinado",
+   "C": "coacción",
+   "D": "desaseado"
+  },
+  "clave": "C",
+  "respuesta": "coacción"
+ },
+ {
+  "n": 193,
+  "pregunta": "SINÓNIMO de presión",
+  "opciones": {
+   "A": "eminente",
+   "B": "decadencia",
+   "C": "deliberado",
+   "D": "apremio"
+  },
+  "clave": "D",
+  "respuesta": "apremio"
+ },
+ {
+  "n": 194,
+  "pregunta": "SINÓNIMO de apremio",
+  "opciones": {
+   "A": "aparecer",
+   "B": "parcial",
+   "C": "presión",
+   "D": "voluntario"
+  },
+  "clave": "C",
+  "respuesta": "presión"
+ },
+ {
+  "n": 195,
+  "pregunta": "SINÓNIMO de apremio",
+  "opciones": {
+   "A": "intimidación",
+   "B": "decidir",
+   "C": "real",
+   "D": "ventura"
+  },
+  "clave": "A",
+  "respuesta": "intimidación"
+ },
+ {
+  "n": 196,
+  "pregunta": "SINÓNIMO de intimidación",
+  "opciones": {
+   "A": "cruel",
+   "B": "inconstancia",
+   "C": "apremio",
+   "D": "tristeza"
+  },
+  "clave": "C",
+  "respuesta": "apremio"
+ },
+ {
+  "n": 197,
+  "pregunta": "SINÓNIMO de intimidación",
+  "opciones": {
+   "A": "desacierto",
+   "B": "forzamiento",
+   "C": "inverosímil",
+   "D": "floreciente"
+  },
+  "clave": "B",
+  "respuesta": "forzamiento"
+ },
+ {
+  "n": 198,
+  "pregunta": "SINÓNIMO de forzamiento",
+  "opciones": {
+   "A": "intimidación",
+   "B": "inmediato",
+   "C": "salubre",
+   "D": "irregular"
+  },
+  "clave": "A",
+  "respuesta": "intimidación"
+ },
+ {
+  "n": 199,
+  "pregunta": "SINÓNIMO de coherente",
+  "opciones": {
+   "A": "congruente",
+   "B": "sobrio",
+   "C": "inequívoco",
+   "D": "inmediato"
+  },
+  "clave": "A",
+  "respuesta": "congruente"
+ },
+ {
+  "n": 200,
+  "pregunta": "SINÓNIMO de congruente",
+  "opciones": {
+   "A": "coherente",
+   "B": "calma",
+   "C": "reducir",
+   "D": "sencillo"
+  },
+  "clave": "A",
+  "respuesta": "coherente"
+ },
+ {
+  "n": 201,
+  "pregunta": "SINÓNIMO de congruente",
+  "opciones": {
+   "A": "dócil",
+   "B": "excesivo",
+   "C": "avaro",
+   "D": "lógico"
+  },
+  "clave": "D",
+  "respuesta": "lógico"
+ },
+ {
+  "n": 202,
+  "pregunta": "SINÓNIMO de lógico",
+  "opciones": {
+   "A": "congruente",
+   "B": "eminente",
+   "C": "progreso",
+   "D": "inactivo"
+  },
+  "clave": "A",
+  "respuesta": "congruente"
+ },
+ {
+  "n": 203,
+  "pregunta": "SINÓNIMO de lógico",
+  "opciones": {
+   "A": "debilitar",
+   "B": "consecuente",
+   "C": "cruel",
+   "D": "urbano"
+  },
+  "clave": "B",
+  "respuesta": "consecuente"
+ },
+ {
+  "n": 204,
+  "pregunta": "SINÓNIMO de consecuente",
+  "opciones": {
+   "A": "pertinente",
+   "B": "lógico",
+   "C": "concentrado",
+   "D": "ineficiente"
+  },
+  "clave": "B",
+  "respuesta": "lógico"
+ },
+ {
+  "n": 205,
+  "pregunta": "SINÓNIMO de consecuente",
+  "opciones": {
+   "A": "hipócrita",
+   "B": "puntual",
+   "C": "concordante",
+   "D": "simultáneo"
+  },
+  "clave": "C",
+  "respuesta": "concordante"
+ },
+ {
+  "n": 206,
+  "pregunta": "SINÓNIMO de concordante",
+  "opciones": {
+   "A": "intrépido",
+   "B": "consecuente",
+   "C": "precario",
+   "D": "vil"
+  },
+  "clave": "B",
+  "respuesta": "consecuente"
+ },
+ {
+  "n": 207,
+  "pregunta": "SINÓNIMO de colosal",
+  "opciones": {
+   "A": "ineficiente",
+   "B": "enorme",
+   "C": "refinado",
+   "D": "puntual"
+  },
+  "clave": "B",
+  "respuesta": "enorme"
+ },
+ {
+  "n": 208,
+  "pregunta": "SINÓNIMO de enorme",
+  "opciones": {
+   "A": "colosal",
+   "B": "real",
+   "C": "sobrio",
+   "D": "monótono"
+  },
+  "clave": "A",
+  "respuesta": "colosal"
+ },
+ {
+  "n": 209,
+  "pregunta": "SINÓNIMO de enorme",
+  "opciones": {
+   "A": "gigantesco",
+   "B": "permeable",
+   "C": "pertinente",
+   "D": "intenso"
+  },
+  "clave": "A",
+  "respuesta": "gigantesco"
+ },
+ {
+  "n": 210,
+  "pregunta": "SINÓNIMO de gigantesco",
+  "opciones": {
+   "A": "salubre",
+   "B": "enorme",
+   "C": "capaz",
+   "D": "inestable"
+  },
+  "clave": "B",
+  "respuesta": "enorme"
+ },
+ {
+  "n": 211,
+  "pregunta": "SINÓNIMO de gigantesco",
+  "opciones": {
+   "A": "monumental",
+   "B": "aumentar",
+   "C": "permeable",
+   "D": "altruista"
+  },
+  "clave": "A",
+  "respuesta": "monumental"
+ },
+ {
+  "n": 212,
+  "pregunta": "SINÓNIMO de monumental",
+  "opciones": {
+   "A": "racional",
+   "B": "previsible",
+   "C": "gigantesco",
+   "D": "cercano"
+  },
+  "clave": "C",
+  "respuesta": "gigantesco"
+ },
+ {
+  "n": 213,
+  "pregunta": "SINÓNIMO de monumental",
+  "opciones": {
+   "A": "arrogante",
+   "B": "descomunal",
+   "C": "absoluto",
+   "D": "imprevisible"
+  },
+  "clave": "B",
+  "respuesta": "descomunal"
+ },
+ {
+  "n": 214,
+  "pregunta": "SINÓNIMO de descomunal",
+  "opciones": {
+   "A": "monumental",
+   "B": "receptivo",
+   "C": "relativo",
+   "D": "robusto"
+  },
+  "clave": "A",
+  "respuesta": "monumental"
+ },
+ {
+  "n": 215,
+  "pregunta": "SINÓNIMO de conciso",
+  "opciones": {
+   "A": "confiable",
+   "B": "breve",
+   "C": "invisible",
+   "D": "insensato"
+  },
+  "clave": "B",
+  "respuesta": "breve"
+ },
+ {
+  "n": 216,
+  "pregunta": "SINÓNIMO de breve",
+  "opciones": {
+   "A": "refutable",
+   "B": "hipócrita",
+   "C": "conciso",
+   "D": "imparcial"
+  },
+  "clave": "C",
+  "respuesta": "conciso"
+ },
+ {
+  "n": 217,
+  "pregunta": "SINÓNIMO de breve",
+  "opciones": {
+   "A": "fértil",
+   "B": "apogeo",
+   "C": "irresponsable",
+   "D": "lacónico"
+  },
+  "clave": "D",
+  "respuesta": "lacónico"
+ },
+ {
+  "n": 218,
+  "pregunta": "SINÓNIMO de lacónico",
+  "opciones": {
+   "A": "tenaz",
+   "B": "breve",
+   "C": "prudente",
+   "D": "dependiente"
+  },
+  "clave": "B",
+  "respuesta": "breve"
+ },
+ {
+  "n": 219,
+  "pregunta": "SINÓNIMO de lacónico",
+  "opciones": {
+   "A": "incrementar",
+   "B": "homogéneo",
+   "C": "sucinto",
+   "D": "destruir"
+  },
+  "clave": "C",
+  "respuesta": "sucinto"
+ },
+ {
+  "n": 220,
+  "pregunta": "SINÓNIMO de sucinto",
+  "opciones": {
+   "A": "lacónico",
+   "B": "consciente",
+   "C": "desorden",
+   "D": "mezquino"
+  },
+  "clave": "A",
+  "respuesta": "lacónico"
+ },
+ {
+  "n": 221,
+  "pregunta": "SINÓNIMO de sucinto",
+  "opciones": {
+   "A": "ratificar",
+   "B": "compendioso",
+   "C": "real",
+   "D": "subjetivo"
+  },
+  "clave": "B",
+  "respuesta": "compendioso"
+ },
+ {
+  "n": 222,
+  "pregunta": "SINÓNIMO de compendioso",
+  "opciones": {
+   "A": "excesivo",
+   "B": "restrictivo",
+   "C": "reforzar",
+   "D": "sucinto"
+  },
+  "clave": "D",
+  "respuesta": "sucinto"
+ },
+ {
+  "n": 223,
+  "pregunta": "SINÓNIMO de conjetura",
+  "opciones": {
+   "A": "temporal",
+   "B": "suposición",
+   "C": "contracción",
+   "D": "decente"
+  },
+  "clave": "B",
+  "respuesta": "suposición"
+ },
+ {
+  "n": 224,
+  "pregunta": "SINÓNIMO de suposición",
+  "opciones": {
+   "A": "conjetura",
+   "B": "orden",
+   "C": "heterogéneo",
+   "D": "ascender"
+  },
+  "clave": "A",
+  "respuesta": "conjetura"
+ },
+ {
+  "n": 225,
+  "pregunta": "SINÓNIMO de suposición",
+  "opciones": {
+   "A": "fracaso",
+   "B": "presunción",
+   "C": "sereno",
+   "D": "breve"
+  },
+  "clave": "B",
+  "respuesta": "presunción"
+ },
+ {
+  "n": 226,
+  "pregunta": "SINÓNIMO de presunción",
+  "opciones": {
+   "A": "descender",
+   "B": "erróneo",
+   "C": "suposición",
+   "D": "holgazán"
+  },
+  "clave": "C",
+  "respuesta": "suposición"
+ },
+ {
+  "n": 227,
+  "pregunta": "SINÓNIMO de presunción",
+  "opciones": {
+   "A": "incredulidad",
+   "B": "intrépido",
+   "C": "lucidez",
+   "D": "hipótesis"
+  },
+  "clave": "D",
+  "respuesta": "hipótesis"
+ },
+ {
+  "n": 228,
+  "pregunta": "SINÓNIMO de hipótesis",
+  "opciones": {
+   "A": "vacilar",
+   "B": "fértil",
+   "C": "intenso",
+   "D": "presunción"
+  },
+  "clave": "D",
+  "respuesta": "presunción"
+ },
+ {
+  "n": 229,
+  "pregunta": "SINÓNIMO de hipótesis",
+  "opciones": {
+   "A": "regular",
+   "B": "desacierto",
+   "C": "especulación",
+   "D": "abundante"
+  },
+  "clave": "C",
+  "respuesta": "especulación"
+ },
+ {
+  "n": 230,
+  "pregunta": "SINÓNIMO de especulación",
+  "opciones": {
+   "A": "explícito",
+   "B": "autoritario",
+   "C": "ambiguo",
+   "D": "hipótesis"
+  },
+  "clave": "D",
+  "respuesta": "hipótesis"
+ },
+ {
+  "n": 231,
+  "pregunta": "SINÓNIMO de conmoción",
+  "opciones": {
+   "A": "turbación",
+   "B": "triunfo",
+   "C": "disuadir",
+   "D": "incrementar"
+  },
+  "clave": "A",
+  "respuesta": "turbación"
+ },
+ {
+  "n": 232,
+  "pregunta": "SINÓNIMO de turbación",
+  "opciones": {
+   "A": "apacible",
+   "B": "conmoción",
+   "C": "amistoso",
+   "D": "mentiroso"
+  },
+  "clave": "B",
+  "respuesta": "conmoción"
+ },
+ {
+  "n": 233,
+  "pregunta": "SINÓNIMO de turbación",
+  "opciones": {
+   "A": "inmediato",
+   "B": "alteración",
+   "C": "restringir",
+   "D": "rectificar"
+  },
+  "clave": "B",
+  "respuesta": "alteración"
+ },
+ {
+  "n": 234,
+  "pregunta": "SINÓNIMO de alteración",
+  "opciones": {
+   "A": "tenue",
+   "B": "inconstancia",
+   "C": "turbación",
+   "D": "benévolo"
+  },
+  "clave": "C",
+  "respuesta": "turbación"
+ },
+ {
+  "n": 235,
+  "pregunta": "SINÓNIMO de alteración",
+  "opciones": {
+   "A": "imprudente",
+   "B": "ratificar",
+   "C": "escéptico",
+   "D": "sacudida"
+  },
+  "clave": "D",
+  "respuesta": "sacudida"
+ },
+ {
+  "n": 236,
+  "pregunta": "SINÓNIMO de sacudida",
+  "opciones": {
+   "A": "desarmar",
+   "B": "generoso",
+   "C": "ilícito",
+   "D": "alteración"
+  },
+  "clave": "D",
+  "respuesta": "alteración"
+ },
+ {
+  "n": 237,
+  "pregunta": "SINÓNIMO de sacudida",
+  "opciones": {
+   "A": "perturbación",
+   "B": "temporal",
+   "C": "corrupto",
+   "D": "intrépido"
+  },
+  "clave": "A",
+  "respuesta": "perturbación"
+ },
+ {
+  "n": 238,
+  "pregunta": "SINÓNIMO de perturbación",
+  "opciones": {
+   "A": "emancipar",
+   "B": "sacudida",
+   "C": "descortés",
+   "D": "contiguo"
+  },
+  "clave": "B",
+  "respuesta": "sacudida"
+ },
+ {
+  "n": 239,
+  "pregunta": "SINÓNIMO de contienda",
+  "opciones": {
+   "A": "contiguo",
+   "B": "disputa",
+   "C": "simultáneo",
+   "D": "simple"
+  },
+  "clave": "B",
+  "respuesta": "disputa"
+ },
+ {
+  "n": 240,
+  "pregunta": "SINÓNIMO de disputa",
+  "opciones": {
+   "A": "contienda",
+   "B": "reprobable",
+   "C": "duradero",
+   "D": "inherente"
+  },
+  "clave": "A",
+  "respuesta": "contienda"
+ },
+ {
+  "n": 241,
+  "pregunta": "SINÓNIMO de disputa",
+  "opciones": {
+   "A": "pugna",
+   "B": "duradero",
+   "C": "descortés",
+   "D": "meritorio"
+  },
+  "clave": "A",
+  "respuesta": "pugna"
+ },
+ {
+  "n": 242,
+  "pregunta": "SINÓNIMO de pugna",
+  "opciones": {
+   "A": "oneroso",
+   "B": "desdichado",
+   "C": "frágil",
+   "D": "disputa"
+  },
+  "clave": "D",
+  "respuesta": "disputa"
+ },
+ {
+  "n": 243,
+  "pregunta": "SINÓNIMO de pugna",
+  "opciones": {
+   "A": "superior",
+   "B": "lucha",
+   "C": "lícito",
+   "D": "revelar"
+  },
+  "clave": "B",
+  "respuesta": "lucha"
+ },
+ {
+  "n": 244,
+  "pregunta": "SINÓNIMO de lucha",
+  "opciones": {
+   "A": "inferior",
+   "B": "pesado",
+   "C": "pugna",
+   "D": "eficiente"
+  },
+  "clave": "C",
+  "respuesta": "pugna"
+ },
+ {
+  "n": 245,
+  "pregunta": "SINÓNIMO de lucha",
+  "opciones": {
+   "A": "enfrentamiento",
+   "B": "temerario",
+   "C": "honrado",
+   "D": "explícito"
+  },
+  "clave": "A",
+  "respuesta": "enfrentamiento"
+ },
+ {
+  "n": 246,
+  "pregunta": "SINÓNIMO de enfrentamiento",
+  "opciones": {
+   "A": "ineficiente",
+   "B": "ambiguo",
+   "C": "precoz",
+   "D": "lucha"
+  },
+  "clave": "D",
+  "respuesta": "lucha"
+ },
+ {
+  "n": 247,
+  "pregunta": "SINÓNIMO de deferencia",
+  "opciones": {
+   "A": "disuadir",
+   "B": "protegido",
+   "C": "análogo",
+   "D": "consideración"
+  },
+  "clave": "D",
+  "respuesta": "consideración"
+ },
+ {
+  "n": 248,
+  "pregunta": "SINÓNIMO de consideración",
+  "opciones": {
+   "A": "agitación",
+   "B": "deferencia",
+   "C": "permanente",
+   "D": "jovial"
+  },
+  "clave": "B",
+  "respuesta": "deferencia"
+ },
+ {
+  "n": 249,
+  "pregunta": "SINÓNIMO de consideración",
+  "opciones": {
+   "A": "resistente",
+   "B": "valiente",
+   "C": "respeto",
+   "D": "calma"
+  },
+  "clave": "C",
+  "respuesta": "respeto"
+ },
+ {
+  "n": 250,
+  "pregunta": "SINÓNIMO de respeto",
+  "opciones": {
+   "A": "suficiente",
+   "B": "dividido",
+   "C": "sagaz",
+   "D": "consideración"
+  },
+  "clave": "D",
+  "respuesta": "consideración"
+ },
+ {
+  "n": 251,
+  "pregunta": "SINÓNIMO de respeto",
+  "opciones": {
+   "A": "cortesía",
+   "B": "empeorar",
+   "C": "distorsionar",
+   "D": "homogéneo"
+  },
+  "clave": "A",
+  "respuesta": "cortesía"
+ },
+ {
+  "n": 252,
+  "pregunta": "SINÓNIMO de cortesía",
+  "opciones": {
+   "A": "laborioso",
+   "B": "reducir",
+   "C": "respeto",
+   "D": "frágil"
+  },
+  "clave": "C",
+  "respuesta": "respeto"
+ },
+ {
+  "n": 253,
+  "pregunta": "SINÓNIMO de cortesía",
+  "opciones": {
+   "A": "vulnerable",
+   "B": "infortunio",
+   "C": "miramiento",
+   "D": "somero"
+  },
+  "clave": "C",
+  "respuesta": "miramiento"
+ },
+ {
+  "n": 254,
+  "pregunta": "SINÓNIMO de miramiento",
+  "opciones": {
+   "A": "democrático",
+   "B": "inconstancia",
+   "C": "cortesía",
+   "D": "tenue"
+  },
+  "clave": "C",
+  "respuesta": "cortesía"
+ },
+ {
+  "n": 255,
+  "pregunta": "SINÓNIMO de denodado",
+  "opciones": {
+   "A": "intrépido",
+   "B": "resistente",
+   "C": "decadente",
+   "D": "robusto"
+  },
+  "clave": "A",
+  "respuesta": "intrépido"
+ },
+ {
+  "n": 256,
+  "pregunta": "SINÓNIMO de intrépido",
+  "opciones": {
+   "A": "remoto",
+   "B": "denodado",
+   "C": "imparcial",
+   "D": "resistente"
+  },
+  "clave": "B",
+  "respuesta": "denodado"
+ },
+ {
+  "n": 257,
+  "pregunta": "SINÓNIMO de intrépido",
+  "opciones": {
+   "A": "valeroso",
+   "B": "honrado",
+   "C": "coherente",
+   "D": "holgazán"
+  },
+  "clave": "A",
+  "respuesta": "valeroso"
+ },
+ {
+  "n": 258,
+  "pregunta": "SINÓNIMO de valeroso",
+  "opciones": {
+   "A": "breve",
+   "B": "inestable",
+   "C": "intrépido",
+   "D": "permanente"
+  },
+  "clave": "C",
+  "respuesta": "intrépido"
+ },
+ {
+  "n": 259,
+  "pregunta": "SINÓNIMO de valeroso",
+  "opciones": {
+   "A": "arrojado",
+   "B": "somero",
+   "C": "cortés",
+   "D": "afirmar"
+  },
+  "clave": "A",
+  "respuesta": "arrojado"
+ },
+ {
+  "n": 260,
+  "pregunta": "SINÓNIMO de arrojado",
+  "opciones": {
+   "A": "valeroso",
+   "B": "duradero",
+   "C": "acertado",
+   "D": "veraz"
+  },
+  "clave": "A",
+  "respuesta": "valeroso"
+ },
+ {
+  "n": 261,
+  "pregunta": "SINÓNIMO de arrojado",
+  "opciones": {
+   "A": "audaz",
+   "B": "permanente",
+   "C": "impuntual",
+   "D": "orden"
+  },
+  "clave": "A",
+  "respuesta": "audaz"
+ },
+ {
+  "n": 262,
+  "pregunta": "SINÓNIMO de audaz",
+  "opciones": {
+   "A": "derrochador",
+   "B": "infortunio",
+   "C": "arrojado",
+   "D": "remoto"
+  },
+  "clave": "C",
+  "respuesta": "arrojado"
+ },
+ {
+  "n": 263,
+  "pregunta": "SINÓNIMO de desdén",
+  "opciones": {
+   "A": "fidedigno",
+   "B": "menosprecio",
+   "C": "agitación",
+   "D": "transparente"
+  },
+  "clave": "B",
+  "respuesta": "menosprecio"
+ },
+ {
+  "n": 264,
+  "pregunta": "SINÓNIMO de menosprecio",
+  "opciones": {
+   "A": "ficticio",
+   "B": "eminente",
+   "C": "desdén",
+   "D": "cruel"
+  },
+  "clave": "C",
+  "respuesta": "desdén"
+ },
+ {
+  "n": 265,
+  "pregunta": "SINÓNIMO de menosprecio",
+  "opciones": {
+   "A": "elevado",
+   "B": "pertinente",
+   "C": "fértil",
+   "D": "desprecio"
+  },
+  "clave": "D",
+  "respuesta": "desprecio"
+ },
+ {
+  "n": 266,
+  "pregunta": "SINÓNIMO de desprecio",
+  "opciones": {
+   "A": "intenso",
+   "B": "benevolente",
+   "C": "exterior",
+   "D": "menosprecio"
+  },
+  "clave": "D",
+  "respuesta": "menosprecio"
+ },
+ {
+  "n": 267,
+  "pregunta": "SINÓNIMO de desprecio",
+  "opciones": {
+   "A": "desorden",
+   "B": "desdeño",
+   "C": "descender",
+   "D": "disminuir"
+  },
+  "clave": "B",
+  "respuesta": "desdeño"
+ },
+ {
+  "n": 268,
+  "pregunta": "SINÓNIMO de desdeño",
+  "opciones": {
+   "A": "desprecio",
+   "B": "minoría",
+   "C": "derrochador",
+   "D": "protegido"
+  },
+  "clave": "A",
+  "respuesta": "desprecio"
+ },
+ {
+  "n": 269,
+  "pregunta": "SINÓNIMO de desdeño",
+  "opciones": {
+   "A": "breve",
+   "B": "complejo",
+   "C": "desaire",
+   "D": "precario"
+  },
+  "clave": "C",
+  "respuesta": "desaire"
+ },
+ {
+  "n": 270,
+  "pregunta": "SINÓNIMO de desaire",
+  "opciones": {
+   "A": "desdeño",
+   "B": "orden",
+   "C": "descuidado",
+   "D": "imprudente"
+  },
+  "clave": "A",
+  "respuesta": "desdeño"
+ },
+ {
+  "n": 271,
+  "pregunta": "SINÓNIMO de diligente",
+  "opciones": {
+   "A": "impaciente",
+   "B": "continuo",
+   "C": "aplicado",
+   "D": "empeorar"
+  },
+  "clave": "C",
+  "respuesta": "aplicado"
+ },
+ {
+  "n": 272,
+  "pregunta": "SINÓNIMO de aplicado",
+  "opciones": {
+   "A": "diligente",
+   "B": "prudente",
+   "C": "reprobación",
+   "D": "autoritario"
+  },
+  "clave": "A",
+  "respuesta": "diligente"
+ },
+ {
+  "n": 273,
+  "pregunta": "SINÓNIMO de aplicado",
+  "opciones": {
+   "A": "laborioso",
+   "B": "sencillo",
+   "C": "ligero",
+   "D": "temporal"
+  },
+  "clave": "A",
+  "respuesta": "laborioso"
+ },
+ {
+  "n": 274,
+  "pregunta": "SINÓNIMO de laborioso",
+  "opciones": {
+   "A": "independiente",
+   "B": "aplicado",
+   "C": "audaz",
+   "D": "divergente"
+  },
+  "clave": "B",
+  "respuesta": "aplicado"
+ },
+ {
+  "n": 275,
+  "pregunta": "SINÓNIMO de laborioso",
+  "opciones": {
+   "A": "permanente",
+   "B": "veraz",
+   "C": "pulcro",
+   "D": "solícito"
+  },
+  "clave": "D",
+  "respuesta": "solícito"
+ },
+ {
+  "n": 276,
+  "pregunta": "SINÓNIMO de solícito",
+  "opciones": {
+   "A": "desaseado",
+   "B": "laborioso",
+   "C": "injusticia",
+   "D": "eficiente"
+  },
+  "clave": "B",
+  "respuesta": "laborioso"
+ },
+ {
+  "n": 277,
+  "pregunta": "SINÓNIMO de solícito",
+  "opciones": {
+   "A": "receptivo",
+   "B": "esmerado",
+   "C": "amistoso",
+   "D": "aprobación"
+  },
+  "clave": "B",
+  "respuesta": "esmerado"
+ },
+ {
+  "n": 278,
+  "pregunta": "SINÓNIMO de esmerado",
+  "opciones": {
+   "A": "elevado",
+   "B": "incluir",
+   "C": "solícito",
+   "D": "atacar"
+  },
+  "clave": "C",
+  "respuesta": "solícito"
+ },
+ {
+  "n": 279,
+  "pregunta": "SINÓNIMO de discrepar",
+  "opciones": {
+   "A": "holgazán",
+   "B": "disentir",
+   "C": "benevolente",
+   "D": "heterogéneo"
+  },
+  "clave": "B",
+  "respuesta": "disentir"
+ },
+ {
+  "n": 280,
+  "pregunta": "SINÓNIMO de disentir",
+  "opciones": {
+   "A": "abundante",
+   "B": "rígido",
+   "C": "descortés",
+   "D": "discrepar"
+  },
+  "clave": "D",
+  "respuesta": "discrepar"
+ },
+ {
+  "n": 281,
+  "pregunta": "SINÓNIMO de disentir",
+  "opciones": {
+   "A": "confiado",
+   "B": "meticuloso",
+   "C": "fracaso",
+   "D": "diferir"
+  },
+  "clave": "D",
+  "respuesta": "diferir"
+ },
+ {
+  "n": 282,
+  "pregunta": "SINÓNIMO de diferir",
+  "opciones": {
+   "A": "disentir",
+   "B": "atacar",
+   "C": "tenue",
+   "D": "cobarde"
+  },
+  "clave": "A",
+  "respuesta": "disentir"
+ },
+ {
+  "n": 283,
+  "pregunta": "SINÓNIMO de diferir",
+  "opciones": {
+   "A": "sagaz",
+   "B": "divergir",
+   "C": "inmediato",
+   "D": "confundir"
+  },
+  "clave": "B",
+  "respuesta": "divergir"
+ },
+ {
+  "n": 284,
+  "pregunta": "SINÓNIMO de divergir",
+  "opciones": {
+   "A": "heterogéneo",
+   "B": "contiguo",
+   "C": "diferir",
+   "D": "activo"
+  },
+  "clave": "C",
+  "respuesta": "diferir"
+ },
+ {
+  "n": 285,
+  "pregunta": "SINÓNIMO de divergir",
+  "opciones": {
+   "A": "discordar",
+   "B": "decadencia",
+   "C": "diligente",
+   "D": "excesivo"
+  },
+  "clave": "A",
+  "respuesta": "discordar"
+ },
+ {
+  "n": 286,
+  "pregunta": "SINÓNIMO de discordar",
+  "opciones": {
+   "A": "divergir",
+   "B": "exterior",
+   "C": "involuntario",
+   "D": "convergente"
+  },
+  "clave": "A",
+  "respuesta": "divergir"
+ },
+ {
+  "n": 287,
+  "pregunta": "SINÓNIMO de elocuente",
+  "opciones": {
+   "A": "beneficioso",
+   "B": "precario",
+   "C": "expresivo",
+   "D": "protegido"
+  },
+  "clave": "C",
+  "respuesta": "expresivo"
+ },
+ {
+  "n": 288,
+  "pregunta": "SINÓNIMO de expresivo",
+  "opciones": {
+   "A": "disuadir",
+   "B": "elocuente",
+   "C": "discordia",
+   "D": "destruir"
+  },
+  "clave": "B",
+  "respuesta": "elocuente"
+ },
+ {
+  "n": 289,
+  "pregunta": "SINÓNIMO de expresivo",
+  "opciones": {
+   "A": "eficaz",
+   "B": "fortuna",
+   "C": "persuasivo",
+   "D": "profundo"
+  },
+  "clave": "C",
+  "respuesta": "persuasivo"
+ },
+ {
+  "n": 290,
+  "pregunta": "SINÓNIMO de persuasivo",
+  "opciones": {
+   "A": "desavenencia",
+   "B": "convergente",
+   "C": "destructivo",
+   "D": "expresivo"
+  },
+  "clave": "D",
+  "respuesta": "expresivo"
+ },
+ {
+  "n": 291,
+  "pregunta": "SINÓNIMO de persuasivo",
+  "opciones": {
+   "A": "ratificar",
+   "B": "facundo",
+   "C": "resistente",
+   "D": "disperso"
+  },
+  "clave": "B",
+  "respuesta": "facundo"
+ },
+ {
+  "n": 292,
+  "pregunta": "SINÓNIMO de facundo",
+  "opciones": {
+   "A": "resistente",
+   "B": "cortés",
+   "C": "persuasivo",
+   "D": "ligero"
+  },
+  "clave": "C",
+  "respuesta": "persuasivo"
+ },
+ {
+  "n": 293,
+  "pregunta": "SINÓNIMO de facundo",
+  "opciones": {
+   "A": "fluido",
+   "B": "mayoría",
+   "C": "injusticia",
+   "D": "irracional"
+  },
+  "clave": "A",
+  "respuesta": "fluido"
+ },
+ {
+  "n": 294,
+  "pregunta": "SINÓNIMO de fluido",
+  "opciones": {
+   "A": "simple",
+   "B": "arrogante",
+   "C": "transitorio",
+   "D": "facundo"
+  },
+  "clave": "D",
+  "respuesta": "facundo"
+ },
+ {
+  "n": 295,
+  "pregunta": "SINÓNIMO de empecinado",
+  "opciones": {
+   "A": "perjudicial",
+   "B": "avaro",
+   "C": "obstinado",
+   "D": "reducir"
+  },
+  "clave": "C",
+  "respuesta": "obstinado"
+ },
+ {
+  "n": 296,
+  "pregunta": "SINÓNIMO de obstinado",
+  "opciones": {
+   "A": "empecinado",
+   "B": "vacilar",
+   "C": "someter",
+   "D": "adverso"
+  },
+  "clave": "A",
+  "respuesta": "empecinado"
+ },
+ {
+  "n": 297,
+  "pregunta": "SINÓNIMO de obstinado",
+  "opciones": {
+   "A": "terco",
+   "B": "asentir",
+   "C": "claridad",
+   "D": "continuo"
+  },
+  "clave": "A",
+  "respuesta": "terco"
+ },
+ {
+  "n": 298,
+  "pregunta": "SINÓNIMO de terco",
+  "opciones": {
+   "A": "obstinado",
+   "B": "pusilánime",
+   "C": "descortés",
+   "D": "honrado"
+  },
+  "clave": "A",
+  "respuesta": "obstinado"
+ },
+ {
+  "n": 299,
+  "pregunta": "SINÓNIMO de terco",
+  "opciones": {
+   "A": "testarudo",
+   "B": "urbano",
+   "C": "disentir",
+   "D": "pertinente"
+  },
+  "clave": "A",
+  "respuesta": "testarudo"
+ },
+ {
+  "n": 300,
+  "pregunta": "SINÓNIMO de testarudo",
+  "opciones": {
+   "A": "divergente",
+   "B": "egoísta",
+   "C": "inferior",
+   "D": "terco"
+  },
+  "clave": "D",
+  "respuesta": "terco"
+ },
+ {
+  "n": 301,
+  "pregunta": "SINÓNIMO de testarudo",
+  "opciones": {
+   "A": "rural",
+   "B": "enriquecer",
+   "C": "porfiado",
+   "D": "desavenencia"
+  },
+  "clave": "C",
+  "respuesta": "porfiado"
+ },
+ {
+  "n": 302,
+  "pregunta": "SINÓNIMO de porfiado",
+  "opciones": {
+   "A": "flexible",
+   "B": "mayoría",
+   "C": "inofensivo",
+   "D": "testarudo"
+  },
+  "clave": "D",
+  "respuesta": "testarudo"
+ },
+ {
+  "n": 303,
+  "pregunta": "SINÓNIMO de encomiar",
+  "opciones": {
+   "A": "inofensivo",
+   "B": "escaso",
+   "C": "abundante",
+   "D": "elogiar"
+  },
+  "clave": "D",
+  "respuesta": "elogiar"
+ },
+ {
+  "n": 304,
+  "pregunta": "SINÓNIMO de elogiar",
+  "opciones": {
+   "A": "sólido",
+   "B": "encomiar",
+   "C": "permanente",
+   "D": "impaciente"
+  },
+  "clave": "B",
+  "respuesta": "encomiar"
+ },
+ {
+  "n": 305,
+  "pregunta": "SINÓNIMO de elogiar",
+  "opciones": {
+   "A": "fortuna",
+   "B": "involuntario",
+   "C": "incoherente",
+   "D": "alabar"
+  },
+  "clave": "D",
+  "respuesta": "alabar"
+ },
+ {
+  "n": 306,
+  "pregunta": "SINÓNIMO de alabar",
+  "opciones": {
+   "A": "inofensivo",
+   "B": "erróneo",
+   "C": "elogiar",
+   "D": "derrochador"
+  },
+  "clave": "C",
+  "respuesta": "elogiar"
+ },
+ {
+  "n": 307,
+  "pregunta": "SINÓNIMO de alabar",
+  "opciones": {
+   "A": "huraño",
+   "B": "deteriorar",
+   "C": "ensalzar",
+   "D": "reforzar"
+  },
+  "clave": "C",
+  "respuesta": "ensalzar"
+ },
+ {
+  "n": 308,
+  "pregunta": "SINÓNIMO de ensalzar",
+  "opciones": {
+   "A": "armar",
+   "B": "obligatorio",
+   "C": "calma",
+   "D": "alabar"
+  },
+  "clave": "D",
+  "respuesta": "alabar"
+ },
+ {
+  "n": 309,
+  "pregunta": "SINÓNIMO de ensalzar",
+  "opciones": {
+   "A": "subjetivo",
+   "B": "exaltar",
+   "C": "permanente",
+   "D": "esclarecer"
+  },
+  "clave": "B",
+  "respuesta": "exaltar"
+ },
+ {
+  "n": 310,
+  "pregunta": "SINÓNIMO de exaltar",
+  "opciones": {
+   "A": "ensalzar",
+   "B": "persuadir",
+   "C": "justicia",
+   "D": "alterado"
+  },
+  "clave": "A",
+  "respuesta": "ensalzar"
+ },
+ {
+  "n": 311,
+  "pregunta": "SINÓNIMO de escaso",
+  "opciones": {
+   "A": "exiguo",
+   "B": "eficaz",
+   "C": "descender",
+   "D": "apacible"
+  },
+  "clave": "A",
+  "respuesta": "exiguo"
+ },
+ {
+  "n": 312,
+  "pregunta": "SINÓNIMO de exiguo",
+  "opciones": {
+   "A": "remoto",
+   "B": "diligente",
+   "C": "escaso",
+   "D": "profundo"
+  },
+  "clave": "C",
+  "respuesta": "escaso"
+ },
+ {
+  "n": 313,
+  "pregunta": "SINÓNIMO de exiguo",
+  "opciones": {
+   "A": "insuficiente",
+   "B": "ajeno",
+   "C": "íntegro",
+   "D": "compasivo"
+  },
+  "clave": "A",
+  "respuesta": "insuficiente"
+ },
+ {
+  "n": 314,
+  "pregunta": "SINÓNIMO de insuficiente",
+  "opciones": {
+   "A": "apócrifo",
+   "B": "inherente",
+   "C": "exiguo",
+   "D": "afable"
+  },
+  "clave": "C",
+  "respuesta": "exiguo"
+ },
+ {
+  "n": 315,
+  "pregunta": "SINÓNIMO de insuficiente",
+  "opciones": {
+   "A": "invulnerable",
+   "B": "vil",
+   "C": "limitado",
+   "D": "ineficiente"
+  },
+  "clave": "C",
+  "respuesta": "limitado"
+ },
+ {
+  "n": 316,
+  "pregunta": "SINÓNIMO de limitado",
+  "opciones": {
+   "A": "continuo",
+   "B": "vigente",
+   "C": "insuficiente",
+   "D": "inconsciente"
+  },
+  "clave": "C",
+  "respuesta": "insuficiente"
+ },
+ {
+  "n": 317,
+  "pregunta": "SINÓNIMO de limitado",
+  "opciones": {
+   "A": "reducido",
+   "B": "borroso",
+   "C": "floreciente",
+   "D": "superficial"
+  },
+  "clave": "A",
+  "respuesta": "reducido"
+ },
+ {
+  "n": 318,
+  "pregunta": "SINÓNIMO de reducido",
+  "opciones": {
+   "A": "noble",
+   "B": "limitado",
+   "C": "ratificar",
+   "D": "autoritario"
+  },
+  "clave": "B",
+  "respuesta": "limitado"
+ },
+ {
+  "n": 319,
+  "pregunta": "SINÓNIMO de escrutar",
+  "opciones": {
+   "A": "impuntual",
+   "B": "eficiente",
+   "C": "fidedigno",
+   "D": "examinar"
+  },
+  "clave": "D",
+  "respuesta": "examinar"
+ },
+ {
+  "n": 320,
+  "pregunta": "SINÓNIMO de examinar",
+  "opciones": {
+   "A": "decadencia",
+   "B": "mejorar",
+   "C": "inactivo",
+   "D": "escrutar"
+  },
+  "clave": "D",
+  "respuesta": "escrutar"
+ },
+ {
+  "n": 321,
+  "pregunta": "SINÓNIMO de examinar",
+  "opciones": {
+   "A": "superior",
+   "B": "obligar",
+   "C": "invisible",
+   "D": "indagar"
+  },
+  "clave": "D",
+  "respuesta": "indagar"
+ },
+ {
+  "n": 322,
+  "pregunta": "SINÓNIMO de indagar",
+  "opciones": {
+   "A": "pulcro",
+   "B": "intolerante",
+   "C": "examinar",
+   "D": "orden"
+  },
+  "clave": "C",
+  "respuesta": "examinar"
+ },
+ {
+  "n": 323,
+  "pregunta": "SINÓNIMO de indagar",
+  "opciones": {
+   "A": "insuficiente",
+   "B": "indulgente",
+   "C": "robusto",
+   "D": "sondear"
+  },
+  "clave": "D",
+  "respuesta": "sondear"
+ },
+ {
+  "n": 324,
+  "pregunta": "SINÓNIMO de sondear",
+  "opciones": {
+   "A": "disminuir",
+   "B": "ambiguo",
+   "C": "indagar",
+   "D": "aprobación"
+  },
+  "clave": "C",
+  "respuesta": "indagar"
+ },
+ {
+  "n": 325,
+  "pregunta": "SINÓNIMO de sondear",
+  "opciones": {
+   "A": "investigar",
+   "B": "ilimitado",
+   "C": "flexible",
+   "D": "mediocre"
+  },
+  "clave": "A",
+  "respuesta": "investigar"
+ },
+ {
+  "n": 326,
+  "pregunta": "SINÓNIMO de investigar",
+  "opciones": {
+   "A": "sondear",
+   "B": "distante",
+   "C": "sereno",
+   "D": "pesimismo"
+  },
+  "clave": "A",
+  "respuesta": "sondear"
+ },
+ {
+  "n": 327,
+  "pregunta": "SINÓNIMO de exhortar",
+  "opciones": {
+   "A": "plural",
+   "B": "temeroso",
+   "C": "inferior",
+   "D": "instar"
+  },
+  "clave": "D",
+  "respuesta": "instar"
+ },
+ {
+  "n": 328,
+  "pregunta": "SINÓNIMO de instar",
+  "opciones": {
+   "A": "exhortar",
+   "B": "convergente",
+   "C": "sosiego",
+   "D": "dividido"
+  },
+  "clave": "A",
+  "respuesta": "exhortar"
+ },
+ {
+  "n": 329,
+  "pregunta": "SINÓNIMO de instar",
+  "opciones": {
+   "A": "misericordioso",
+   "B": "pesimismo",
+   "C": "incitar",
+   "D": "eficaz"
+  },
+  "clave": "C",
+  "respuesta": "incitar"
+ },
+ {
+  "n": 330,
+  "pregunta": "SINÓNIMO de incitar",
+  "opciones": {
+   "A": "distorsionar",
+   "B": "instar",
+   "C": "paciente",
+   "D": "diligente"
+  },
+  "clave": "B",
+  "respuesta": "instar"
+ },
+ {
+  "n": 331,
+  "pregunta": "SINÓNIMO de incitar",
+  "opciones": {
+   "A": "falso",
+   "B": "somero",
+   "C": "esclarecer",
+   "D": "alentar"
+  },
+  "clave": "D",
+  "respuesta": "alentar"
+ },
+ {
+  "n": 332,
+  "pregunta": "SINÓNIMO de alentar",
+  "opciones": {
+   "A": "incitar",
+   "B": "resistente",
+   "C": "extenso",
+   "D": "tácito"
+  },
+  "clave": "A",
+  "respuesta": "incitar"
+ },
+ {
+  "n": 333,
+  "pregunta": "SINÓNIMO de alentar",
+  "opciones": {
+   "A": "inestable",
+   "B": "estimular",
+   "C": "inactivo",
+   "D": "mezquino"
+  },
+  "clave": "B",
+  "respuesta": "estimular"
+ },
+ {
+  "n": 334,
+  "pregunta": "SINÓNIMO de estimular",
+  "opciones": {
+   "A": "consciente",
+   "B": "receptivo",
+   "C": "alentar",
+   "D": "egoísta"
+  },
+  "clave": "C",
+  "respuesta": "alentar"
+ },
+ {
+  "n": 335,
+  "pregunta": "SINÓNIMO de fidedigno",
+  "opciones": {
+   "A": "sosiego",
+   "B": "verídico",
+   "C": "tenaz",
+   "D": "temeroso"
+  },
+  "clave": "B",
+  "respuesta": "verídico"
+ },
+ {
+  "n": 336,
+  "pregunta": "SINÓNIMO de verídico",
+  "opciones": {
+   "A": "fidedigno",
+   "B": "sagaz",
+   "C": "agitación",
+   "D": "zafio"
+  },
+  "clave": "A",
+  "respuesta": "fidedigno"
+ },
+ {
+  "n": 337,
+  "pregunta": "SINÓNIMO de verídico",
+  "opciones": {
+   "A": "público",
+   "B": "fiable",
+   "C": "taciturno",
+   "D": "idéntico"
+  },
+  "clave": "B",
+  "respuesta": "fiable"
+ },
+ {
+  "n": 338,
+  "pregunta": "SINÓNIMO de fiable",
+  "opciones": {
+   "A": "atacar",
+   "B": "disminuir",
+   "C": "verídico",
+   "D": "impasible"
+  },
+  "clave": "C",
+  "respuesta": "verídico"
+ },
+ {
+  "n": 339,
+  "pregunta": "SINÓNIMO de fiable",
+  "opciones": {
+   "A": "lícito",
+   "B": "confiable",
+   "C": "pulcro",
+   "D": "insalubre"
+  },
+  "clave": "B",
+  "respuesta": "confiable"
+ },
+ {
+  "n": 340,
+  "pregunta": "SINÓNIMO de confiable",
+  "opciones": {
+   "A": "fiable",
+   "B": "concentrado",
+   "C": "conciso",
+   "D": "expreso"
+  },
+  "clave": "A",
+  "respuesta": "fiable"
+ },
+ {
+  "n": 341,
+  "pregunta": "SINÓNIMO de confiable",
+  "opciones": {
+   "A": "auténtico",
+   "B": "permisivo",
+   "C": "expansión",
+   "D": "escaso"
+  },
+  "clave": "A",
+  "respuesta": "auténtico"
+ },
+ {
+  "n": 342,
+  "pregunta": "SINÓNIMO de auténtico",
+  "opciones": {
+   "A": "confiable",
+   "B": "cortés",
+   "C": "descuidado",
+   "D": "constructivo"
+  },
+  "clave": "A",
+  "respuesta": "confiable"
+ },
+ {
+  "n": 343,
+  "pregunta": "SINÓNIMO de sobrio",
+  "opciones": {
+   "A": "diferente",
+   "B": "parco",
+   "C": "idéntico",
+   "D": "insignificante"
+  },
+  "clave": "B",
+  "respuesta": "parco"
+ },
+ {
+  "n": 344,
+  "pregunta": "SINÓNIMO de parco",
+  "opciones": {
+   "A": "desdicha",
+   "B": "escéptico",
+   "C": "sobrio",
+   "D": "visible"
+  },
+  "clave": "C",
+  "respuesta": "sobrio"
+ },
+ {
+  "n": 345,
+  "pregunta": "SINÓNIMO de parco",
+  "opciones": {
+   "A": "parcial",
+   "B": "austero",
+   "C": "generoso",
+   "D": "rígido"
+  },
+  "clave": "B",
+  "respuesta": "austero"
+ },
+ {
+  "n": 346,
+  "pregunta": "SINÓNIMO de austero",
+  "opciones": {
+   "A": "parco",
+   "B": "amistoso",
+   "C": "persuadir",
+   "D": "distinto"
+  },
+  "clave": "A",
+  "respuesta": "parco"
+ },
+ {
+  "n": 347,
+  "pregunta": "SINÓNIMO de huraño",
+  "opciones": {
+   "A": "hosco",
+   "B": "inofensivo",
+   "C": "incoherente",
+   "D": "continuo"
+  },
+  "clave": "A",
+  "respuesta": "hosco"
+ },
+ {
+  "n": 348,
+  "pregunta": "SINÓNIMO de hosco",
+  "opciones": {
+   "A": "huraño",
+   "B": "sincero",
+   "C": "genuino",
+   "D": "innovador"
+  },
+  "clave": "A",
+  "respuesta": "huraño"
+ },
+ {
+  "n": 349,
+  "pregunta": "SINÓNIMO de hosco",
+  "opciones": {
+   "A": "esquivo",
+   "B": "fracaso",
+   "C": "arrogante",
+   "D": "subestimar"
+  },
+  "clave": "A",
+  "respuesta": "esquivo"
+ },
+ {
+  "n": 350,
+  "pregunta": "SINÓNIMO de esquivo",
+  "opciones": {
+   "A": "vigente",
+   "B": "dispuesto",
+   "C": "hosco",
+   "D": "alegría"
+  },
+  "clave": "C",
+  "respuesta": "hosco"
+ },
+ {
+  "n": 351,
+  "pregunta": "SINÓNIMO de esquivo",
+  "opciones": {
+   "A": "arisco",
+   "B": "confundir",
+   "C": "distorsionar",
+   "D": "conciso"
+  },
+  "clave": "A",
+  "respuesta": "arisco"
+ },
+ {
+  "n": 352,
+  "pregunta": "SINÓNIMO de arisco",
+  "opciones": {
+   "A": "incluir",
+   "B": "resistente",
+   "C": "esquivo",
+   "D": "real"
+  },
+  "clave": "C",
+  "respuesta": "esquivo"
+ },
+ {
+  "n": 353,
+  "pregunta": "SINÓNIMO de arisco",
+  "opciones": {
+   "A": "escaso",
+   "B": "limitado",
+   "C": "insociable",
+   "D": "acertado"
+  },
+  "clave": "C",
+  "respuesta": "insociable"
+ },
+ {
+  "n": 354,
+  "pregunta": "SINÓNIMO de insociable",
+  "opciones": {
+   "A": "impuntual",
+   "B": "someter",
+   "C": "arisco",
+   "D": "útil"
+  },
+  "clave": "C",
+  "respuesta": "arisco"
+ },
+ {
+  "n": 355,
+  "pregunta": "SINÓNIMO de idóneo",
+  "opciones": {
+   "A": "disminuir",
+   "B": "contracción",
+   "C": "variado",
+   "D": "apto"
+  },
+  "clave": "D",
+  "respuesta": "apto"
+ },
+ {
+  "n": 356,
+  "pregunta": "SINÓNIMO de apto",
+  "opciones": {
+   "A": "idóneo",
+   "B": "reducir",
+   "C": "temporal",
+   "D": "incluir"
+  },
+  "clave": "A",
+  "respuesta": "idóneo"
+ },
+ {
+  "n": 357,
+  "pregunta": "SINÓNIMO de apto",
+  "opciones": {
+   "A": "ajeno",
+   "B": "competente",
+   "C": "aclarar",
+   "D": "perjudicial"
+  },
+  "clave": "B",
+  "respuesta": "competente"
+ },
+ {
+  "n": 358,
+  "pregunta": "SINÓNIMO de competente",
+  "opciones": {
+   "A": "dividido",
+   "B": "insensato",
+   "C": "discordia",
+   "D": "apto"
+  },
+  "clave": "D",
+  "respuesta": "apto"
+ },
+ {
+  "n": 359,
+  "pregunta": "SINÓNIMO de competente",
+  "opciones": {
+   "A": "mayoría",
+   "B": "capaz",
+   "C": "duradero",
+   "D": "compasivo"
+  },
+  "clave": "B",
+  "respuesta": "capaz"
+ },
+ {
+  "n": 360,
+  "pregunta": "SINÓNIMO de capaz",
+  "opciones": {
+   "A": "amistoso",
+   "B": "estrecho",
+   "C": "obligar",
+   "D": "competente"
+  },
+  "clave": "D",
+  "respuesta": "competente"
+ },
+ {
+  "n": 361,
+  "pregunta": "SINÓNIMO de capaz",
+  "opciones": {
+   "A": "excluir",
+   "B": "variado",
+   "C": "adecuado",
+   "D": "confiado"
+  },
+  "clave": "C",
+  "respuesta": "adecuado"
+ },
+ {
+  "n": 362,
+  "pregunta": "SINÓNIMO de adecuado",
+  "opciones": {
+   "A": "desacierto",
+   "B": "capaz",
+   "C": "negligente",
+   "D": "desdicha"
+  },
+  "clave": "B",
+  "respuesta": "capaz"
+ },
+ {
+  "n": 363,
+  "pregunta": "SINÓNIMO de imparcial",
+  "opciones": {
+   "A": "intolerante",
+   "B": "neutral",
+   "C": "dispuesto",
+   "D": "disminuir"
+  },
+  "clave": "B",
+  "respuesta": "neutral"
+ },
+ {
+  "n": 364,
+  "pregunta": "SINÓNIMO de neutral",
+  "opciones": {
+   "A": "apócrifo",
+   "B": "imparcial",
+   "C": "sencillo",
+   "D": "elevado"
+  },
+  "clave": "B",
+  "respuesta": "imparcial"
+ },
+ {
+  "n": 365,
+  "pregunta": "SINÓNIMO de neutral",
+  "opciones": {
+   "A": "desavenencia",
+   "B": "ecuánime",
+   "C": "inofensivo",
+   "D": "abundante"
+  },
+  "clave": "B",
+  "respuesta": "ecuánime"
+ },
+ {
+  "n": 366,
+  "pregunta": "SINÓNIMO de ecuánime",
+  "opciones": {
+   "A": "neutral",
+   "B": "heterogéneo",
+   "C": "simple",
+   "D": "optimismo"
+  },
+  "clave": "A",
+  "respuesta": "neutral"
+ },
+ {
+  "n": 367,
+  "pregunta": "SINÓNIMO de ecuánime",
+  "opciones": {
+   "A": "enriquecer",
+   "B": "objetivo",
+   "C": "veraz",
+   "D": "hostil"
+  },
+  "clave": "B",
+  "respuesta": "objetivo"
+ },
+ {
+  "n": 368,
+  "pregunta": "SINÓNIMO de objetivo",
+  "opciones": {
+   "A": "ecuánime",
+   "B": "receptivo",
+   "C": "destructivo",
+   "D": "honesto"
+  },
+  "clave": "A",
+  "respuesta": "ecuánime"
+ },
+ {
+  "n": 369,
+  "pregunta": "SINÓNIMO de objetivo",
+  "opciones": {
+   "A": "holgazán",
+   "B": "equitativo",
+   "C": "corrupto",
+   "D": "sensato"
+  },
+  "clave": "B",
+  "respuesta": "equitativo"
+ },
+ {
+  "n": 370,
+  "pregunta": "SINÓNIMO de equitativo",
+  "opciones": {
+   "A": "apogeo",
+   "B": "atacar",
+   "C": "inaccesible",
+   "D": "objetivo"
+  },
+  "clave": "D",
+  "respuesta": "objetivo"
+ },
+ {
+  "n": 371,
+  "pregunta": "SINÓNIMO de infausto",
+  "opciones": {
+   "A": "aciago",
+   "B": "breve",
+   "C": "expansión",
+   "D": "reforzar"
+  },
+  "clave": "A",
+  "respuesta": "aciago"
+ },
+ {
+  "n": 372,
+  "pregunta": "SINÓNIMO de aciago",
+  "opciones": {
+   "A": "ordenado",
+   "B": "explícito",
+   "C": "incrementar",
+   "D": "infausto"
+  },
+  "clave": "D",
+  "respuesta": "infausto"
+ },
+ {
+  "n": 373,
+  "pregunta": "SINÓNIMO de aciago",
+  "opciones": {
+   "A": "fortuna",
+   "B": "desgraciado",
+   "C": "vigoroso",
+   "D": "pusilánime"
+  },
+  "clave": "B",
+  "respuesta": "desgraciado"
+ },
+ {
+  "n": 374,
+  "pregunta": "SINÓNIMO de desgraciado",
+  "opciones": {
+   "A": "aciago",
+   "B": "hostil",
+   "C": "deshonesto",
+   "D": "frugal"
+  },
+  "clave": "A",
+  "respuesta": "aciago"
+ },
+ {
+  "n": 375,
+  "pregunta": "SINÓNIMO de desgraciado",
+  "opciones": {
+   "A": "democrático",
+   "B": "distinto",
+   "C": "altruista",
+   "D": "funesto"
+  },
+  "clave": "D",
+  "respuesta": "funesto"
+ },
+ {
+  "n": 376,
+  "pregunta": "SINÓNIMO de funesto",
+  "opciones": {
+   "A": "desgraciado",
+   "B": "absoluto",
+   "C": "constructivo",
+   "D": "altruista"
+  },
+  "clave": "A",
+  "respuesta": "desgraciado"
+ },
+ {
+  "n": 377,
+  "pregunta": "SINÓNIMO de funesto",
+  "opciones": {
+   "A": "nefasto",
+   "B": "yermo",
+   "C": "deteriorar",
+   "D": "impuntual"
+  },
+  "clave": "A",
+  "respuesta": "nefasto"
+ },
+ {
+  "n": 378,
+  "pregunta": "SINÓNIMO de nefasto",
+  "opciones": {
+   "A": "funesto",
+   "B": "audaz",
+   "C": "remoto",
+   "D": "activo"
+  },
+  "clave": "A",
+  "respuesta": "funesto"
+ },
+ {
+  "n": 379,
+  "pregunta": "SINÓNIMO de inminente",
+  "opciones": {
+   "A": "transitorio",
+   "B": "inmediato",
+   "C": "confusión",
+   "D": "estrecho"
+  },
+  "clave": "B",
+  "respuesta": "inmediato"
+ },
+ {
+  "n": 380,
+  "pregunta": "SINÓNIMO de inmediato",
+  "opciones": {
+   "A": "disperso",
+   "B": "inminente",
+   "C": "adverso",
+   "D": "afable"
+  },
+  "clave": "B",
+  "respuesta": "inminente"
+ },
+ {
+  "n": 381,
+  "pregunta": "SINÓNIMO de inmediato",
+  "opciones": {
+   "A": "descuidado",
+   "B": "próximo",
+   "C": "escaso",
+   "D": "yermo"
+  },
+  "clave": "B",
+  "respuesta": "próximo"
+ },
+ {
+  "n": 382,
+  "pregunta": "SINÓNIMO de próximo",
+  "opciones": {
+   "A": "excluir",
+   "B": "inmediato",
+   "C": "misericordioso",
+   "D": "urbano"
+  },
+  "clave": "B",
+  "respuesta": "inmediato"
+ },
+ {
+  "n": 383,
+  "pregunta": "SINÓNIMO de próximo",
+  "opciones": {
+   "A": "holgazán",
+   "B": "inquietud",
+   "C": "imprevisible",
+   "D": "cercano"
+  },
+  "clave": "D",
+  "respuesta": "cercano"
+ },
+ {
+  "n": 384,
+  "pregunta": "SINÓNIMO de cercano",
+  "opciones": {
+   "A": "inconstancia",
+   "B": "próximo",
+   "C": "inflexible",
+   "D": "yermo"
+  },
+  "clave": "B",
+  "respuesta": "próximo"
+ },
+ {
+  "n": 385,
+  "pregunta": "SINÓNIMO de cercano",
+  "opciones": {
+   "A": "oscuridad",
+   "B": "inaplazable",
+   "C": "oneroso",
+   "D": "convergente"
+  },
+  "clave": "B",
+  "respuesta": "inaplazable"
+ },
+ {
+  "n": 386,
+  "pregunta": "SINÓNIMO de inaplazable",
+  "opciones": {
+   "A": "eminente",
+   "B": "cercano",
+   "C": "abundante",
+   "D": "inaccesible"
+  },
+  "clave": "B",
+  "respuesta": "cercano"
+ },
+ {
+  "n": 387,
+  "pregunta": "SINÓNIMO de íntegro",
+  "opciones": {
+   "A": "honrado",
+   "B": "alterado",
+   "C": "racional",
+   "D": "poco fiable"
+  },
+  "clave": "A",
+  "respuesta": "honrado"
+ },
+ {
+  "n": 388,
+  "pregunta": "SINÓNIMO de honrado",
+  "opciones": {
+   "A": "flexible",
+   "B": "íntegro",
+   "C": "inverosímil",
+   "D": "hostil"
+  },
+  "clave": "B",
+  "respuesta": "íntegro"
+ },
+ {
+  "n": 389,
+  "pregunta": "SINÓNIMO de honrado",
+  "opciones": {
+   "A": "recto",
+   "B": "plausible",
+   "C": "involuntario",
+   "D": "tenue"
+  },
+  "clave": "A",
+  "respuesta": "recto"
+ },
+ {
+  "n": 390,
+  "pregunta": "SINÓNIMO de recto",
+  "opciones": {
+   "A": "prolijo",
+   "B": "honrado",
+   "C": "prudente",
+   "D": "lícito"
+  },
+  "clave": "B",
+  "respuesta": "honrado"
+ },
+ {
+  "n": 391,
+  "pregunta": "SINÓNIMO de recto",
+  "opciones": {
+   "A": "tardío",
+   "B": "probo",
+   "C": "asiduidad",
+   "D": "disentir"
+  },
+  "clave": "B",
+  "respuesta": "probo"
+ },
+ {
+  "n": 392,
+  "pregunta": "SINÓNIMO de probo",
+  "opciones": {
+   "A": "indecente",
+   "B": "censurar",
+   "C": "recto",
+   "D": "hipócrita"
+  },
+  "clave": "C",
+  "respuesta": "recto"
+ },
+ {
+  "n": 393,
+  "pregunta": "SINÓNIMO de probo",
+  "opciones": {
+   "A": "plural",
+   "B": "monótono",
+   "C": "incorruptible",
+   "D": "decidir"
+  },
+  "clave": "C",
+  "respuesta": "incorruptible"
+ },
+ {
+  "n": 394,
+  "pregunta": "SINÓNIMO de incorruptible",
+  "opciones": {
+   "A": "inflexible",
+   "B": "pulcro",
+   "C": "probo",
+   "D": "responsable"
+  },
+  "clave": "C",
+  "respuesta": "probo"
+ },
+ {
+  "n": 395,
+  "pregunta": "SINÓNIMO de lacónico",
+  "opciones": {
+   "A": "severo",
+   "B": "receptivo",
+   "C": "conciso",
+   "D": "temerario"
+  },
+  "clave": "C",
+  "respuesta": "conciso"
+ },
+ {
+  "n": 396,
+  "pregunta": "SINÓNIMO de conciso",
+  "opciones": {
+   "A": "lacónico",
+   "B": "meritorio",
+   "C": "floreciente",
+   "D": "contracción"
+  },
+  "clave": "A",
+  "respuesta": "lacónico"
+ },
+ {
+  "n": 397,
+  "pregunta": "SINÓNIMO de breve",
+  "opciones": {
+   "A": "huraño",
+   "B": "lejano",
+   "C": "sucinto",
+   "D": "plural"
+  },
+  "clave": "C",
+  "respuesta": "sucinto"
+ },
+ {
+  "n": 398,
+  "pregunta": "SINÓNIMO de sucinto",
+  "opciones": {
+   "A": "unánime",
+   "B": "borroso",
+   "C": "pusilánime",
+   "D": "breve"
+  },
+  "clave": "D",
+  "respuesta": "breve"
+ },
+ {
+  "n": 399,
+  "pregunta": "SINÓNIMO de sucinto",
+  "opciones": {
+   "A": "profundo",
+   "B": "turbulento",
+   "C": "escueto",
+   "D": "difundir"
+  },
+  "clave": "C",
+  "respuesta": "escueto"
+ },
+ {
+  "n": 400,
+  "pregunta": "SINÓNIMO de escueto",
+  "opciones": {
+   "A": "sucinto",
+   "B": "explícito",
+   "C": "insensato",
+   "D": "deliberado"
+  },
+  "clave": "A",
+  "respuesta": "sucinto"
+ },
+ {
+  "n": 401,
+  "pregunta": "SINÓNIMO de lúcido",
+  "opciones": {
+   "A": "noble",
+   "B": "claro",
+   "C": "afirmar",
+   "D": "enriquecer"
+  },
+  "clave": "B",
+  "respuesta": "claro"
+ },
+ {
+  "n": 402,
+  "pregunta": "SINÓNIMO de claro",
+  "opciones": {
+   "A": "precoz",
+   "B": "arduo",
+   "C": "lúcido",
+   "D": "débil"
+  },
+  "clave": "C",
+  "respuesta": "lúcido"
+ },
+ {
+  "n": 403,
+  "pregunta": "SINÓNIMO de claro",
+  "opciones": {
+   "A": "oscuridad",
+   "B": "malévolo",
+   "C": "perspicaz",
+   "D": "orden"
+  },
+  "clave": "C",
+  "respuesta": "perspicaz"
+ },
+ {
+  "n": 404,
+  "pregunta": "SINÓNIMO de perspicaz",
+  "opciones": {
+   "A": "irregular",
+   "B": "divergente",
+   "C": "descortés",
+   "D": "claro"
+  },
+  "clave": "D",
+  "respuesta": "claro"
+ },
+ {
+  "n": 405,
+  "pregunta": "SINÓNIMO de perspicaz",
+  "opciones": {
+   "A": "inteligente",
+   "B": "indulgente",
+   "C": "capaz",
+   "D": "destructivo"
+  },
+  "clave": "A",
+  "respuesta": "inteligente"
+ },
+ {
+  "n": 406,
+  "pregunta": "SINÓNIMO de inteligente",
+  "opciones": {
+   "A": "impasible",
+   "B": "perspicaz",
+   "C": "urbano",
+   "D": "real"
+  },
+  "clave": "B",
+  "respuesta": "perspicaz"
+ },
+ {
+  "n": 407,
+  "pregunta": "SINÓNIMO de inteligente",
+  "opciones": {
+   "A": "urbano",
+   "B": "breve",
+   "C": "rural",
+   "D": "despejado"
+  },
+  "clave": "D",
+  "respuesta": "despejado"
+ },
+ {
+  "n": 408,
+  "pregunta": "SINÓNIMO de despejado",
+  "opciones": {
+   "A": "inteligente",
+   "B": "ineficiente",
+   "C": "deteriorar",
+   "D": "egoísta"
+  },
+  "clave": "A",
+  "respuesta": "inteligente"
+ },
+ {
+  "n": 409,
+  "pregunta": "SINÓNIMO de magnánimo",
+  "opciones": {
+   "A": "real",
+   "B": "laborioso",
+   "C": "generoso",
+   "D": "destreza"
+  },
+  "clave": "C",
+  "respuesta": "generoso"
+ },
+ {
+  "n": 410,
+  "pregunta": "SINÓNIMO de generoso",
+  "opciones": {
+   "A": "afirmar",
+   "B": "confiable",
+   "C": "magnánimo",
+   "D": "urbano"
+  },
+  "clave": "C",
+  "respuesta": "magnánimo"
+ },
+ {
+  "n": 411,
+  "pregunta": "SINÓNIMO de generoso",
+  "opciones": {
+   "A": "alterado",
+   "B": "noble",
+   "C": "abundante",
+   "D": "absoluto"
+  },
+  "clave": "B",
+  "respuesta": "noble"
+ },
+ {
+  "n": 412,
+  "pregunta": "SINÓNIMO de noble",
+  "opciones": {
+   "A": "generoso",
+   "B": "esclarecer",
+   "C": "exterior",
+   "D": "eximir"
+  },
+  "clave": "A",
+  "respuesta": "generoso"
+ },
+ {
+  "n": 413,
+  "pregunta": "SINÓNIMO de noble",
+  "opciones": {
+   "A": "altruista",
+   "B": "exterior",
+   "C": "simultáneo",
+   "D": "superficial"
+  },
+  "clave": "A",
+  "respuesta": "altruista"
+ },
+ {
+  "n": 414,
+  "pregunta": "SINÓNIMO de altruista",
+  "opciones": {
+   "A": "meticuloso",
+   "B": "noble",
+   "C": "análogo",
+   "D": "explícito"
+  },
+  "clave": "B",
+  "respuesta": "noble"
+ },
+ {
+  "n": 415,
+  "pregunta": "SINÓNIMO de altruista",
+  "opciones": {
+   "A": "reducir",
+   "B": "subestimar",
+   "C": "plural",
+   "D": "dadivoso"
+  },
+  "clave": "D",
+  "respuesta": "dadivoso"
+ },
+ {
+  "n": 416,
+  "pregunta": "SINÓNIMO de dadivoso",
+  "opciones": {
+   "A": "invisible",
+   "B": "insalubre",
+   "C": "arrogante",
+   "D": "altruista"
+  },
+  "clave": "D",
+  "respuesta": "altruista"
+ },
+ {
+  "n": 417,
+  "pregunta": "SINÓNIMO de meticuloso",
+  "opciones": {
+   "A": "minucioso",
+   "B": "concentrado",
+   "C": "sensato",
+   "D": "coherente"
+  },
+  "clave": "A",
+  "respuesta": "minucioso"
+ },
+ {
+  "n": 418,
+  "pregunta": "SINÓNIMO de minucioso",
+  "opciones": {
+   "A": "valiente",
+   "B": "meticuloso",
+   "C": "alterado",
+   "D": "concentrado"
+  },
+  "clave": "B",
+  "respuesta": "meticuloso"
+ },
+ {
+  "n": 419,
+  "pregunta": "SINÓNIMO de minucioso",
+  "opciones": {
+   "A": "detallista",
+   "B": "visible",
+   "C": "valiente",
+   "D": "limitado"
+  },
+  "clave": "A",
+  "respuesta": "detallista"
+ },
+ {
+  "n": 420,
+  "pregunta": "SINÓNIMO de detallista",
+  "opciones": {
+   "A": "indecente",
+   "B": "coherente",
+   "C": "torpeza",
+   "D": "minucioso"
+  },
+  "clave": "D",
+  "respuesta": "minucioso"
+ },
+ {
+  "n": 421,
+  "pregunta": "SINÓNIMO de detallista",
+  "opciones": {
+   "A": "infortunio",
+   "B": "escrupuloso",
+   "C": "insensato",
+   "D": "ratificar"
+  },
+  "clave": "B",
+  "respuesta": "escrupuloso"
+ },
+ {
+  "n": 422,
+  "pregunta": "SINÓNIMO de escrupuloso",
+  "opciones": {
+   "A": "reprobación",
+   "B": "insalubre",
+   "C": "detallista",
+   "D": "efímero"
+  },
+  "clave": "C",
+  "respuesta": "detallista"
+ },
+ {
+  "n": 423,
+  "pregunta": "SINÓNIMO de escrupuloso",
+  "opciones": {
+   "A": "asentir",
+   "B": "vanidoso",
+   "C": "cuidadoso",
+   "D": "inofensivo"
+  },
+  "clave": "C",
+  "respuesta": "cuidadoso"
+ },
+ {
+  "n": 424,
+  "pregunta": "SINÓNIMO de cuidadoso",
+  "opciones": {
+   "A": "despreciar",
+   "B": "escrupuloso",
+   "C": "mejorar",
+   "D": "desarmar"
+  },
+  "clave": "B",
+  "respuesta": "escrupuloso"
+ },
+ {
+  "n": 425,
+  "pregunta": "SINÓNIMO de mitigar",
+  "opciones": {
+   "A": "eficaz",
+   "B": "atenuar",
+   "C": "zafio",
+   "D": "taciturno"
+  },
+  "clave": "B",
+  "respuesta": "atenuar"
+ },
+ {
+  "n": 426,
+  "pregunta": "SINÓNIMO de atenuar",
+  "opciones": {
+   "A": "insensato",
+   "B": "cordial",
+   "C": "fracaso",
+   "D": "mitigar"
+  },
+  "clave": "D",
+  "respuesta": "mitigar"
+ },
+ {
+  "n": 427,
+  "pregunta": "SINÓNIMO de atenuar",
+  "opciones": {
+   "A": "sincero",
+   "B": "hermético",
+   "C": "someter",
+   "D": "aliviar"
+  },
+  "clave": "D",
+  "respuesta": "aliviar"
+ },
+ {
+  "n": 428,
+  "pregunta": "SINÓNIMO de aliviar",
+  "opciones": {
+   "A": "vigente",
+   "B": "despreciar",
+   "C": "decadencia",
+   "D": "atenuar"
+  },
+  "clave": "D",
+  "respuesta": "atenuar"
+ },
+ {
+  "n": 429,
+  "pregunta": "SINÓNIMO de aliviar",
+  "opciones": {
+   "A": "remoto",
+   "B": "caótico",
+   "C": "ilícito",
+   "D": "paliar"
+  },
+  "clave": "D",
+  "respuesta": "paliar"
+ },
+ {
+  "n": 430,
+  "pregunta": "SINÓNIMO de paliar",
+  "opciones": {
+   "A": "unánime",
+   "B": "aliviar",
+   "C": "exhaustivo",
+   "D": "somero"
+  },
+  "clave": "B",
+  "respuesta": "aliviar"
+ },
+ {
+  "n": 431,
+  "pregunta": "SINÓNIMO de paliar",
+  "opciones": {
+   "A": "divergente",
+   "B": "suavizar",
+   "C": "humilde",
+   "D": "restringir"
+  },
+  "clave": "B",
+  "respuesta": "suavizar"
+ },
+ {
+  "n": 432,
+  "pregunta": "SINÓNIMO de suavizar",
+  "opciones": {
+   "A": "paliar",
+   "B": "triunfo",
+   "C": "distinto",
+   "D": "paciente"
+  },
+  "clave": "A",
+  "respuesta": "paliar"
+ },
+ {
+  "n": 433,
+  "pregunta": "SINÓNIMO de modesto",
+  "opciones": {
+   "A": "heterogéneo",
+   "B": "contracción",
+   "C": "humilde",
+   "D": "irresponsable"
+  },
+  "clave": "C",
+  "respuesta": "humilde"
+ },
+ {
+  "n": 434,
+  "pregunta": "SINÓNIMO de humilde",
+  "opciones": {
+   "A": "hipócrita",
+   "B": "interior",
+   "C": "modesto",
+   "D": "obsoleto"
+  },
+  "clave": "C",
+  "respuesta": "modesto"
+ },
+ {
+  "n": 435,
+  "pregunta": "SINÓNIMO de humilde",
+  "opciones": {
+   "A": "taciturno",
+   "B": "sencillo",
+   "C": "decadencia",
+   "D": "tenue"
+  },
+  "clave": "B",
+  "respuesta": "sencillo"
+ },
+ {
+  "n": 436,
+  "pregunta": "SINÓNIMO de sencillo",
+  "opciones": {
+   "A": "humilde",
+   "B": "honrado",
+   "C": "diligente",
+   "D": "tenaz"
+  },
+  "clave": "A",
+  "respuesta": "humilde"
+ },
+ {
+  "n": 437,
+  "pregunta": "SINÓNIMO de sencillo",
+  "opciones": {
+   "A": "recatado",
+   "B": "permeable",
+   "C": "objetivo",
+   "D": "prudente"
+  },
+  "clave": "A",
+  "respuesta": "recatado"
+ },
+ {
+  "n": 438,
+  "pregunta": "SINÓNIMO de recatado",
+  "opciones": {
+   "A": "impuntual",
+   "B": "sencillo",
+   "C": "permisivo",
+   "D": "indecente"
+  },
+  "clave": "B",
+  "respuesta": "sencillo"
+ },
+ {
+  "n": 439,
+  "pregunta": "SINÓNIMO de recatado",
+  "opciones": {
+   "A": "sobrio",
+   "B": "cercano",
+   "C": "honesto",
+   "D": "incredulidad"
+  },
+  "clave": "A",
+  "respuesta": "sobrio"
+ },
+ {
+  "n": 440,
+  "pregunta": "SINÓNIMO de sobrio",
+  "opciones": {
+   "A": "severo",
+   "B": "recatado",
+   "C": "habitual",
+   "D": "independiente"
+  },
+  "clave": "B",
+  "respuesta": "recatado"
+ },
+ {
+  "n": 441,
+  "pregunta": "SINÓNIMO de morigerado",
+  "opciones": {
+   "A": "moderado",
+   "B": "oscuridad",
+   "C": "irracional",
+   "D": "inflexible"
+  },
+  "clave": "A",
+  "respuesta": "moderado"
+ },
+ {
+  "n": 442,
+  "pregunta": "SINÓNIMO de moderado",
+  "opciones": {
+   "A": "permisivo",
+   "B": "morigerado",
+   "C": "conceder",
+   "D": "elogiar"
+  },
+  "clave": "B",
+  "respuesta": "morigerado"
+ },
+ {
+  "n": 443,
+  "pregunta": "SINÓNIMO de moderado",
+  "opciones": {
+   "A": "urbano",
+   "B": "templado",
+   "C": "plural",
+   "D": "misericordioso"
+  },
+  "clave": "B",
+  "respuesta": "templado"
+ },
+ {
+  "n": 444,
+  "pregunta": "SINÓNIMO de templado",
+  "opciones": {
+   "A": "dividido",
+   "B": "inútil",
+   "C": "moderado",
+   "D": "ilimitado"
+  },
+  "clave": "C",
+  "respuesta": "moderado"
+ },
+ {
+  "n": 445,
+  "pregunta": "SINÓNIMO de templado",
+  "opciones": {
+   "A": "oscuridad",
+   "B": "comedido",
+   "C": "eficiente",
+   "D": "regular"
+  },
+  "clave": "B",
+  "respuesta": "comedido"
+ },
+ {
+  "n": 446,
+  "pregunta": "SINÓNIMO de comedido",
+  "opciones": {
+   "A": "templado",
+   "B": "plural",
+   "C": "veraz",
+   "D": "diferente"
+  },
+  "clave": "A",
+  "respuesta": "templado"
+ },
+ {
+  "n": 447,
+  "pregunta": "SINÓNIMO de comedido",
+  "opciones": {
+   "A": "afirmar",
+   "B": "obsoleto",
+   "C": "ineficiente",
+   "D": "sobrio"
+  },
+  "clave": "D",
+  "respuesta": "sobrio"
+ },
+ {
+  "n": 448,
+  "pregunta": "SINÓNIMO de sobrio",
+  "opciones": {
+   "A": "mayoría",
+   "B": "conservador",
+   "C": "comedido",
+   "D": "escéptico"
+  },
+  "clave": "C",
+  "respuesta": "comedido"
+ },
+ {
+  "n": 449,
+  "pregunta": "SINÓNIMO de obsoleto",
+  "opciones": {
+   "A": "oneroso",
+   "B": "mediocre",
+   "C": "anticuado",
+   "D": "permeable"
+  },
+  "clave": "C",
+  "respuesta": "anticuado"
+ },
+ {
+  "n": 450,
+  "pregunta": "SINÓNIMO de anticuado",
+  "opciones": {
+   "A": "hipócrita",
+   "B": "incredulidad",
+   "C": "singular",
+   "D": "obsoleto"
+  },
+  "clave": "D",
+  "respuesta": "obsoleto"
+ },
+ {
+  "n": 451,
+  "pregunta": "SINÓNIMO de anticuado",
+  "opciones": {
+   "A": "caduco",
+   "B": "incrementar",
+   "C": "heterogéneo",
+   "D": "coherente"
+  },
+  "clave": "A",
+  "respuesta": "caduco"
+ },
+ {
+  "n": 452,
+  "pregunta": "SINÓNIMO de caduco",
+  "opciones": {
+   "A": "parcial",
+   "B": "anticuado",
+   "C": "empeorar",
+   "D": "altruista"
+  },
+  "clave": "B",
+  "respuesta": "anticuado"
+ },
+ {
+  "n": 453,
+  "pregunta": "SINÓNIMO de caduco",
+  "opciones": {
+   "A": "ascender",
+   "B": "vetusto",
+   "C": "prudente",
+   "D": "diligente"
+  },
+  "clave": "B",
+  "respuesta": "vetusto"
+ },
+ {
+  "n": 454,
+  "pregunta": "SINÓNIMO de vetusto",
+  "opciones": {
+   "A": "caduco",
+   "B": "consciente",
+   "C": "independiente",
+   "D": "plural"
+  },
+  "clave": "A",
+  "respuesta": "caduco"
+ },
+ {
+  "n": 455,
+  "pregunta": "SINÓNIMO de vetusto",
+  "opciones": {
+   "A": "divergente",
+   "B": "egoísta",
+   "C": "unánime",
+   "D": "anacrónico"
+  },
+  "clave": "D",
+  "respuesta": "anacrónico"
+ },
+ {
+  "n": 456,
+  "pregunta": "SINÓNIMO de anacrónico",
+  "opciones": {
+   "A": "perjudicial",
+   "B": "vetusto",
+   "C": "meritorio",
+   "D": "consciente"
+  },
+  "clave": "B",
+  "respuesta": "vetusto"
+ },
+ {
+  "n": 457,
+  "pregunta": "SINÓNIMO de omitir",
+  "opciones": {
+   "A": "deliberado",
+   "B": "imparcial",
+   "C": "excluir",
+   "D": "voluntario"
+  },
+  "clave": "C",
+  "respuesta": "excluir"
+ },
+ {
+  "n": 458,
+  "pregunta": "SINÓNIMO de excluir",
+  "opciones": {
+   "A": "impuntual",
+   "B": "agitado",
+   "C": "irracional",
+   "D": "omitir"
+  },
+  "clave": "D",
+  "respuesta": "omitir"
+ },
+ {
+  "n": 459,
+  "pregunta": "SINÓNIMO de excluir",
+  "opciones": {
+   "A": "fidedigno",
+   "B": "suprimir",
+   "C": "humilde",
+   "D": "invulnerable"
+  },
+  "clave": "B",
+  "respuesta": "suprimir"
+ },
+ {
+  "n": 460,
+  "pregunta": "SINÓNIMO de suprimir",
+  "opciones": {
+   "A": "concentrado",
+   "B": "subestimar",
+   "C": "excluir",
+   "D": "ficticio"
+  },
+  "clave": "C",
+  "respuesta": "excluir"
+ },
+ {
+  "n": 461,
+  "pregunta": "SINÓNIMO de suprimir",
+  "opciones": {
+   "A": "confiado",
+   "B": "ratificar",
+   "C": "inactivo",
+   "D": "callar"
+  },
+  "clave": "D",
+  "respuesta": "callar"
+ },
+ {
+  "n": 462,
+  "pregunta": "SINÓNIMO de callar",
+  "opciones": {
+   "A": "desdichado",
+   "B": "jovial",
+   "C": "empeorar",
+   "D": "suprimir"
+  },
+  "clave": "D",
+  "respuesta": "suprimir"
+ },
+ {
+  "n": 463,
+  "pregunta": "SINÓNIMO de callar",
+  "opciones": {
+   "A": "negar",
+   "B": "independiente",
+   "C": "eficaz",
+   "D": "prescindir"
+  },
+  "clave": "D",
+  "respuesta": "prescindir"
+ },
+ {
+  "n": 464,
+  "pregunta": "SINÓNIMO de prescindir",
+  "opciones": {
+   "A": "frugal",
+   "B": "ligero",
+   "C": "callar",
+   "D": "decadencia"
+  },
+  "clave": "C",
+  "respuesta": "callar"
+ },
+ {
+  "n": 465,
+  "pregunta": "SINÓNIMO de oneroso",
+  "opciones": {
+   "A": "suficiente",
+   "B": "dócil",
+   "C": "inconsciente",
+   "D": "costoso"
+  },
+  "clave": "D",
+  "respuesta": "costoso"
+ },
+ {
+  "n": 466,
+  "pregunta": "SINÓNIMO de costoso",
+  "opciones": {
+   "A": "desalentar",
+   "B": "oneroso",
+   "C": "inmediato",
+   "D": "impaciente"
+  },
+  "clave": "B",
+  "respuesta": "oneroso"
+ },
+ {
+  "n": 467,
+  "pregunta": "SINÓNIMO de costoso",
+  "opciones": {
+   "A": "invisible",
+   "B": "caro",
+   "C": "abundante",
+   "D": "negar"
+  },
+  "clave": "B",
+  "respuesta": "caro"
+ },
+ {
+  "n": 468,
+  "pregunta": "SINÓNIMO de caro",
+  "opciones": {
+   "A": "costoso",
+   "B": "impasible",
+   "C": "holgazán",
+   "D": "parcial"
+  },
+  "clave": "A",
+  "respuesta": "costoso"
+ },
+ {
+  "n": 469,
+  "pregunta": "SINÓNIMO de caro",
+  "opciones": {
+   "A": "anterior",
+   "B": "ordenado",
+   "C": "gravoso",
+   "D": "persuadir"
+  },
+  "clave": "C",
+  "respuesta": "gravoso"
+ },
+ {
+  "n": 470,
+  "pregunta": "SINÓNIMO de gravoso",
+  "opciones": {
+   "A": "público",
+   "B": "caro",
+   "C": "eminente",
+   "D": "cercano"
+  },
+  "clave": "B",
+  "respuesta": "caro"
+ },
+ {
+  "n": 471,
+  "pregunta": "SINÓNIMO de gravoso",
+  "opciones": {
+   "A": "dispendioso",
+   "B": "reprobable",
+   "C": "pulcro",
+   "D": "armar"
+  },
+  "clave": "A",
+  "respuesta": "dispendioso"
+ },
+ {
+  "n": 472,
+  "pregunta": "SINÓNIMO de dispendioso",
+  "opciones": {
+   "A": "taciturno",
+   "B": "gravoso",
+   "C": "público",
+   "D": "ilícito"
+  },
+  "clave": "B",
+  "respuesta": "gravoso"
+ },
+ {
+  "n": 473,
+  "pregunta": "SINÓNIMO de persuadir",
+  "opciones": {
+   "A": "lejano",
+   "B": "convencer",
+   "C": "incredulidad",
+   "D": "permisivo"
+  },
+  "clave": "B",
+  "respuesta": "convencer"
+ },
+ {
+  "n": 474,
+  "pregunta": "SINÓNIMO de convencer",
+  "opciones": {
+   "A": "esclarecer",
+   "B": "reforzar",
+   "C": "persuadir",
+   "D": "subjetivo"
+  },
+  "clave": "C",
+  "respuesta": "persuadir"
+ },
+ {
+  "n": 475,
+  "pregunta": "SINÓNIMO de convencer",
+  "opciones": {
+   "A": "disuadir",
+   "B": "tácito",
+   "C": "inquietud",
+   "D": "insensato"
+  },
+  "clave": "A",
+  "respuesta": "disuadir"
+ },
+ {
+  "n": 476,
+  "pregunta": "SINÓNIMO de disuadir",
+  "opciones": {
+   "A": "aclarar",
+   "B": "brillante",
+   "C": "expreso",
+   "D": "convencer"
+  },
+  "clave": "D",
+  "respuesta": "convencer"
+ },
+ {
+  "n": 477,
+  "pregunta": "SINÓNIMO de disuadir",
+  "opciones": {
+   "A": "interior",
+   "B": "simultáneo",
+   "C": "divergente",
+   "D": "inducir"
+  },
+  "clave": "D",
+  "respuesta": "inducir"
+ },
+ {
+  "n": 478,
+  "pregunta": "SINÓNIMO de inducir",
+  "opciones": {
+   "A": "inofensivo",
+   "B": "prolijo",
+   "C": "perenne",
+   "D": "disuadir"
+  },
+  "clave": "D",
+  "respuesta": "disuadir"
+ },
+ {
+  "n": 479,
+  "pregunta": "SINÓNIMO de inducir",
+  "opciones": {
+   "A": "egregio",
+   "B": "reforzar",
+   "C": "mover",
+   "D": "calma"
+  },
+  "clave": "C",
+  "respuesta": "mover"
+ },
+ {
+  "n": 480,
+  "pregunta": "SINÓNIMO de mover",
+  "opciones": {
+   "A": "negligente",
+   "B": "magnánimo",
+   "C": "inducir",
+   "D": "torpeza"
+  },
+  "clave": "C",
+  "respuesta": "inducir"
+ },
+ {
+  "n": 481,
+  "pregunta": "SINÓNIMO de preclaro",
+  "opciones": {
+   "A": "alterado",
+   "B": "excluir",
+   "C": "dispuesto",
+   "D": "ilustre"
+  },
+  "clave": "D",
+  "respuesta": "ilustre"
+ },
+ {
+  "n": 482,
+  "pregunta": "SINÓNIMO de ilustre",
+  "opciones": {
+   "A": "meritorio",
+   "B": "incredulidad",
+   "C": "preclaro",
+   "D": "inherente"
+  },
+  "clave": "C",
+  "respuesta": "preclaro"
+ },
+ {
+  "n": 483,
+  "pregunta": "SINÓNIMO de ilustre",
+  "opciones": {
+   "A": "pulcro",
+   "B": "insigne",
+   "C": "genuino",
+   "D": "dependiente"
+  },
+  "clave": "B",
+  "respuesta": "insigne"
+ },
+ {
+  "n": 484,
+  "pregunta": "SINÓNIMO de insigne",
+  "opciones": {
+   "A": "huraño",
+   "B": "atacar",
+   "C": "ilustre",
+   "D": "insensato"
+  },
+  "clave": "C",
+  "respuesta": "ilustre"
+ },
+ {
+  "n": 485,
+  "pregunta": "SINÓNIMO de insigne",
+  "opciones": {
+   "A": "eminente",
+   "B": "armar",
+   "C": "deshonesto",
+   "D": "protegido"
+  },
+  "clave": "A",
+  "respuesta": "eminente"
+ },
+ {
+  "n": 486,
+  "pregunta": "SINÓNIMO de eminente",
+  "opciones": {
+   "A": "descortés",
+   "B": "sobrio",
+   "C": "insigne",
+   "D": "disminuir"
+  },
+  "clave": "C",
+  "respuesta": "insigne"
+ },
+ {
+  "n": 487,
+  "pregunta": "SINÓNIMO de eminente",
+  "opciones": {
+   "A": "oneroso",
+   "B": "tolerante",
+   "C": "notable",
+   "D": "empeorar"
+  },
+  "clave": "C",
+  "respuesta": "notable"
+ },
+ {
+  "n": 488,
+  "pregunta": "SINÓNIMO de notable",
+  "opciones": {
+   "A": "inflexible",
+   "B": "eminente",
+   "C": "calma",
+   "D": "expansión"
+  },
+  "clave": "B",
+  "respuesta": "eminente"
+ },
+ {
+  "n": 489,
+  "pregunta": "SINÓNIMO de prolijo",
+  "opciones": {
+   "A": "minucioso",
+   "B": "heterogéneo",
+   "C": "compasivo",
+   "D": "armar"
+  },
+  "clave": "A",
+  "respuesta": "minucioso"
+ },
+ {
+  "n": 490,
+  "pregunta": "SINÓNIMO de minucioso",
+  "opciones": {
+   "A": "huraño",
+   "B": "prolijo",
+   "C": "inútil",
+   "D": "laborioso"
+  },
+  "clave": "B",
+  "respuesta": "prolijo"
+ },
+ {
+  "n": 491,
+  "pregunta": "SINÓNIMO de minucioso",
+  "opciones": {
+   "A": "implícito",
+   "B": "detallado",
+   "C": "ficticio",
+   "D": "desacierto"
+  },
+  "clave": "B",
+  "respuesta": "detallado"
+ },
+ {
+  "n": 492,
+  "pregunta": "SINÓNIMO de detallado",
+  "opciones": {
+   "A": "adverso",
+   "B": "minucioso",
+   "C": "sobreestimar",
+   "D": "receptivo"
+  },
+  "clave": "B",
+  "respuesta": "minucioso"
+ },
+ {
+  "n": 493,
+  "pregunta": "SINÓNIMO de detallado",
+  "opciones": {
+   "A": "ratificar",
+   "B": "pormenorizado",
+   "C": "aprobación",
+   "D": "permisivo"
+  },
+  "clave": "B",
+  "respuesta": "pormenorizado"
+ },
+ {
+  "n": 494,
+  "pregunta": "SINÓNIMO de pormenorizado",
+  "opciones": {
+   "A": "benevolente",
+   "B": "detallado",
+   "C": "cordial",
+   "D": "beneficioso"
+  },
+  "clave": "B",
+  "respuesta": "detallado"
+ },
+ {
+  "n": 495,
+  "pregunta": "SINÓNIMO de pormenorizado",
+  "opciones": {
+   "A": "apócrifo",
+   "B": "excesivo",
+   "C": "meticuloso",
+   "D": "someter"
+  },
+  "clave": "C",
+  "respuesta": "meticuloso"
+ },
+ {
+  "n": 496,
+  "pregunta": "SINÓNIMO de meticuloso",
+  "opciones": {
+   "A": "invulnerable",
+   "B": "apacible",
+   "C": "revelar",
+   "D": "pormenorizado"
+  },
+  "clave": "D",
+  "respuesta": "pormenorizado"
+ },
+ {
+  "n": 497,
+  "pregunta": "SINÓNIMO de reacio",
+  "opciones": {
+   "A": "sensato",
+   "B": "tardío",
+   "C": "renuente",
+   "D": "caótico"
+  },
+  "clave": "C",
+  "respuesta": "renuente"
+ },
+ {
+  "n": 498,
+  "pregunta": "SINÓNIMO de renuente",
+  "opciones": {
+   "A": "tristeza",
+   "B": "destruir",
+   "C": "inflexible",
+   "D": "reacio"
+  },
+  "clave": "D",
+  "respuesta": "reacio"
+ },
+ {
+  "n": 499,
+  "pregunta": "SINÓNIMO de renuente",
+  "opciones": {
+   "A": "justicia",
+   "B": "remiso",
+   "C": "prolijo",
+   "D": "excesivo"
+  },
+  "clave": "B",
+  "respuesta": "remiso"
+ },
+ {
+  "n": 500,
+  "pregunta": "SINÓNIMO de remiso",
+  "opciones": {
+   "A": "renuente",
+   "B": "falso",
+   "C": "vanidoso",
+   "D": "permeable"
+  },
+  "clave": "A",
+  "respuesta": "renuente"
+ }
+]

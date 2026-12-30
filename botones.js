@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // botones.js: botones y menú de lista para Baileys oficial (sin fork)
 // Va en la raíz del proyecto, junto a zen.js
 import fs from 'fs'
@@ -144,3 +145,7 @@ export function leerBoton(message) {
     return p.id || p.single_select_reply?.id || p.url_button_reply?.id || null
   } catch { return null }
 }
+=======
+// botones.js: pasarela al núcleo compartido (botones-core.js).
+export * from './botones-core.js'
+>>>>>>> 7d2534c1e4dd829fd4b4382fabd13e2867a5e1bb
