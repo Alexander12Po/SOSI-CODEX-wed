@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { normalizeMessageContent } from '@whiskeysockets/baileys';
 import { botConfig } from './config.js';
 import { connectDB } from './database.js';
 import { preguntarIA, chatActivo } from './groq.js';
@@ -12,7 +13,7 @@ import { leerBoton, esBotonMio } from './botones.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const pluginsPath = path.join(__dirname, 'plugins');
-const prefijosAceptados = [...new Set([botConfig.prefix, '/'])];
+const prefijosAceptados = [...new Set([botConfig.prefix, '/')];
 
 function normalizarJid(jid) {
   const numero = jid.split('@')[0].split(':')[0];
@@ -81,6 +82,10 @@ export async function handler(sock, m) {
   const msg = mensajes[0];
   if (!msg?.message) return;
   if (yaProcesado(sock, msg)) return;
+
+  const desnudo = normalizeMessageContent(msg.message);
+  if (desnudo && desnudo !== msg.message) msg.message = desnudo;
+
   const from = msg.key.remoteJid;
   const type = Object.keys(msg.message)[0];
 
