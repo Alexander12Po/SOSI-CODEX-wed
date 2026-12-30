@@ -120,6 +120,24 @@ export async function handler(sock, m) {
   // "cultura" sin punto funciona igual que ".cultura" (solo el mensaje exacto, para no activarse en una conversación)
   if (/^cultura(\s+(reto|progreso|menu|hora(\s+\d{1,2})?))?$/i.test(body.trim())) body = botConfig.prefix + body.trim().toLowerCase();
 
+  // Palabras sueltas (sin punto, con o sin acentos) que inician las prácticas de estudio.
+  const textoSimple = body.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const comandoLibreQuiz = textoSimple === 'series' || textoSimple === 'personalidad';
+  if (textoSimple === 'sinonimos') body = `${botConfig.prefix}palabras sin`;
+  if (textoSimple === 'antonimos') body = `${botConfig.prefix}palabras ant`;
+  if (textoSimple === 'series') body = `${botConfig.prefix}series`;
+  if (textoSimple === 'personalidad') body = `${botConfig.prefix}personalidad`;
+
+  // ".series" / ".personalidad" con punto se ignoran a propósito (diseño de palabra suela),
+  // salvo ".series resp" / ".personalidad resp", que son las respuestas de los botones.
+  const textoConPrefijo = body.trim();
+  const prefijoManual = prefijosAceptados.find(p => textoConPrefijo.startsWith(p));
+  if (!idBoton && prefijoManual && !comandoLibreQuiz) {
+    const [comando, subcomando] = textoConPrefijo.slice(prefijoManual.length).trim().split(/ +/);
+    const nombre = String(comando || '').toLowerCase();
+    if (['series', 'personalidad'].includes(nombre) && String(subcomando || '').toLowerCase() !== 'resp') return;
+  }
+
   const prefijoUsado = prefijosAceptados.find(p => body.startsWith(p));
   
   // 🆕 LÓGICA DE IA FRÍA (SIN COMANDO, ACTIVADA CON .hd)
@@ -171,14 +189,14 @@ export async function handler(sock, m) {
   const senderRaw = msg.key.participantAlt || msg.key.participant || msg.key.remoteJidAlt || msg.key.remoteJid;
   const sender = normalizarJid(senderRaw);
 
-  // Al responder una pregunta de cultura solo va la reacción ✅/❌
-  if (!(cmdName === 'cultura' && args[0] === 'resp')) {
+  // Al responder una pregunta (cultura/palabras/series/personalidad) solo va la reacción ✅/❌
+  if (!(['cultura', 'palabras', 'series', 'personalidad'].includes(cmdName) && String(args[0] || '').toLowerCase() === 'resp')) {
     sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {});
   }
 
   const t0 = Date.now();
   try {
-    await plugin.exec({ sock, msg, from, args, sender, body });
+    await plugin.exec({ sock, msg, from, args, sender, body, pushName: msg.pushName || '' });
   } catch (err) {
     console.error(`Error ejecutando "${cmdName}":`, err);
     await sock.sendMessage(from, { text: '❌ Ocurrió un error al ejecutar el comando.' }, { quoted: msg });
