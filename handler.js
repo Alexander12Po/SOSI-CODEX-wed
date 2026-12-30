@@ -119,20 +119,6 @@ export async function handler(sock, m) {
 
   // "cultura" sin punto funciona igual que ".cultura" (solo el mensaje exacto, para no activarse en una conversación)
   if (/^cultura(\s+(reto|progreso|menu|hora(\s+\d{1,2})?))?$/i.test(body.trim())) body = botConfig.prefix + body.trim().toLowerCase();
-  const textoSimple = body.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const comandoLibreQuiz = textoSimple === 'series' || textoSimple === 'personalidad';
-  if (textoSimple === 'sinonimos') body = `${botConfig.prefix}palabras sin`;
-  if (textoSimple === 'antonimos') body = `${botConfig.prefix}palabras ant`;
-  if (textoSimple === 'series') body = `${botConfig.prefix}series`;
-  if (textoSimple === 'personalidad') body = `${botConfig.prefix}personalidad`;
-
-  const textoConPrefijo = body.trim();
-  const prefijoManual = prefijosAceptados.find(p => textoConPrefijo.startsWith(p));
-  if (!idBoton && prefijoManual && !comandoLibreQuiz) {
-    const [comando, subcomando] = textoConPrefijo.slice(prefijoManual.length).trim().split(/ +/);
-    const nombre = String(comando || '').toLowerCase();
-    if (['series', 'personalidad'].includes(nombre) && String(subcomando || '').toLowerCase() !== 'resp') return;
-  }
 
   const prefijoUsado = prefijosAceptados.find(p => body.startsWith(p));
   
@@ -185,25 +171,14 @@ export async function handler(sock, m) {
   const senderRaw = msg.key.participantAlt || msg.key.participant || msg.key.remoteJidAlt || msg.key.remoteJid;
   const sender = normalizarJid(senderRaw);
 
-<<<<<<< HEAD
-  // ⚡ REACIÓN NO BLOQUEANTE (arreglo de lentitud en grupos grandes)
-  // Antes se hacía AWAIT de la reacción 📩 ANTES de ejecutar el comando.
-  // En WhatsApp Business, enviar un mensaje a un grupo grande puede tardar
-  // varios segundos (la red lo divide en envíos por destinatario), así que
-  // cada ".menu" esperaba a que WhatsApp confirme la reacción para recién
-  // empezar a trabajar. Ahora la reacción se dispara en segundo plano y el
-  // comando se ejecuta de inmediato.
-  sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {})
-=======
   // Al responder una pregunta de cultura solo va la reacción ✅/❌
-  if (!(['cultura', 'palabras', 'series', 'personalidad'].includes(cmdName) && String(args[0] || '').toLowerCase() === 'resp')) {
+  if (!(cmdName === 'cultura' && args[0] === 'resp')) {
     sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {});
   }
->>>>>>> 7d2534c1e4dd829fd4b4382fabd13e2867a5e1bb
 
   const t0 = Date.now();
   try {
-    await plugin.exec({ sock, msg, from, args, sender, body, pushName: msg.pushName || '' });
+    await plugin.exec({ sock, msg, from, args, sender, body });
   } catch (err) {
     console.error(`Error ejecutando "${cmdName}":`, err);
     await sock.sendMessage(from, { text: '❌ Ocurrió un error al ejecutar el comando.' }, { quoted: msg });
