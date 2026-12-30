@@ -567,23 +567,39 @@ async function startBot() {
 
     if (m.type !== 'notify') return
 
-    const msg = m.messages[0]
-    if (!msg?.message) return
-    // Si tocó un botón, lo convertimos en texto (ej. ".cmds") para que el handler lo trate como comando
-    const idBoton = leerBoton(msg.message)
-    if (idBoton) msg.message = { conversation: idBoton }
+    // ⚡ DESPACHO DE TODO EL LOTE (arreglo de lentitud / mensajes ignorados)
+    // Antes solo se atendía m.messages[0]: si Baileys entregaba varios
+    // mensajes juntos (típico al reconectar o en grupos activos), el resto
+    // se perdía hasta el siguiente evento. Ahora se recorre el lote completo.
+    for (const msg of m.messages || []) {
+      if (!msg?.message) continue
 
-    try {
-      if (msg.message.protocolMessage?.type === 0 /* REVOKE */) {
-        await manejarMensajeEliminado(sock, msg)
-        return
+      // Si tocó un botón, lo convertimos en texto (ej. ".cmds") para que el handler lo trate como comando
+      const idBoton = leerBoton(msg.message)
+      if (idBoton) msg.message = { conversation: idBoton }
+
+      try {
+        if (msg.message.protocolMessage?.type === 0 /* REVOKE */) {
+          // 🔥 ANTI-DELETE NO BLOQUEANTE (cuello de botella principal)
+          // manejarMensajeEliminado descarga multimedia y envía avisos; si se
+          // espera con await, cada borrado en un grupo grande frena el despacho
+          // de comandos. Se dispara en segundo plano.
+          Promise.resolve(manejarMensajeEliminado(sock, msg)).catch((err) => console.error('Error antidelete:', err.message))
+          continue
+        }
+
+        // Cachado del mensaje también en segundo plano (descarga medios)
+        cachearMensaje(msg).catch((err) => console.error('Error cacheando mensaje:', err.message))
+
+        // Handler en segundo plano: un comando lento (IA, audio, API externa)
+        // ya no bloquea los mensajes siguientes del lote ni del listener.
+        const lote = { ...m, messages: [msg] }
+        setImmediate(() => {
+          Promise.resolve(handler(sock, lote)).catch((err) => console.error('Error en handler:', err))
+        })
+      } catch (err) {
+        console.error('Error en listener de mensajes:', err)
       }
-
-      cachearMensaje(msg).catch((err) => console.error('Error cacheando mensaje:', err.message))
-
-      await handler(sock, m)
-    } catch (err) {
-      console.error('Error en handler:', err)
     }
   })
 

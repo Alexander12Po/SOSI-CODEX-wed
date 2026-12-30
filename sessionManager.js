@@ -221,7 +221,9 @@ async function conectar(entry) {
       version,
       logger: pino({ level: 'silent' }),
       auth: state,
-      browser: ['SOSI CODEX', 'Chrome', '1.0.0']
+      browser: ['SOSI CODEX', 'Chrome', '1.0.0'],
+      // No descargar historial al vincular: congela la sesión en grupos grandes
+      shouldSyncHistoryMessage: () => false
     })
     entry.sock = sock
 
@@ -309,14 +311,20 @@ async function conectar(entry) {
     sock.ev.on('messages.upsert', async (m) => {
       if (entry.gen !== gen) return
       if (m.type !== 'notify') return
-      const msg = m.messages[0]
-      if (!msg?.message) return
 
-      try {
-        const { handler } = await import('./handler.js')
-        await handler(sock, m)
-      } catch (err) {
-        console.error(`Error en handler de sesión ${id}:`, err)
+      // ⚡ Se despacha TODO el lote (antes solo m.messages[0]) y cada handler
+      // corre en segundo plano para que un comando lento no retrase al resto.
+      for (const msg of m.messages || []) {
+        if (!msg?.message) continue
+        const lote = { ...m, messages: [msg] }
+        setImmediate(async () => {
+          try {
+            const { handler } = await import('./handler.js')
+            await handler(sock, lote)
+          } catch (err) {
+            console.error(`Error en handler de sesión ${id}:`, err)
+          }
+        })
       }
     })
   } catch (err) {
