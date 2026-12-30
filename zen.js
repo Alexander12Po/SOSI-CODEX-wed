@@ -23,7 +23,6 @@ import { restoreAllSessions } from './sessionManager.js'
 import { guardarViewOnce } from './vvCache.js'
 import { leerBoton } from './botones.js'
 import { iniciarProgramador } from './practicaScheduler.js'
-import { iniciarProgramadorCultura } from './culturaScheduler.js'
 import * as practica from './plugins/practica.js'
 import Practica from './models/Practica.js'
 import fs from 'fs'
@@ -43,27 +42,17 @@ const { convertirPDF, CARPETA_PAGINAS } = practica
 // Es una copia (array normal) porque al pedir un código de vinculación se
 // cambia un instante el nombre del dispositivo (ver pedirCodigoConNombreValido).
 // -----------------------------------------------------------------------
-// Por defecto: identidad Android (la única con la que .vv recibe los
-// "ver una vez"). Si WhatsApp rechazara la vinculación Android (401 inicial),
-// el flujo de abajo cambia solo a Chrome y avisa en los logs. Para forzar
-// Chrome desde el arranque pon IDENTIDAD=chrome en Render.
+// Por defecto: identidad Android (necesaria para .vv / "ver una vez").
+// Para vincular con código si WhatsApp rechaza Android, pon IDENTIDAD=chrome
+// en Render (usa Ubuntu/Chrome, pero .vv deja de funcionar). Cambiarla exige
+// cerrar la sesión en el celular y vincular de nuevo.
 const USAR_CHROME = process.env.IDENTIDAD === 'chrome'
-let modoChrome = USAR_CHROME
-let TIENE_PRESET_ANDROID = !USAR_CHROME
-let IDENTIDAD_BOT = [...(USAR_CHROME
+const TIENE_PRESET_ANDROID = !USAR_CHROME
+const IDENTIDAD_BOT = [...(USAR_CHROME
   ? Browsers.ubuntu('Chrome')
   : (typeof Browsers.android === 'function'
       ? Browsers.android('Android')
       : ['Android', 'Android', '14']))]
-
-function recalcularIdentidad() {
-  TIENE_PRESET_ANDROID = !modoChrome
-  IDENTIDAD_BOT = [...(modoChrome
-    ? Browsers.ubuntu('Chrome')
-    : (typeof Browsers.android === 'function'
-        ? Browsers.android('Android')
-        : ['Android', 'Android', '14']))]
-}
 
 // -----------------------------------------------------------------------
 // ESTADO DE LA VINCULACIÓN (lo lee el panel web /qr)
@@ -83,17 +72,15 @@ const MIN_RESTANTE_MS = 100000
 const COOLDOWN_CODIGO_MS = 15000
 
 // -----------------------------------------------------------------------
-// Contador de reconexiones fallidas seguidas. Antes alcanzaba el tope y
-// borraba la sesión de Mongo: una caída de red de ~2 minutos bastaba para
-// desvincular el bot. Ahora el tope SOLO fija la espera máxima de reintento
-// (60 s); las credenciales jamás se borran por caídas transitorias.
+// Contador de reconexiones fallidas seguidas. Si Baileys no detecta un
+// logout "limpio" (401) pero las credenciales igual están inválidas
+// (por ejemplo, sesión vinculada a otro WhatsApp, o error 515/428 en
+// loop), el bot se queda reconectando infinitamente sin nunca borrar
+// Mongo. Con este contador, si falla muchas veces seguidas en poco
+// tiempo, forzamos el borrado y pedimos QR nuevo automáticamente.
 // -----------------------------------------------------------------------
 let intentosFallidosSeguidos = 0
 const MAX_INTENTOS_ANTES_DE_RESET = 5
-
-// Cuenta los 401 recibidos sin que el bot llegue a conectarse. Con el
-// cambio inmediato a Chrome (ver abajo) rara vez pasa de 1.
-let fallos401Seguidos = 0
 
 // Anti-choque de deploy en Render: el contenedor viejo y el nuevo usan la
 // misma sesión. Un 440 (conflict) es normal durante unos segundos, NO
@@ -106,10 +93,6 @@ const SESSION_ID = process.env.SESSION_ID || 'main'
 let conflictosSeguidos = 0
 let cerrandoApp = false
 let sockActual = null
-// true cuando el bot principal llegó a 'open' al menos una vez en esta
-// corrida. Sirve para distinguir un 401 por rechazo al vincular (nunca
-// abrió) de un logout real de una sesión que sí funcionaba.
-let llegoAConectarse = false
 
 // Cuando Render apaga el contenedor viejo (SIGTERM), cerramos el socket
 // y dejamos de reconectar para no pelear con el contenedor nuevo.
@@ -174,7 +157,7 @@ async function esperarQR(msMax) {
 // -----------------------------------------------------------------------
 
 // 🆕 Arreglo 1: Baileys manda a WhatsApp el nombre del dispositivo como
-// "<IDENTIDAD[1]> (<IDENTITY[0]>)". Con la identidad Android eso es
+// "<IDENTIDAD[1]> (<IDENTIDAD[0]>)". Con la identidad Android eso es
 // "Android (Android)", un nombre que WhatsApp NO acepta para códigos: la
 // librería te devuelve el código, pero WhatsApp lo rechaza después (código
 // muerto, en el celular sale "incorrecto"). Solo para este paso usamos un
@@ -303,10 +286,10 @@ const PAGINA_VINCULAR = `<!DOCTYPE html>
     <div id="p-codigo" class="oculto">
       <p class="nota">Escribe tu número con código de país, sin + ni espacios.<br>Perú: 51 + tu número (si pones solo 9 dígitos, se asume +51).</p>
       <input id="numero" type="tel" inputmode="numeric" placeholder="51987654321" autocomplete="tel">
-      <button id="btn" class="btn">Generar código</button>
+      <button id="btn" class="btn" onclick="pedir()">Generar código</button>
       <div id="codigo"></div>
       <p id="msg" class="nota"></p>
-      <p class="nota">WhatsApp &gt; Dispositivos vinculados &gt; Vincular con el número de teléfono</p>
+      <p class="nota">WhatsApp &gt; Dispositivos vinculados &gt; Vincular un dispositivo &gt; Vincular con el número de teléfono</p>
       <p class="nota">Si WhatsApp dice que el código es incorrecto, usa la pestaña QR.</p>
     </div>
   </div>
@@ -415,7 +398,6 @@ http.createServer(async (req, res) => {
       await clearMongoAuthState(SESSION_ID)
       ultimoQR = null
       intentosFallidosSeguidos = 0
-      fallos401Seguidos = 0
       res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' })
       res.end('✅ Sesión borrada de Mongo. El bot generará un QR nuevo en unos segundos, revisa /qr')
       console.log('🗑️ Sesión "' + SESSION_ID + '" borrada manualmente vía /reset-session')
@@ -470,25 +452,18 @@ async function startBot() {
   const commit = (process.env.RENDER_GIT_COMMIT || 'local').slice(0, 7)
   const instancia = process.env.RENDER_INSTANCE_ID || 'local'
   console.log(`🚀 Iniciando bot | sesión: ${SESSION_ID} | commit: ${commit} | instancia: ${instancia}`)
-  // Para comprobar en los logs de Render qué identidad quedó activa
-  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | ${modoChrome ? 'Ubuntu/Chrome (.vv puede no funcionar)' : 'Android (activa: .vv funciona)'}`)
+  // Para comprobar en los logs de Render que la identidad Android quedó activa
+  console.log(`🪪 Identidad: ${JSON.stringify(IDENTIDAD_BOT)} | preset android: ${TIENE_PRESET_ANDROID ? 'sí' : 'no (Ubuntu/Chrome: .vv no funciona)'}`)
 
   // 👇 Antes: useMultiFileAuthState('./session') — se perdía en cada
   // redeploy de Render porque el disco es efímero.
   // Ahora: la sesión se lee/escribe directamente en MongoDB, así que
   // sobrevive a reinicios y redeploys.
-  // ⚡ SIN_SINCRONIZACION=si en Render => arranque instantáneo.
-  // Al revincular, Baileys bufferiza todos los mensajes hasta recibir el
-  // historial de chats o agotar 20 s. En grupos grandes eso es la demora
-  // inicial. Con esto pasa a Online al instante y responde sin esperar.
-  const SIN_SINC = process.env.SIN_SINCRONIZACION === 'si'
-  const { state, saveCreds } = await useMongoAuthState(SESSION_ID, { sinSincronizacion: SIN_SINC })
+  const { state, saveCreds } = await useMongoAuthState(SESSION_ID)
 
   const { version } = await fetchLatestWaWebVersion()
 
   const groupCache = new NodeCache({ stdTTL: 5 * 60, useClones: false })
-
-  recalcularIdentidad()
 
   const sock = makeWASocket({
     version,
@@ -497,32 +472,14 @@ async function startBot() {
     logger: pino({ level: process.env.LOG_LEVEL || 'silent' }),
     auth: state,
     browser: IDENTIDAD_BOT,
-    cachedGroupMetadata: async (jid) => groupCache.get(jid),
-    // No pedir ni procesar el historial de chats: el bot no lo usa
-    // (sus datos viven en MongoDB) y descargarlo en grupos grandes
-    // congela la CPU del contenedor mientras llega chunk por chunk.
-    shouldSyncHistoryMessage: () => false
+    cachedGroupMetadata: async (jid) => groupCache.get(jid)
   })
 
   sockActual = sock
 
   let avisoQRMostrado = false
 
-  // Guarda las credenciales en orden. Así se puede esperar a que terminen de
-  // escribirse en Mongo antes de reconectar.
-  let guardado = Promise.resolve()
-  sock.ev.on('creds.update', () => {
-    guardado = guardado
-      .then(() => saveCreds())
-      .catch((err) => console.error('❌ No se pudo guardar la sesión en Mongo:', err?.message || err))
-  })
-
-  // Diagnóstico: WhatsApp pide una clave de acceso (passkey) para vincular.
-  for (const tipo of ['passkey_prologue_request', 'crsc_continuation']) {
-    sock.ws.on('CB:notification,type:' + tipo, () => {
-      console.log('🔐 WhatsApp pide PASSKEY (' + tipo + '). Baileys todavía no puede completar este paso.')
-    })
-  }
+  sock.ev.on('creds.update', saveCreds)
 
   sock.ev.on('connection.update', async (update) => {
     const { connection, lastDisconnect, qr } = update
@@ -551,36 +508,20 @@ async function startBot() {
       const motivo = lastDisconnect?.error?.message || lastDisconnect?.error
       console.log('❌ Conexión cerrada. Código:', statusCode, '| Motivo:', motivo)
 
-      // 515: es NORMAL justo después de escanear. Se guarda la sesión y se
-      // reconecta enseguida, sin contarlo como fallo.
-      if (statusCode === DisconnectReason.restartRequired) {
-        console.log('🔁 QR aceptado: reiniciando la conexión para terminar de vincular...')
-        await guardado
-        setTimeout(() => { if (!cerrandoApp) startBot() }, 500)
-        return
-      }
-
       // 🆕 Se acabaron los QR y nadie vinculó. Si antes pediste un código,
       // Baileys dejó guardado tu número en la sesión; al reconectar WhatsApp
       // respondería 401 y recién ahí borraría todo. Como el bot NO está
-      // vinculado (creds.registered solo existe tras un emparejamiento real),
-      // limpiamos aquí y reconectamos limpio. Un bot vinculado nunca muestra
-      // QR, así que si estuviera vinculado esto sería falso y no se borra.
-      if (/QR refs attempts ended/i.test(String(motivo)) && !sock?.authState?.creds?.registered) {
+      // vinculado, limpiamos aquí y reconectamos limpio.
+      if (/QR refs attempts ended/i.test(String(motivo))) {
         await clearMongoAuthState(SESSION_ID)
       }
 
       // 440 = conflicto (otra instancia usando la misma sesión, típico en
       // un deploy). Esperamos con backoff y NO borramos nada de Mongo.
-      // También entra aquí un 401 cuyo motivo es "conflict": es un choque
-      // de conexiones disfrazado de logout (típico justo después de
-      // vincular o durante un deploy). Borrar credenciales ahí destruía
-      // una sesión perfectamente válida.
-      if (statusCode === DisconnectReason.connectionReplaced ||
-          (statusCode === DisconnectReason.loggedOut && /conflict/i.test(String(motivo)))) {
+      if (statusCode === DisconnectReason.connectionReplaced) {
         conflictosSeguidos++
         const espera = Math.min(10000 * conflictosSeguidos, 60000)
-        console.log(`⚠️ Conflicto de conexiones #${conflictosSeguidos} (deploy o doble conexión). Reintento en ${espera / 1000}s. La sesión NO se borra.`)
+        console.log(`⚠️ Conflicto 440 #${conflictosSeguidos} (probable deploy). Reintento en ${espera / 1000}s. La sesión NO se borra.`)
         setTimeout(() => { if (!cerrandoApp) startBot() }, espera)
         return
       }
@@ -591,72 +532,26 @@ async function startBot() {
         console.log(`Reconectando... (intento fallido ${intentosFallidosSeguidos}/${MAX_INTENTOS_ANTES_DE_RESET})`)
 
         if (intentosFallidosSeguidos >= MAX_INTENTOS_ANTES_DE_RESET) {
-          // ⚠️ Antes esto borraba la sesión de Mongo. Era EL motivo por el
-          // que el bot "se desvinculaba solo": una caída de red de ~2
-          // minutos (o un reinicio de Render) sumaba 5 reintentos fallidos
-          // y borraba credenciales perfectamente válidas. Ahora NUNCA se
-          // borran credenciales por caídas transitorias: se reintenta para
-          // siempre con espera máxima de 60 s. La sesión solo se pierde con
-          // un logout REAL de WhatsApp (401 sin "conflict"), que de todos
-          // modos exige volver a escanear el QR.
-          console.log('⏳ Muchos intentos fallidos seguidos (red inestable o WhatsApp caído).')
-          console.log('Se sigue reintentando cada 60 s. La sesión NO se borra.')
-          intentosFallidosSeguidos = MAX_INTENTOS_ANTES_DE_RESET // se mantiene en el tope
+          console.log('⚠️ Demasiados intentos fallidos seguidos. Las credenciales guardadas parecen inválidas.')
+          console.log('Borrando sesión de Mongo automáticamente y generando QR nuevo...')
+          ultimoQR = null
+          intentosFallidosSeguidos = 0
+          await clearMongoAuthState(SESSION_ID)
         }
 
-        // Espera creciente entre intentos: evita martillar a WhatsApp y
-        // caer en el límite de ciclos de QR (rate-overlimit). Con el tope
-        // de intentos alcanzado, la espera queda fija en 60 s.
-        const esperaReintento = Math.min(3000 * intentosFallidosSeguidos, 60000)
-        setTimeout(() => { if (!cerrandoApp) startBot() }, esperaReintento)
-      } else if (statusCode === 401 && !llegoAConectarse && fallos401Seguidos === 0 && !modoChrome) {
-        // Primer 401 sin que el bot haya llegado a conectarse nunca en esta
-        // corrida: WhatsApp rechazó la vinculación con esta identidad. No
-        // esperamos a que se repita: cambiamos YA a Ubuntu/Chrome (identidad
-        // que WhatsApp sí acepta) y borramos las credenciales para que el QR
-        // nuevo salga con la otra identidad. Aquí NO hay nada válido que
-        // perder: el bot nunca llegó a conectarse.
-        modoChrome = true
-        fallos401Seguidos = 1
-        console.log('──────────────────────────────────────────────────────')
-        console.log('⚠️ WhatsApp rechazó la sesión con identidad Android (401).')
-        console.log('🔄 Cambiando a identidad Ubuntu/Chrome y generando QR nuevo...')
-        console.log('⚠️ OJO: con esta identidad el comando .vv (ver una vez) deja de funcionar.')
-        console.log('──────────────────────────────────────────────────────')
-        ultimoQR = null
-        intentosFallidosSeguidos = 0
-        await clearMongoAuthState(SESSION_ID)
-        setTimeout(() => { if (!cerrandoApp) startBot() }, 10000)
-      } else if (statusCode === 401 && llegoAConectarse && sock?.authState?.creds?.registered) {
-        // 401 con el bot ya conectado antes y credenciales registradas =
-        // logout REAL: alguien cerró la sesión desde el teléfono
-        // (Dispositivos vinculados). Las credenciales ya no sirven para
-        // nada, se borran y se pide QR nuevo. Único caso que desvincula.
-        fallos401Seguidos++
-        console.log('🔓 Logout real de WhatsApp (cerrado desde el teléfono). Borrando credenciales y generando QR nuevo...')
-        ultimoQR = null
-        intentosFallidosSeguidos = 0
-        await clearMongoAuthState(SESSION_ID)
-        const espera401 = modoChrome ? 10000 : 3000
-        setTimeout(() => { if (!cerrandoApp) startBot() }, espera401)
+        setTimeout(() => { if (!cerrandoApp) startBot() }, 3000)
       } else {
-        // 401 en cualquier otra combinación (sin credenciales registradas
-        // o sin haberse conectado): lo más probable es que las creds sean
-        // provisionales/incompletas. NO se borra Mongo para no destruir una
-        // sesión válida; se reintenta y se deja que WhatsApp decida.
-        fallos401Seguidos++
-        console.log('⚠️ 401 sin sesión confirmada. Reintentando SIN borrar la sesión guardada...')
+        console.log('Sesión cerrada, borrando credenciales viejas y generando QR nuevo...')
         ultimoQR = null
-        const espera401 = modoChrome ? 10000 : 3000
-        setTimeout(() => { if (!cerrandoApp) startBot() }, espera401)
+        intentosFallidosSeguidos = 0
+        await clearMongoAuthState(SESSION_ID)
+        startBot()
       }
     } else if (connection === 'open') {
       botConectado = true
-      llegoAConectarse = true
       ultimoQR = null
       console.log(`✅ ${botConfig.botName} conectado correctamente | commit: ${commit} | instancia: ${instancia}`)
       intentosFallidosSeguidos = 0
-      fallos401Seguidos = 0
       conflictosSeguidos = 0
     }
   })
@@ -676,45 +571,28 @@ async function startBot() {
 
     if (m.type !== 'notify') return
 
-    // ⚡ DESPACHO DE TODO EL LOTE (arreglo de lentitud / mensajes ignorados)
-    // Antes solo se atendía m.messages[0]: si Baileys entregaba varios
-    // mensajes juntos (típico al reconectar o en grupos activos), el resto
-    // se perdía hasta el siguiente evento. Ahora se recorre el lote completo.
-    for (const msg of m.messages || []) {
-      if (!msg?.message) continue
+    const msg = m.messages[0]
+    if (!msg?.message) return
+    // Chats personales: WhatsApp envuelve mensajes (efímeros, ver-una-vez, etc.) en un
+    // sobre interior. Sin desenvolver, el texto/comandos llegan "vacíos" y por eso
+    // funcionaban en grupos pero no en privado.
+    const desnudo = normalizeMessageContent(msg.message)
+    if (desnudo && desnudo !== msg.message) msg.message = desnudo
+    // Si tocó un botón, lo convertimos en texto (ej. ".cmds") para que el handler lo trate como comando
+    const idBoton = leerBoton(msg.message)
+    if (idBoton) msg.message = { conversation: idBoton }
 
-      // Chats personales: WhatsApp envuelve mensajes (efímeros, ver-una-vez, etc.)
-      // en un sobre interior. Sin desenvolver, el texto/comandos llegan "vacíos".
-      const desnudo = normalizeMessageContent(msg.message)
-      if (desnudo && desnudo !== msg.message) msg.message = desnudo
-
-      // Si tocó un botón, lo convertimos en texto (ej. ".cmds") para que el handler lo trate como comando
-      const idBoton = leerBoton(msg.message)
-      if (idBoton) msg.message = { conversation: idBoton }
-
-      try {
-        if (msg.message.protocolMessage?.type === 0 /* REVOKE */) {
-          // 🔥 ANTI-DELETE NO BLOQUEANTE (cuello de botella principal)
-          // manejarMensajeEliminado descarga multimedia y envía avisos; si se
-          // espera con await, cada borrado en un grupo grande frena el despacho
-          // de comandos. Se dispara en segundo plano.
-          // Sin tercer argumento: el aviso va al chat personal del bot.
-          Promise.resolve(manejarMensajeEliminado(sock, msg)).catch((err) => console.error('Error antidelete:', err.message))
-          continue
-        }
-
-        // Cachado del mensaje también en segundo plano (descarga medios)
-        cachearMensaje(msg).catch((err) => console.error('Error cacheando mensaje:', err.message))
-
-        // Handler en segundo plano: un comando lento (IA, audio, API externa)
-        // ya no bloquea los mensajes siguientes del lote ni del listener.
-        const lote = { ...m, messages: [msg] }
-        setImmediate(() => {
-          Promise.resolve(handler(sock, lote)).catch((err) => console.error('Error en handler:', err))
-        })
-      } catch (err) {
-        console.error('Error en listener de mensajes:', err)
+    try {
+      if (msg.message.protocolMessage?.type === 0 /* REVOKE */) {
+        await manejarMensajeEliminado(sock, msg, botConfig.ownerNumber)
+        return
       }
+
+      cachearMensaje(msg).catch((err) => console.error('Error cacheando mensaje:', err.message))
+
+      await handler(sock, m)
+    } catch (err) {
+      console.error('Error en handler:', err)
     }
   })
 
@@ -726,24 +604,14 @@ async function startBot() {
     }
   })
 
-  // Práctica psicométrica: el receptor de PDF se registra en cada socket nuevo;
-  // el programador diario arranca una sola vez.
-  initPractica(sock)
+  // Práctica psicométrica: receptor de PDF + programador diario (una sola vez por proceso,
+  // aunque startBot se llame en cada reconexión).
   if (!programadorIniciado) {
     programadorIniciado = true
-    iniciarProgramador(socketVigente)
-    iniciarProgramadorCultura(socketVigente)
+    initPractica(sock)
   }
 }
 let programadorIniciado = false
-
-// Siempre apunta al socket actual, aunque el bot se haya reconectado.
-const socketVigente = new Proxy({}, {
-  get: (_, prop) => {
-    const valor = sockActual?.[prop]
-    return typeof valor === 'function' ? valor.bind(sockActual) : valor
-  }
-})
 
 // -----------------------------------------------------------------------
 // PRÁCTICA PSICOMÉTRICA: recepción del PDF y arranque del programador.
@@ -793,6 +661,7 @@ async function initPractica(sock) {
       console.error('[practica] error recibiendo PDF:', err.message)
     }
   })
+  iniciarProgramador(sock)
 }
 
 startBot()
