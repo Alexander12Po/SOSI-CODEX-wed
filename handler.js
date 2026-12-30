@@ -13,7 +13,7 @@ import { leerBoton, esBotonMio } from './botones.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const pluginsPath = path.join(__dirname, 'plugins');
-const prefijosAceptados = [...new Set([botConfig.prefix, '/')];
+const prefijosAceptados = [botConfig.prefix, '/'];
 
 function normalizarJid(jid) {
   const numero = jid.split('@')[0].split(':')[0];
