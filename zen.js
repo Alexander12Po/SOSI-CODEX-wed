@@ -446,7 +446,12 @@ async function startBot() {
   // redeploy de Render porque el disco es efímero.
   // Ahora: la sesión se lee/escribe directamente en MongoDB, así que
   // sobrevive a reinicios y redeploys.
-  const { state, saveCreds } = await useMongoAuthState(SESSION_ID)
+  // ⚡ SIN_SINCRONIZACION=si en Render => arranque instantáneo.
+  // Al revincular, Baileys bufferiza todos los mensajes hasta recibir el
+  // historial de chats o agotar 20 s. En grupos grandes eso es la demora
+  // inicial. Con esto pasa a Online al instante y responde sin esperar.
+  const SIN_SINC = process.env.SIN_SINCRONIZACION === 'si'
+  const { state, saveCreds } = await useMongoAuthState(SESSION_ID, { sinSincronizacion: SIN_SINC })
 
   const { version } = await fetchLatestWaWebVersion()
 
@@ -459,7 +464,11 @@ async function startBot() {
     logger: pino({ level: process.env.LOG_LEVEL || 'silent' }),
     auth: state,
     browser: IDENTIDAD_BOT,
-    cachedGroupMetadata: async (jid) => groupCache.get(jid)
+    cachedGroupMetadata: async (jid) => groupCache.get(jid),
+    // No pedir ni procesar el historial de chats: el bot no lo usa
+    // (sus datos viven en MongoDB) y descargarlo en grupos grandes
+    // congela la CPU del contenedor mientras llega chunk por chunk.
+    shouldSyncHistoryMessage: () => false
   })
 
   sockActual = sock

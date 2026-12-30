@@ -65,8 +65,22 @@ async function removeData(sessionId, id) {
   await col.deleteOne({ _id: scopedId(sessionId, id) })
 }
 
-export async function useMongoAuthState(sessionId = 'main') {
+export async function useMongoAuthState(sessionId = 'main', opciones = {}) {
   const creds = (await readData(sessionId, 'creds')) || initAuthCreds()
+
+  // ⚡ ARRANQUE INSTANTÁNEO (opcional, activado desde zen.js)
+  // Al vincular/revincular una sesión, Baileys entra en estado
+  // "AwaitingInitialSync": bufferiza TODOS los eventos (incluidos los
+  // mensajes que llegan) hasta recibir la sincronización de historial o
+  // agotar un timeout de 20 segundos. En grupos grandes eso es exactamente
+  // la "demora" que se nota al principio. Con SIN_SINCRONIZACION=si le
+  // decimos a Baileys que no espere el historial: pasa a Online de
+  // inmediato y responde al instante. No afecta créditos, registro ni
+  // comandos; solo significa que el bot no reconstruye chats antiguos
+  // (no los necesita: usa su propia base de datos).
+  if (opciones.sinSincronizacion && creds.accountSyncCounter === undefined) {
+    creds.accountSyncCounter = 1
+  }
 
   return {
     state: {

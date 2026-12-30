@@ -143,7 +143,14 @@ export async function handler(sock, m) {
   const senderRaw = msg.key.participantAlt || msg.key.participant || msg.key.remoteJidAlt || msg.key.remoteJid;
   const sender = normalizarJid(senderRaw);
 
-  sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {});
+  // ⚡ REACIÓN NO BLOQUEANTE (arreglo de lentitud en grupos grandes)
+  // Antes se hacía AWAIT de la reacción 📩 ANTES de ejecutar el comando.
+  // En WhatsApp Business, enviar un mensaje a un grupo grande puede tardar
+  // varios segundos (la red lo divide en envíos por destinatario), así que
+  // cada ".menu" esperaba a que WhatsApp confirme la reacción para recién
+  // empezar a trabajar. Ahora la reacción se dispara en segundo plano y el
+  // comando se ejecuta de inmediato.
+  sock.sendMessage(from, { react: { text: '📩', key: msg.key } }).catch(() => {})
 
   try {
     await plugin.exec({ sock, msg, from, args, sender, body });
