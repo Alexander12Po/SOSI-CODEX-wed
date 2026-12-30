@@ -141,7 +141,8 @@ export async function useMongoAuthState(sessionId = 'main', opciones = {}) {
 export async function clearMongoAuthState(sessionId = 'main') {
   const col = await getAuthCollection()
   await col.deleteMany({ _id: { $regex: `^${sessionId}::` } })
-  await unregisterSession(sessionId)
+  // No se quita del registro: sessionManager.js decide cuándo hacerlo. Si no,
+  // un sub-bot vuelto a vincular se perdía tras reiniciar Render.
 }
 
 // -----------------------------------------------------------------------
