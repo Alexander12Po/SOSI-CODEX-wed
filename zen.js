@@ -43,10 +43,11 @@ const { convertirPDF, CARPETA_PAGINAS } = practica
 // Es una copia (array normal) porque al pedir un código de vinculación se
 // cambia un instante el nombre del dispositivo (ver pedirCodigoConNombreValido).
 // -----------------------------------------------------------------------
-// Por defecto: identidad Ubuntu/Chrome (prioriza que la vinculación funcione).
-// Con esta identidad el .vv puede no funcionar. Para probar Android pon
-// IDENTIDAD=android en Render, cierra la sesión en el celular y vincula de nuevo.
-const USAR_CHROME = process.env.IDENTIDAD !== 'android'
+// Por defecto: identidad Android (la única con la que .vv recibe los
+// "ver una vez"). Si WhatsApp rechazara la vinculación Android (401 inicial),
+// el flujo de abajo cambia solo a Chrome y avisa en los logs. Para forzar
+// Chrome desde el arranque pon IDENTIDAD=chrome en Render.
+const USAR_CHROME = process.env.IDENTIDAD === 'chrome'
 let modoChrome = USAR_CHROME
 let TIENE_PRESET_ANDROID = !USAR_CHROME
 let IDENTIDAD_BOT = [...(USAR_CHROME
